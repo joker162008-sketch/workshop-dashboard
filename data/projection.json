@@ -37,6 +37,16 @@
   },
   "events": [
     {
+      "at": "2026-12-07T11:30:33Z",
+      "detail": "067b7b8",
+      "title": "ledger: backfill 2026-12-05..07 (SanZiJing rounds, VoxCPM2 done, portal PR #10/#11/#12, v4 B/C, duplicate PR cleanup)"
+    },
+    {
+      "at": "2026-12-07T10:56:11Z",
+      "detail": "c65d388",
+      "title": "feat: notify dashboard when the main queue changes (#9)"
+    },
+    {
       "at": "2026-12-07T00:31:55Z",
       "detail": "f9a8960",
       "title": "Merge pull request #7 from joker162008-sketch/cursor/fix-links-rule1-pr1-spec-5e3c"
@@ -85,19 +95,9 @@
       "at": "2026-12-05T12:24:36Z",
       "detail": "5e0d807",
       "title": "sz: chant v3 re-record book (pingze rhythm) for Modal lip-sync rework"
-    },
-    {
-      "at": "2026-12-05T12:06:05Z",
-      "detail": "189250d",
-      "title": "handoff: sz seg1-4 concat order for Muse 2026-12-05"
-    },
-    {
-      "at": "2026-12-05T11:40:03Z",
-      "detail": "dcaeaac",
-      "title": "sz seg-3/4 compose (duration follows audio, archive version) 2026-12-05"
     }
   ],
-  "generatedAt": "2026-12-07T10:46:43.187Z",
+  "generatedAt": "2026-12-07T19:43:43.329Z",
   "inputs": [
     {
       "active": true,
@@ -112,6 +112,16 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-07T11:30:33Z",
+      "kind": "commit",
+      "text": "ledger: backfill 2026-12-05..07 (SanZiJing rounds, VoxCPM2 done, portal PR #10/#11/#12, v4 B/C, duplicate PR cleanup)"
+    },
+    {
+      "at": "2026-12-07T10:56:11Z",
+      "kind": "commit",
+      "text": "feat: notify dashboard when the main queue changes (#9)"
+    },
     {
       "at": "2026-12-07T00:31:55Z",
       "kind": "commit",
@@ -188,16 +198,6 @@
       "text": "handoff: sz seg1-4 concat order for Muse 2026-12-05"
     },
     {
-      "at": "2026-12-05T11:40:03Z",
-      "kind": "commit",
-      "text": "sz seg-3/4 compose (duration follows audio, archive version) 2026-12-05"
-    },
-    {
-      "at": "2026-12-05T11:40:03Z",
-      "kind": "handoff",
-      "text": "回交 handoffs/results-sz-seg34-compose-2026-12-05/SHA256SUMS.txt、handoffs/results-sz-seg34-compose-2026-12-05/extract_frames.py、handoffs/results-sz-seg34-compose-2026-12-05/line_timestamps_seg3.json"
-    },
-    {
       "at": "2026-12-05T09:21:12.614+00:00",
       "kind": "portal",
       "text": "千字文 → 生产中"
@@ -216,15 +216,15 @@
   "schemaVersion": 1,
   "sources": {
     "ai-cluster": {
-      "at": "2026-12-07T10:46:43.187Z",
+      "at": "2026-12-07T19:43:43.329Z",
       "message": "队列 1 个文件，提交 15 条，台账已读",
       "status": "ok"
     },
     "portal": {
-      "at": "2026-12-07T10:46:43.187Z",
+      "at": "2026-12-07T19:43:43.329Z",
       "message": "任务 3 条，详情 3 条",
       "status": "ok"
     }
   },
-  "weekStart": "2026-12-07"
+  "weekStart": "2026-12-08"
 }
