@@ -81,7 +81,7 @@
       "title": "sz seg-3/4 compose (duration follows audio, archive version) 2026-12-05"
     }
   ],
-  "generatedAt": "2026-12-07T08:16:22.727Z",
+  "generatedAt": "2026-12-07T08:44:38.168Z",
   "log": [
     {
       "at": "2026-12-07T00:31:55Z",
@@ -185,5 +185,17 @@
     }
   ],
   "schemaVersion": 1,
+  "sources": {
+    "ai-cluster": {
+      "at": "2026-12-07T08:44:38.168Z",
+      "message": "队列 1 个文件，提交 15 条，台账已读",
+      "status": "ok"
+    },
+    "portal": {
+      "at": "2026-12-07T08:44:38.168Z",
+      "message": "列表失败 网络错误",
+      "status": "error"
+    }
+  },
   "weekStart": "2026-12-07"
 }
