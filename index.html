@@ -577,6 +577,20 @@
         var PHASE_LINE = { build: "工位逐个点亮", run: "看谁在跑、等谁批", tune: "本周收束" };
         var KIND = { commit: "仓提交", portal: "门户状态", handoff: "回交登记" };
         var state = { raw: null, load: "missing" };
+        function sourceOf(id) {
+          var sources = state.raw && state.raw.sources;
+          if (!sources || typeof sources !== "object") return null;
+          var src = sources[id];
+          return src && typeof src === "object" ? src : null;
+        }
+        function sourceDown(id) {
+          var src = sourceOf(id);
+          return !!(src && src.status === "error");
+        }
+        function miss(id) {
+          if (!sourceDown(id)) return MISSING;
+          return id === "portal" ? "门户失败" : "共享仓失败";
+        }
         var revealed = {};
         var timers = [];
         var shown = {};
@@ -592,10 +606,10 @@
         function str(v) {
           return typeof v === "string" && v.trim() ? v.trim() : null;
         }
-        function setSlot(node, text) {
+        function setSlot(node, text, missingText) {
           if (!node) return;
           if (text == null || text === "") {
-            node.textContent = MISSING;
+            node.textContent = missingText || MISSING;
             node.classList.add("is-missing");
           } else {
             node.textContent = text;
@@ -746,16 +760,17 @@
             grid.appendChild(cell);
           }
           var note = document.getElementById("cal-note");
-          if (!marks) note.textContent = "勾选待接入";
+          if (!marks) note.textContent = sourceDown("ai-cluster") ? "勾选共享仓失败" : "勾选待接入";
           else if (!any) note.textContent = "本周无登记勾选";
           else note.textContent = "";
         }
 
-        function fillApproval(body, gate, obj) {
+        function fillApproval(body, gate, obj, missingText) {
+          var gap = missingText || MISSING;
           body.replaceChildren();
           if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
-            body.appendChild(el("p", "miss", MISSING));
-            gate.textContent = MISSING;
+            body.appendChild(el("p", "miss", gap));
+            gate.textContent = gap;
             return;
           }
           var who = str(obj.waitingOn);
@@ -764,8 +779,8 @@
           var dur = waited(obj.waitingSince) || str(obj.waitingLabel);
           var detail = str(obj.detail);
           if (!who && !title && n == null && !dur && !detail) {
-            body.appendChild(el("p", "miss", MISSING));
-            gate.textContent = MISSING;
+            body.appendChild(el("p", "miss", gap));
+            gate.textContent = gap;
             return;
           }
           if (who) body.appendChild(el("p", "", "等 " + who));
@@ -785,7 +800,7 @@
           var box = document.getElementById("events");
           box.replaceChildren();
           var list = state.raw && state.raw.events;
-          if (!Array.isArray(list)) { box.appendChild(el("p", "miss", MISSING)); return; }
+          if (!Array.isArray(list)) { box.appendChild(el("p", "miss", miss("ai-cluster"))); return; }
           var used = 0;
           list.forEach(function (item) {
             if (!item) return;
@@ -808,7 +823,11 @@
           var box = document.getElementById("log");
           box.replaceChildren();
           var list = state.raw && state.raw.log;
-          if (!Array.isArray(list)) { box.appendChild(el("p", "miss", MISSING)); return; }
+          if (!Array.isArray(list)) {
+            var failed = sourceDown("portal") || sourceDown("ai-cluster");
+            box.appendChild(el("p", "miss", failed ? "读取失败" : MISSING));
+            return;
+          }
           var used = 0;
           list.forEach(function (item) {
             if (!item || !str(item.text)) return;
@@ -851,10 +870,10 @@
           return text + "%";
         }
 
-        function setCount(node, key, value, animate) {
+        function setCount(node, key, value, animate, missingText) {
           var text = formatCount(value);
           if (text == null) {
-            node.textContent = MISSING;
+            node.textContent = missingText || MISSING;
             node.classList.add("is-missing");
             shown[key] = null;
             return;
@@ -880,19 +899,21 @@
 
         function apply(animateCounts) {
           var raw = state.raw;
-          var counts = raw && raw.counts && typeof raw.counts === "object" ? raw.counts : {};
-          setCount(document.getElementById("c-north"), "north", counts.northStarUsed, animateCounts);
-          setCount(document.getElementById("c-prod"), "prod", counts.inProduction, animateCounts);
-          setCount(document.getElementById("c-first"), "first", counts.awaitingFirstReview, animateCounts);
-          setCount(document.getElementById("c-final"), "final", counts.awaitingFinalReview, animateCounts);
+          var counts = raw && raw.counts && typeof raw.counts === "object" && !Array.isArray(raw.counts) ? raw.counts : null;
+          var countMiss = counts ? MISSING : miss("portal");
+          setCount(document.getElementById("c-north"), "north", counts ? counts.northStarUsed : undefined, animateCounts, MISSING);
+          setCount(document.getElementById("c-prod"), "prod", counts ? counts.inProduction : undefined, animateCounts, countMiss);
+          setCount(document.getElementById("c-first"), "first", counts ? counts.awaitingFirstReview : undefined, animateCounts, countMiss);
+          setCount(document.getElementById("c-final"), "final", counts ? counts.awaitingFinalReview : undefined, animateCounts, countMiss);
 
+          var inputsKnown = raw && Array.isArray(raw.inputs);
           ["portal-orders", "yibao-uploads", "radar"].forEach(function (id) {
             var rec = inputRecord(id);
             var badge = document.getElementById("count-" + id);
             var hint = document.getElementById("hint-" + id);
             var row = document.getElementById("in-" + id);
             if (!rec) {
-              setSlot(badge, null);
+              setSlot(badge, null, id !== "radar" && !inputsKnown ? miss("portal") : MISSING);
               hint.textContent = INPUT_HINTS[id];
               row.classList.remove("is-active");
               return;
@@ -902,6 +923,8 @@
             row.classList.toggle("is-active", rec.active === true);
           });
 
+          var agentsKnown = raw && Array.isArray(raw.agents);
+          var agentMiss = agentsKnown ? MISSING : miss("ai-cluster");
           cards().forEach(function (card) {
             var id = card.getAttribute("data-agent");
             var rec = agentRecord(id);
@@ -910,9 +933,9 @@
             var chips = document.getElementById("chips-" + id);
             pill.classList.remove("run", "wait", "block", "miss");
             if (!rec) {
-              pill.textContent = MISSING;
+              pill.textContent = agentMiss;
               pill.classList.add("miss");
-              setSlot(task, null);
+              setSlot(task, null, agentMiss);
               chips.replaceChildren();
             } else {
               var view = statusView(rec.status);
@@ -933,16 +956,17 @@
           });
 
           var coord = raw && raw.coordinator && typeof raw.coordinator === "object" && !Array.isArray(raw.coordinator) ? raw.coordinator : null;
-          setSlot(document.getElementById("hub-line"), coord ? str(coord.line) : null);
+          setSlot(document.getElementById("hub-line"), coord ? str(coord.line) : null, coord ? MISSING : miss("ai-cluster"));
           var coordView = coord ? statusView(coord.status) : null;
           document.getElementById("halo").classList.toggle("hot", !!(coordView && coordView.tick === "on"));
 
           renderWeek();
           fillEvents();
           fillLog();
-          var approvals = raw && raw.approvals && typeof raw.approvals === "object" ? raw.approvals : {};
-          fillApproval(document.getElementById("appr-user-body"), document.getElementById("gate-user"), approvals.userFirst || null);
-          fillApproval(document.getElementById("appr-yibao-body"), document.getElementById("gate-yibao"), approvals.yibaoFinal || null);
+          var approvals = raw && raw.approvals && typeof raw.approvals === "object" && !Array.isArray(raw.approvals) ? raw.approvals : null;
+          var approvalMiss = approvals ? MISSING : miss("portal");
+          fillApproval(document.getElementById("appr-user-body"), document.getElementById("gate-user"), approvals ? approvals.userFirst || null : null, approvalMiss);
+          fillApproval(document.getElementById("appr-yibao-body"), document.getElementById("gate-yibao"), approvals ? approvals.yibaoFinal || null : null, approvalMiss);
 
           var report = raw && raw.weeklyReport && typeof raw.weeklyReport === "object" ? raw.weeklyReport : null;
           setSlot(document.getElementById("report-n"), report ? formatCount(report.effectiveDeliveries) : null);
@@ -975,6 +999,21 @@
             else if (state.load === "ok") document.getElementById("proj-line").textContent = "投影已读取 · 时间待接入";
             else document.getElementById("proj-line").textContent = "投影待接入";
           }
+          var warns = [];
+          var notes = [];
+          var portalSrc = sourceOf("portal");
+          var clusterSrc = sourceOf("ai-cluster");
+          if (portalSrc && portalSrc.status === "error") {
+            warns.push("门户失败");
+            if (str(portalSrc.message)) notes.push("门户：" + str(portalSrc.message));
+          }
+          if (clusterSrc && clusterSrc.status === "error") {
+            warns.push("共享仓失败");
+            if (str(clusterSrc.message)) notes.push("共享仓：" + str(clusterSrc.message));
+          }
+          var projLine = document.getElementById("proj-line");
+          if (warns.length) projLine.textContent = projLine.textContent + " · " + warns.join(" · ");
+          projLine.title = notes.join("\n");
         }
 
         function wirePath(card, face, sr) {

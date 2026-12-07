@@ -90,6 +90,15 @@
       "type": ["array", "null"],
       "items": { "$ref": "#/$defs/logEntry" }
     },
+    "sources": {
+      "description": "各数据源本次读取结果，只追加、不替代上面的业务字段。status 为 error 时，该源在本次没读到的字段沿用上一次投影里的值；页面上若这个字段仍然没有可显示的值，对应位置显示「门户失败」或「共享仓失败」。at 是本次判断时间，不参与「内容有没有变」的比较。",
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "ai-cluster": { "$ref": "#/$defs/sourceStatus" },
+        "portal": { "$ref": "#/$defs/sourceStatus" }
+      }
+    },
     "weeklyReport": {
       "description": "结尾北极星周报。",
       "type": ["object", "null"],
@@ -198,6 +207,25 @@
           "type": ["number", "null"]
         },
         "detail": { "type": ["string", "null"] }
+      }
+    },
+    "sourceStatus": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "description": "ok 表示该源主读取成功。error 表示令牌未配置，或队列/提交/门户列表没有读到。台账或任务详情失败写在 message 里，门户列表成功时 status 仍为 ok。",
+          "enum": ["ok", "error"]
+        },
+        "message": {
+          "description": "短说明：条数，或 HTTP 状态。不含令牌，也不含响应正文。",
+          "type": ["string", "null"]
+        },
+        "at": {
+          "description": "本次写入这条状态的时间，ISO 8601。",
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
       }
     },
     "logEntry": {

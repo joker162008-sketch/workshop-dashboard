@@ -1,5 +1,6 @@
 // 把门户任务列表和 ai-cluster 队列 / 提交投影成 data/projection.json。
-// 读不到的源整段省略，不写 0、不写占位。令牌只放在请求头里，不进日志和投影正文。
+// 两个源各自读取。某一源失败时保留 projection.json 里该源上一次的字段，并在 sources 记下 ok/error。
+// 不写 0 冒充没读到的新数据。令牌只放在请求头里，不进日志和投影正文。
 
 const CLUSTER = 'joker162008-sketch/ai-cluster';
 const PORTAL = 'https://gongfang.derex.cc.cd';
@@ -198,31 +199,75 @@ function byTimeDesc(a, b) {
   return timeValue(b.at) - timeValue(a.at);
 }
 
+function kindLines(entries, kinds) {
+  if (!Array.isArray(entries)) return [];
+  return entries.filter((item) => item && kinds.includes(item.kind) && item.text);
+}
+
+// 两路都有日志时先各留几条，再按时间填满。只按时间取前 20 会把较早的门户行全部挤掉。
+export function mergeLog(clusterLines, portalLines, limit = 20) {
+  const rank = (lines) => (Array.isArray(lines) ? lines : []).filter((item) => item && item.text).slice().sort(byTimeDesc);
+  const cluster = rank(clusterLines);
+  const portal = rank(portalLines);
+  if (!cluster.length) return portal.slice(0, limit);
+  if (!portal.length) return cluster.slice(0, limit);
+  const reserve = Math.min(4, cluster.length, portal.length, Math.floor(limit / 2));
+  const picked = [];
+  const seen = new Set();
+  const push = (item) => {
+    if (!item || seen.has(item) || picked.length >= limit) return;
+    seen.add(item);
+    picked.push(item);
+  };
+  for (let i = 0; i < reserve; i += 1) {
+    push(cluster[i]);
+    push(portal[i]);
+  }
+  const rest = cluster.slice(reserve).concat(portal.slice(reserve)).sort(byTimeDesc);
+  for (const item of rest) push(item);
+  return picked.sort(byTimeDesc);
+}
+
 export function buildProjection(input) {
   const now = input.now instanceof Date ? input.now : new Date(input.now);
   const queue = input.queue == null ? null : input.queue.map((file) => parseQueueFile(file.name, file.text)).filter(Boolean);
   const commits = input.commits == null ? null : input.commits;
   const portal = input.portal == null ? null : input.portal;
-  if (queue == null && commits == null && portal == null) return null;
+  const previous = input.previous && typeof input.previous === 'object' && !Array.isArray(input.previous) ? input.previous : null;
+  const retain = input.retain && typeof input.retain === 'object' ? input.retain : {};
+  const carrying = Boolean(previous && (retain.queue || retain.commits || retain.ledger || retain.portal || retain.portalDetails));
+  if (queue == null && commits == null && portal == null && !carrying && !input.sources) return null;
 
   const out = { schemaVersion: 1, generatedAt: now.toISOString() };
   if (queue) {
     const agents = agentsFromQueue(queue);
     if (agents.length) out.agents = agents;
     out.coordinator = coordinatorFrom(queue);
+  } else if (retain.queue && previous) {
+    if (Array.isArray(previous.agents) && previous.agents.length) out.agents = previous.agents;
+    if (previous.coordinator && typeof previous.coordinator === 'object' && !Array.isArray(previous.coordinator)) {
+      out.coordinator = previous.coordinator;
+    }
   }
+  let clusterLines = [];
   if (commits) {
     const made = commitEntries(commits);
-    const logs = made.log.slice();
-    if (portal && portal.detailsComplete) logs.push(...portalLog(portal.tasks));
-    out.log = logs.sort(byTimeDesc).slice(0, 20);
+    clusterLines = made.log;
     out.events = made.events.sort(byTimeDesc).slice(0, 12);
     out.weekStart = singaporeDate(now);
     out.calendar = calendarMarks(now, commits, queue || []);
-  } else if (portal && portal.detailsComplete) {
-    const logs = portalLog(portal.tasks).sort(byTimeDesc).slice(0, 20);
-    if (logs.length) out.log = logs;
+  } else if (retain.commits && previous) {
+    if (Array.isArray(previous.events)) out.events = previous.events;
+    if (Array.isArray(previous.calendar)) out.calendar = previous.calendar;
+    if (typeof previous.weekStart === 'string') out.weekStart = previous.weekStart;
+    clusterLines = kindLines(previous.log, ['commit', 'handoff']);
   }
+  let portalLines = [];
+  if (portal && portal.detailsComplete) portalLines = portalLog(portal.tasks);
+  else if ((retain.portal || retain.portalDetails) && previous) portalLines = kindLines(previous.log, ['portal']);
+  const merged = mergeLog(clusterLines, portalLines, 20);
+  if (commits) out.log = merged;
+  else if (merged.length) out.log = merged;
   if (portal) {
     const tasks = portal.tasks;
     out.counts = {
@@ -242,11 +287,23 @@ export function buildProjection(input) {
     if (portal.detailsComplete) {
       const uploads = tasks.reduce((sum, task) => sum + (Array.isArray(task.media && task.media.items) ? task.media.items.length : 0), 0);
       inputs.push({ id: 'yibao-uploads', count: uploads, active: uploads > 0 });
+    } else if (retain.portalDetails && previous && Array.isArray(previous.inputs)) {
+      const kept = previous.inputs.find((item) => item && item.id === 'yibao-uploads');
+      if (kept) inputs.push(kept);
     }
     out.inputs = inputs;
+  } else if (retain.portal && previous) {
+    if (previous.counts && typeof previous.counts === 'object' && !Array.isArray(previous.counts)) out.counts = previous.counts;
+    if (previous.approvals && typeof previous.approvals === 'object' && !Array.isArray(previous.approvals)) out.approvals = previous.approvals;
+    if (Array.isArray(previous.inputs)) out.inputs = previous.inputs;
   }
-  const report = parseLedger(input.ledger);
-  if (report) out.weeklyReport = report;
+  if (retain.ledger && previous && previous.weeklyReport && typeof previous.weeklyReport === 'object' && !Array.isArray(previous.weeklyReport)) {
+    out.weeklyReport = previous.weeklyReport;
+  } else if (!retain.ledger) {
+    const report = parseLedger(input.ledger);
+    if (report) out.weeklyReport = report;
+  }
+  if (input.sources && typeof input.sources === 'object' && !Array.isArray(input.sources)) out.sources = input.sources;
   return out;
 }
 
@@ -274,6 +331,20 @@ export function projectionChanged(previousText, next) {
   const strip = (obj) => {
     const copy = { ...obj };
     delete copy.generatedAt;
+    if (copy.sources && typeof copy.sources === 'object' && !Array.isArray(copy.sources)) {
+      const sources = {};
+      for (const key of Object.keys(copy.sources)) {
+        const value = copy.sources[key];
+        if (value && typeof value === 'object' && !Array.isArray(value)) {
+          const item = { ...value };
+          delete item.at;
+          sources[key] = item;
+        } else {
+          sources[key] = value;
+        }
+      }
+      copy.sources = sources;
+    }
     return serialize(copy);
   };
   return strip(previous) !== strip(next);
@@ -287,36 +358,118 @@ function headers(token, accept) {
   };
 }
 
-async function getJson(fetchImpl, url, token, accept) {
-  const response = await fetchImpl(url, { headers: headers(token, accept) });
-  if (!response.ok) throw new Error(`http ${response.status}`);
-  return response.json();
+function redact(text, token) {
+  let out = String(text ?? '');
+  const secret = String(token || '').trim();
+  if (secret) out = out.split(secret).join('[redacted]');
+  return out
+    .replace(/Bearer\s+\S+/gi, 'Bearer [redacted]')
+    .replace(/\b(ghp_|gho_|ghu_|ghs_|ghr_|github_pat_)[A-Za-z0-9_]+/g, '$1[redacted]');
 }
 
-export async function loadCluster(fetchImpl, token) {
+function snippet(text, token, max = 160) {
+  const clean = redact(text, token).replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  return clean.length > max ? `${clean.slice(0, max)}…` : clean;
+}
+
+function hrefOf(url) {
+  return url instanceof URL ? url.href : String(url);
+}
+
+async function readBody(response) {
+  if (response && typeof response.text === 'function') {
+    try { return await response.text(); } catch (err) { return String(err && err.message || err); }
+  }
+  if (response && typeof response.json === 'function') {
+    try { return JSON.stringify(await response.json()); } catch (err) { return String(err && err.message || err); }
+  }
+  return '';
+}
+
+function httpError(status, url, raw, token) {
+  const error = new Error(status ? `http ${status}` : '网络错误');
+  error.status = status || 0;
+  error.url = hrefOf(url);
+  error.snippet = snippet(raw, token);
+  return error;
+}
+
+function failText(err) {
+  if (err && err.status) return `HTTP ${err.status}`;
+  return '网络错误';
+}
+
+async function getJson(fetchImpl, url, token, accept, log, source) {
+  const href = hrefOf(url);
+  const say = (line) => {
+    if (typeof log === 'function') log(redact(line, token));
+  };
+  let response;
+  try {
+    response = await fetchImpl(url, { headers: headers(token, accept) });
+  } catch (err) {
+    const error = httpError(0, href, err && err.message, token);
+    say(`${source} ${href} → 网络错误 ${error.snippet || '请求失败'}`);
+    throw error;
+  }
+  const raw = await readBody(response);
+  const status = Number(response && response.status) || 0;
+  if (!response || !response.ok) {
+    const error = httpError(status, href, raw, token);
+    say(`${source} ${href} → ${status || '网络错误'}${error.snippet ? ` ${error.snippet}` : ''}`);
+    throw error;
+  }
+  try {
+    const parsed = raw ? JSON.parse(raw) : null;
+    say(`${source} ${href} → ${status || 200}`);
+    return parsed;
+  } catch {
+    const error = httpError(status, href, raw, token);
+    error.message = '响应不是 JSON';
+    say(`${source} ${href} → ${status || 200} 响应不是 JSON${error.snippet ? ` ${error.snippet}` : ''}`);
+    throw error;
+  }
+}
+
+export async function loadCluster(fetchImpl, token, log) {
+  const say = typeof log === 'function' ? (line) => log(redact(line, token)) : () => {};
   const root = `https://api.github.com/repos/${CLUSTER}`;
   let queue = null;
   let commits = null;
   let ledger = '';
+  let queueFailed = false;
+  let commitsFailed = false;
+  let ledgerFailed = false;
+  let queueError = '';
+  let commitsError = '';
+  let ledgerError = '';
+  const queueUrl = `${root}/contents/queue`;
   try {
-    const listing = await getJson(fetchImpl, `${root}/contents/queue`, token, 'application/vnd.github+json');
-    if (!Array.isArray(listing)) throw new Error('http queue');
+    const listing = await getJson(fetchImpl, queueUrl, token, 'application/vnd.github+json', say, 'ai-cluster');
+    if (!Array.isArray(listing)) throw httpError(0, queueUrl, '队列目录不是数组', token);
     const files = [];
     for (const item of listing) {
       if (!item || item.type !== 'file' || !/^Q-\d{3,}-/.test(item.name)) continue;
-      const file = await getJson(fetchImpl, `${root}/contents/queue/${encodeURIComponent(item.name)}`, token, 'application/vnd.github+json');
+      const fileUrl = `${root}/contents/queue/${encodeURIComponent(item.name)}`;
+      const file = await getJson(fetchImpl, fileUrl, token, 'application/vnd.github+json', say, 'ai-cluster');
       files.push({ name: item.name, text: Buffer.from(String(file.content || '').replace(/\n/g, ''), 'base64').toString('utf8') });
     }
     queue = files;
-  } catch {
+    say(`ai-cluster 队列 ${files.length} 个文件 ${queueUrl}`);
+  } catch (err) {
+    queueFailed = true;
     queue = null;
+    queueError = failText(err);
   }
+  const listUrl = `${root}/commits?per_page=15`;
   try {
-    const listed = await getJson(fetchImpl, `${root}/commits?per_page=15`, token, 'application/vnd.github+json');
-    if (!Array.isArray(listed)) throw new Error('http commits');
+    const listed = await getJson(fetchImpl, listUrl, token, 'application/vnd.github+json', say, 'ai-cluster');
+    if (!Array.isArray(listed)) throw httpError(0, listUrl, '提交列表不是数组', token);
     commits = [];
     for (const item of listed) {
-      const detail = await getJson(fetchImpl, `${root}/commits/${item.sha}`, token, 'application/vnd.github+json');
+      const detailUrl = `${root}/commits/${encodeURIComponent(item.sha)}`;
+      const detail = await getJson(fetchImpl, detailUrl, token, 'application/vnd.github+json', say, 'ai-cluster');
       commits.push({
         sha: item.sha,
         message: detail.commit && detail.commit.message,
@@ -324,84 +477,199 @@ export async function loadCluster(fetchImpl, token) {
         files: Array.isArray(detail.files) ? detail.files.map((file) => ({ filename: file.filename, patch: file.patch || '' })) : [],
       });
     }
-  } catch {
+    say(`ai-cluster 提交 ${commits.length} 条 ${listUrl}`);
+  } catch (err) {
+    commitsFailed = true;
     commits = null;
+    commitsError = failText(err);
   }
+  const ledgerUrl = `${root}/contents/handoffs/WORKSHOP-LEDGER.md`;
   try {
-    const file = await getJson(fetchImpl, `${root}/contents/handoffs/WORKSHOP-LEDGER.md`, token, 'application/vnd.github+json');
+    const file = await getJson(fetchImpl, ledgerUrl, token, 'application/vnd.github+json', say, 'ai-cluster');
     ledger = Buffer.from(String(file.content || '').replace(/\n/g, ''), 'base64').toString('utf8');
-  } catch {
+    say(`ai-cluster 台账已读 ${ledgerUrl}`);
+  } catch (err) {
+    ledgerFailed = true;
     ledger = '';
+    ledgerError = failText(err);
   }
-  return { ok: queue != null || commits != null, queue, commits, ledger };
+  const parts = [];
+  if (queueFailed) parts.push(`队列失败 ${queueError}`);
+  else parts.push(`队列 ${queue.length} 个文件`);
+  if (commitsFailed) parts.push(`提交失败 ${commitsError}`);
+  else parts.push(`提交 ${commits.length} 条`);
+  if (ledgerFailed) parts.push(`台账失败 ${ledgerError}`);
+  else parts.push('台账已读');
+  const status = queueFailed || commitsFailed ? 'error' : 'ok';
+  const message = redact(parts.join('，'), token);
+  say(`ai-cluster 结果 ${status} ${message}`);
+  return {
+    ok: queue != null || commits != null,
+    status,
+    message,
+    queue,
+    commits,
+    ledger,
+    queueFailed,
+    commitsFailed,
+    ledgerFailed,
+  };
 }
 
-export async function loadPortal(fetchImpl, token) {
+export async function loadPortal(fetchImpl, token, log) {
+  const say = typeof log === 'function' ? (line) => log(redact(line, token)) : () => {};
   const tasks = [];
+  const seenIds = new Set();
   let before = null;
+  let truncated = false;
   try {
     for (let page = 0; page < 20; page += 1) {
       const url = new URL(`${PORTAL}/portal/workshop`);
       if (before) url.searchParams.set('before', before);
-      const body = await getJson(fetchImpl, url, token, 'application/json');
-      if (!body || body.ok !== true || !Array.isArray(body.tasks)) throw new Error('http portal');
-      tasks.push(...body.tasks);
-      if (!body.before) break;
-      before = body.before;
-      if (page === 19) throw new Error('http portal');
+      const body = await getJson(fetchImpl, url, token, 'application/json', say, 'portal');
+      if (!body || body.ok !== true || !Array.isArray(body.tasks)) {
+        throw httpError(200, url, body ? JSON.stringify(body) : '空响应', token);
+      }
+      let added = 0;
+      for (const task of body.tasks) {
+        const id = task && task.id != null ? String(task.id) : '';
+        if (id && seenIds.has(id)) continue;
+        if (id) seenIds.add(id);
+        tasks.push(task);
+        added += 1;
+      }
+      const next = (typeof body.before === 'string' || typeof body.before === 'number') && String(body.before)
+        ? String(body.before)
+        : '';
+      if (!next || next === before || body.tasks.length === 0 || added === 0) break;
+      if (page === 19) truncated = true;
+      before = next;
     }
-  } catch {
-    return { ok: false };
+  } catch (err) {
+    const message = redact(`列表失败 ${failText(err)}`, token);
+    say(`portal 结果 error 任务 0 ${message}`);
+    return { ok: false, status: 'error', message };
   }
+  say(`portal 任务 ${tasks.length} 条 ${PORTAL}/portal/workshop`);
   let detailsComplete = tasks.length <= 60;
+  let detailError = '';
+  let detailOk = 0;
+  if (!detailsComplete) detailError = '任务超过 60 条，未逐条拉详情';
   if (detailsComplete) {
     for (const summary of tasks) {
+      const detailUrl = `${PORTAL}/portal/workshop/${encodeURIComponent(summary.id)}`;
       try {
-        const body = await getJson(fetchImpl, `${PORTAL}/portal/workshop/${summary.id}`, token, 'application/json');
-        if (!body || body.ok !== true || !body.task) throw new Error('http portal');
+        const body = await getJson(fetchImpl, detailUrl, token, 'application/json', say, 'portal');
+        if (!body || body.ok !== true || !body.task) throw httpError(200, detailUrl, body ? JSON.stringify(body) : '空响应', token);
         summary.media = body.task.media;
         summary.status_log = body.task.status_log;
         if (body.task.updated_at) summary.updated_at = body.task.updated_at;
-      } catch {
+        detailOk += 1;
+      } catch (err) {
         detailsComplete = false;
+        detailError = failText(err);
         break;
       }
     }
   }
-  return { ok: true, portal: { tasks, detailsComplete } };
+  const message = redact(`${detailsComplete
+    ? `任务 ${tasks.length} 条，详情 ${detailOk} 条`
+    : `任务 ${tasks.length} 条，详情未齐 ${detailError}`}${truncated ? '，分页在 20 页处截断' : ''}`, token);
+  say(`portal 结果 ok ${message}`);
+  return { ok: true, status: 'ok', message, portal: { tasks, detailsComplete } };
+}
+
+function parsePrevious(text) {
+  if (!text || !String(text).trim()) return null;
+  try {
+    const value = JSON.parse(text);
+    if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+  } catch { /* 旧文件坏了就当没有 */ }
+  return null;
+}
+
+function hasPayload(obj) {
+  if (!obj) return false;
+  return ['counts', 'approvals', 'inputs', 'agents', 'coordinator', 'events', 'calendar', 'log', 'weeklyReport', 'weekStart']
+    .some((key) => obj[key] != null);
 }
 
 export async function run(env, io) {
   const clusterToken = String(env.AI_CLUSTER_READ_TOKEN || '').trim();
   const portalToken = String(env.GONGFANG_REVIEW_ADMIN_TOKEN || '').trim();
+  const say = (line) => {
+    if (typeof io.log === 'function') io.log(redact(redact(line, clusterToken), portalToken));
+  };
   if (!clusterToken && !portalToken) {
-    io.log('未配置 AI_CLUSTER_READ_TOKEN 与 GONGFANG_REVIEW_ADMIN_TOKEN，不写入投影。');
+    say('未配置 AI_CLUSTER_READ_TOKEN 与 GONGFANG_REVIEW_ADMIN_TOKEN，不写入投影。');
     return { wrote: false, reason: 'no-secrets' };
   }
   const now = io.now ? io.now() : new Date();
-  const cluster = clusterToken ? await loadCluster(io.fetch, clusterToken) : { ok: false, queue: null, commits: null, ledger: '' };
-  const portal = portalToken ? await loadPortal(io.fetch, portalToken) : { ok: false };
-  if (!cluster.ok && !portal.ok) {
-    io.log('数据源都没有读到，不写入投影。');
-    return { wrote: false, reason: 'sources-failed' };
+  const at = now.toISOString();
+  let previousText = '';
+  try { previousText = await io.readFile(io.file); } catch { previousText = ''; }
+  const previous = parsePrevious(previousText);
+  const cluster = clusterToken
+    ? await loadCluster(io.fetch, clusterToken, say)
+    : {
+      ok: false,
+      status: 'error',
+      message: '未配置 AI_CLUSTER_READ_TOKEN',
+      queue: null,
+      commits: null,
+      ledger: '',
+      queueFailed: true,
+      commitsFailed: true,
+      ledgerFailed: true,
+    };
+  if (!clusterToken) say(`ai-cluster 未配置 AI_CLUSTER_READ_TOKEN，跳过 https://api.github.com/repos/${CLUSTER}`);
+  const portal = portalToken
+    ? await loadPortal(io.fetch, portalToken, say)
+    : { ok: false, status: 'error', message: '未配置 GONGFANG_REVIEW_ADMIN_TOKEN' };
+  if (!portalToken) say(`portal 未配置 GONGFANG_REVIEW_ADMIN_TOKEN，跳过 ${PORTAL}/portal/workshop`);
+  const retain = {
+    queue: Boolean(cluster.queueFailed),
+    commits: Boolean(cluster.commitsFailed),
+    ledger: Boolean(cluster.ledgerFailed),
+    portal: !portal.ok,
+    portalDetails: Boolean(portal.ok && portal.portal && !portal.portal.detailsComplete),
+  };
+  if (retain.queue && previous && (previous.agents || previous.coordinator)) say('ai-cluster 队列失败，保留上次的智能体与总协调');
+  if (retain.commits && previous && (previous.events || previous.calendar || kindLines(previous.log, ['commit', 'handoff']).length)) {
+    say('ai-cluster 提交失败，保留上次的事件、周历和提交日志');
   }
+  if (retain.ledger && previous && previous.weeklyReport) say('ai-cluster 台账失败，保留上次的周报');
+  if (retain.portal && previous && (previous.counts || previous.approvals || previous.inputs || kindLines(previous.log, ['portal']).length)) {
+    say('portal 读取失败，保留上次的计数、审批、输入和门户日志');
+  }
+  if (retain.portalDetails && previous && (previous.inputs || kindLines(previous.log, ['portal']).length)) {
+    say('portal 详情未齐，保留上次的上传数和门户日志');
+  }
+  const sources = {
+    'ai-cluster': { status: cluster.status || (cluster.ok ? 'ok' : 'error'), message: cluster.message || (cluster.ok ? '已读' : '读取失败'), at },
+    portal: { status: portal.ok ? 'ok' : 'error', message: portal.message || (portal.ok ? '已读' : '读取失败'), at },
+  };
   const next = buildProjection({
     now,
-    queue: cluster.queue,
-    commits: cluster.commits,
+    queue: cluster.queueFailed ? null : cluster.queue,
+    commits: cluster.commitsFailed ? null : cluster.commits,
     ledger: cluster.ledger,
     portal: portal.ok ? portal.portal : null,
+    previous,
+    retain,
+    sources,
   });
-  if (!next) return { wrote: false, reason: 'empty' };
-  let previous = '';
-  try { previous = await io.readFile(io.file); } catch { previous = ''; }
-  if (!projectionChanged(previous, next)) {
-    io.log('投影内容无变化，不提交。');
+  if (!next || !hasPayload(next)) {
+    say('数据源都没有读到，不写入投影。');
+    return { wrote: false, reason: 'sources-failed' };
+  }
+  if (!projectionChanged(previousText, next)) {
+    say('投影内容无变化，不提交。');
     return { wrote: false, reason: 'unchanged' };
   }
   await io.writeFile(io.file, serialize(next));
-  io.log('已写入投影。');
-  return { wrote: true };
+  say('已写入投影。');
+  return { wrote: true, sources };
 }
 
 import { pathToFileURL } from 'node:url';
@@ -415,7 +683,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     writeFile: (file, text) => writeFile(file, text),
     log: (line) => console.log(line),
   }).catch((err) => {
-    console.error(String(err && err.message || err).replace(/Bearer\s+\S+/gi, 'Bearer [redacted]'));
+    const text = redact(redact(String(err && err.message || err), process.env.AI_CLUSTER_READ_TOKEN), process.env.GONGFANG_REVIEW_ADMIN_TOKEN);
+    console.error(text);
     process.exit(1);
   });
 }
