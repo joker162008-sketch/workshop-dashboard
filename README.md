@@ -8,8 +8,8 @@ GitHub Pages 静态站（`derex.cn.mt`）。页面只有 `index.html`，动效�
 
 所有数字和状态只来自同仓 `data/projection.json`（门户状态 + 共享仓回执的自动投影，v4 单 B）。页面 `fetch` 这个文件，约每 60 秒重读一次。
 
-- 仓里**还没有**这份投影。请不要提交带数字的占位 JSON。
 - 文件不存在、JSON 无效、字段缺失、值为 `null`、类型不符：该处显示 **待接入**。
+- 投影由 GitHub Actions 写入。读不到的源整段省略，不写 0 冒充。两个 secret 都没配时，工作流不提交 `projection.json`。
 - 显式空数组是真实空态：事件链写「暂无事件」，日志写「暂无回执」，周历写「本周无登记勾选」。
 - `0` 是合法数字，会照实显示。
 - 智能体名单、专属色、输入源名称是静态配置，写在 `index.html` 里。
@@ -55,6 +55,38 @@ GitHub Pages 静态站（`derex.cn.mt`）。页面只有 `index.html`，动效�
 | 周次 | `weeklyReport.weekId` |
 
 状态取值：`running` / `done` / `waiting` / `blocked` / `idle`，也认「在跑、已完成、等待、卡住、空闲、已启用」。只有 `running` 与 `done` 会把状态勾翻绿。
+
+## 定时投影
+
+工作流 `.github/workflows/projection.yml` 约每 15 分钟跑一次，也可以手动触发。脚本是 `scripts/projection.mjs`，只用 Node 内置能力。内容（不算生成时间）有变化才提交回 `main`。
+
+需要在 **本仓** 配两个 Actions secret：打开 GitHub 上的 `joker162008-sketch/workshop-dashboard` → **Settings → Secrets and variables → Actions → New repository secret**。
+
+| Secret | 最小权限 | 用来读什么 |
+| --- | --- | --- |
+| `AI_CLUSTER_READ_TOKEN` | 细粒度个人访问令牌，只勾选仓库 `joker162008-sketch/ai-cluster`，权限 **Contents: Read-only** | `queue/`、最近提交、`handoffs/WORKSHOP-LEDGER.md` |
+| `GONGFANG_REVIEW_ADMIN_TOKEN` | 门户工坊管理员 Bearer 原文（服务端存的是它的 SHA-256，这里填原文） | `GET https://gongfang.derex.cc.cd/portal/workshop` 任务列表，以及单条任务详情里的素材和状态日志 |
+
+配好后：本仓 **Actions → 投影 → Run workflow**，选 `main` 再运行。成功且数据有变化时，会多一个「更新工坊投影」提交。若 main 开了分支保护、不允许 Actions 推送，需要给 `github-actions[bot]` 放行，否则提交步骤会失败，页面仍停在上一次投影。
+
+字段从哪来、哪些仍会待接入，见脚本注释和下面这张表。单测：`node --test scripts/projection.test.mjs`。
+
+| 投影字段 | 数据源 | 读不到时 |
+| --- | --- | --- |
+| `agents` 里的 grok / devin / pax | 队列 `executor`：r740→Grok，devin→Devin，pax→Pax；status pending/claimed/done/failed | 省略该智能体 |
+| `coordinator` | 队列里优先级最高的一单 | 省略 |
+| `log` 的 commit、`events`、`calendar` | ai-cluster 最近 15 条提交 | 省略（不写成「暂无」） |
+| `log` 的 handoff | 提交碰到 `handoffs/results-*`，或队列补丁把 status 改成 done | 没有这类提交就不写这一条 |
+| `weeklyReport` | 台账里仅当存在完整的 `<!-- projection-weekly -->` 块 | 现有台账是散文，解析不可靠，省略 |
+| `counts.inProduction` | 门户状态 处理中、生产中、修改中 | 门户失败则整组 `counts` 省略 |
+| `counts.awaitingFirstReview` | 门户状态 待初审 | 同上 |
+| `counts.awaitingFinalReview` | 门户状态 待终审 | 同上 |
+| `approvals.userFirst` / `yibaoFinal` | 待初审等用户，待终审等怡宝；开始时间优先用状态日志，否则用 `updated_at` | 门户失败则省略 |
+| `inputs` portal-orders | 状态为已提交或待初审的任务数 | 门户失败则省略 |
+| `inputs` yibao-uploads | 任务详情里的 `media.items` 条数；列表接口本身不带素材，要逐条详情都成功才写 | 详情不齐则省略 |
+| `log` 的 portal | 任务详情里的 `status_log` | 详情不齐则不写门户日志 |
+
+这些字段没有数据源，投影程序不会写，页面保持待接入：`counts.northStarUsed`（「实际使用」没有登记）、`inputs` 的 radar、Serena / Modal / Codex 的状态（队列没有这些 executor）。
 
 ## 本地查看
 
