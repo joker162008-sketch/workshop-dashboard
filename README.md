@@ -9,7 +9,7 @@ GitHub Pages 静态站（`derex.cn.mt`）。页面只有 `index.html`，动效�
 所有数字和状态只来自同仓 `data/projection.json`（门户状态 + 共享仓回执的自动投影，v4 单 B）。页面 `fetch` 这个文件，约每 60 秒重读一次。
 
 - 文件不存在、JSON 无效、字段缺失、值为 `null`、类型不符：该处显示 **待接入**。
-- 投影由 GitHub Actions 写入。读不到的源整段省略，不写 0 冒充。两个 secret 都没配时，工作流不提交 `projection.json`。
+- 投影由 GitHub Actions 写入。某个源这次没读到时，保留文件里该源上一次的字段，不写 0 冒充，并在 `sources` 记下 `ok` / `error`。两个 secret 都没配时，工作流不提交 `projection.json`。
 - 显式空数组是真实空态：事件链写「暂无事件」，日志写「暂无回执」，周历写「本周无登记勾选」。
 - `0` 是合法数字，会照实显示。
 - 智能体名单、专属色、输入源名称是静态配置，写在 `index.html` 里。
@@ -73,18 +73,19 @@ GitHub Pages 静态站（`derex.cn.mt`）。页面只有 `index.html`，动效�
 
 | 投影字段 | 数据源 | 读不到时 |
 | --- | --- | --- |
-| `agents` 里的 grok / devin / pax | 队列 `executor`：r740→Grok，devin→Devin，pax→Pax；status pending/claimed/done/failed | 省略该智能体 |
-| `coordinator` | 队列里优先级最高的一单 | 省略 |
-| `log` 的 commit、`events`、`calendar` | ai-cluster 最近 15 条提交 | 省略（不写成「暂无」） |
+| `agents` 里的 grok / devin / pax | 队列 `executor`：r740→Grok，devin→Devin，pax→Pax；status pending/claimed/done/failed | 队列失败则保留上次的智能体；读到了但没有该 executor 才省略该智能体 |
+| `coordinator` | 队列里优先级最高的一单 | 队列失败则保留上次的总协调 |
+| `log` 的 commit、`events`、`calendar` | ai-cluster 最近 15 条提交 | 提交列表失败则保留上次的事件、周历和提交日志（不写成「暂无」） |
 | `log` 的 handoff | 提交碰到 `handoffs/results-*`，或队列补丁把 status 改成 done | 没有这类提交就不写这一条 |
-| `weeklyReport` | 台账里仅当存在完整的 `<!-- projection-weekly -->` 块 | 现有台账是散文，解析不可靠，省略 |
-| `counts.inProduction` | 门户状态 处理中、生产中、修改中 | 门户失败则整组 `counts` 省略 |
+| `weeklyReport` | 台账里仅当存在完整的 `<!-- projection-weekly -->` 块 | 台账文件读失败则保留上次周报。文件读到了但没有这块，仍省略 |
+| `counts.inProduction` | 门户状态 处理中、生产中、修改中 | 门户失败则保留上次的 `counts`；没有上次值才省略 |
 | `counts.awaitingFirstReview` | 门户状态 待初审 | 同上 |
 | `counts.awaitingFinalReview` | 门户状态 待终审 | 同上 |
-| `approvals.userFirst` / `yibaoFinal` | 待初审等用户，待终审等怡宝；开始时间优先用状态日志，否则用 `updated_at` | 门户失败则省略 |
-| `inputs` portal-orders | 状态为已提交或待初审的任务数 | 门户失败则省略 |
-| `inputs` yibao-uploads | 任务详情里的 `media.items` 条数；列表接口本身不带素材，要逐条详情都成功才写 | 详情不齐则省略 |
-| `log` 的 portal | 任务详情里的 `status_log` | 详情不齐则不写门户日志 |
+| `approvals.userFirst` / `yibaoFinal` | 待初审等用户，待终审等怡宝；开始时间优先用状态日志，否则用 `updated_at` | 门户失败则保留上次的审批；没有上次值才省略 |
+| `inputs` portal-orders | 状态为已提交或待初审的任务数 | 门户失败则保留上次的输入 |
+| `inputs` yibao-uploads | 任务详情里的 `media.items` 条数；列表接口本身不带素材，要逐条详情都成功才写 | 详情不齐则保留上次的上传数 |
+| `log` 的 portal | 任务详情里的 `status_log` | 详情不齐则保留上次的门户日志。和提交日志合并时各自先留位置，避免被前 20 条提交挤掉 |
+| `sources` | 每个源的 `status`（ok/error）、`message`、`at` | 只追加。失败原因的响应片段打在工作流日志里，不写进这个文件 |
 
 这些字段没有数据源，投影程序不会写，页面保持待接入：`counts.northStarUsed`（「实际使用」没有登记）、`inputs` 的 radar、Serena / Modal / Codex 的状态（队列没有这些 executor）。
 
