@@ -9,6 +9,17 @@
       "task": "handoffs/r740-sz-seg14-concat-2026-12-05.md"
     }
   ],
+  "approvals": {
+    "userFirst": {
+      "count": 1,
+      "title": "上传的音频：smoke-test-tone.mp3",
+      "waitingOn": "用户",
+      "waitingSince": "2026-12-05T23:20:56.253Z"
+    },
+    "yibaoFinal": {
+      "count": 0
+    }
+  },
   "calendar": [
     {
       "date": "2026-12-07",
@@ -18,6 +29,11 @@
   "coordinator": {
     "line": "最近完成 handoffs/r740-sz-seg14-concat-2026-12-05.md",
     "status": "done"
+  },
+  "counts": {
+    "awaitingFinalReview": 0,
+    "awaitingFirstReview": 1,
+    "inProduction": 1
   },
   "events": [
     {
@@ -81,7 +97,20 @@
       "title": "sz seg-3/4 compose (duration follows audio, archive version) 2026-12-05"
     }
   ],
-  "generatedAt": "2026-12-07T08:44:38.168Z",
+  "generatedAt": "2026-12-07T10:46:43.187Z",
+  "inputs": [
+    {
+      "active": true,
+      "count": 1,
+      "hint": "上传的音频：smoke-test-tone.mp3",
+      "id": "portal-orders"
+    },
+    {
+      "active": true,
+      "count": 1,
+      "id": "yibao-uploads"
+    }
+  ],
   "log": [
     {
       "at": "2026-12-07T00:31:55Z",
@@ -102,6 +131,11 @@
       "at": "2026-12-06T12:40:40Z",
       "kind": "commit",
       "text": "task: workshop dashboard visual redesign spec (benchmark Grok Bot workbench demo, user 2026-12-06)"
+    },
+    {
+      "at": "2026-12-05T23:20:56.253Z",
+      "kind": "portal",
+      "text": "上传的音频：smoke-test-tone.mp3 → 待初审"
     },
     {
       "at": "2026-12-05T23:20:18Z",
@@ -164,37 +198,32 @@
       "text": "回交 handoffs/results-sz-seg34-compose-2026-12-05/SHA256SUMS.txt、handoffs/results-sz-seg34-compose-2026-12-05/extract_frames.py、handoffs/results-sz-seg34-compose-2026-12-05/line_timestamps_seg3.json"
     },
     {
-      "at": "2026-12-05T11:29:59Z",
-      "kind": "commit",
-      "text": "sz: final assembly task book pre-positioned"
+      "at": "2026-12-05T09:21:12.614+00:00",
+      "kind": "portal",
+      "text": "千字文 → 生产中"
     },
     {
-      "at": "2026-12-05T11:28:15Z",
-      "kind": "commit",
-      "text": "rules: 2026-12-05 division update - image output to R740/Grok self-serve, Codex docs/masters only"
+      "at": "2026-12-05T03:16:12.315441+00:00",
+      "kind": "portal",
+      "text": "上传的音频：smoke-test-tone.mp3 → 已提交"
     },
     {
-      "at": "2026-12-05T11:14:31Z",
-      "kind": "commit",
-      "text": "sz seg34 scenes b64 3/3"
-    },
-    {
-      "at": "2026-12-05T11:14:31Z",
-      "kind": "handoff",
-      "text": "回交 handoffs/results-sz-seg34-scenes-2026-12-05/scene-seg4-mengmu.b64.part-02、handoffs/results-sz-seg34-scenes-2026-12-05/scene-seg4-mengmu.b64.part-03"
+      "at": "2026-12-04T10:38:49.607+00:00",
+      "kind": "portal",
+      "text": "幼儿园消防培训 → 已退回"
     }
   ],
   "schemaVersion": 1,
   "sources": {
     "ai-cluster": {
-      "at": "2026-12-07T08:44:38.168Z",
+      "at": "2026-12-07T10:46:43.187Z",
       "message": "队列 1 个文件，提交 15 条，台账已读",
       "status": "ok"
     },
     "portal": {
-      "at": "2026-12-07T08:44:38.168Z",
-      "message": "列表失败 网络错误",
-      "status": "error"
+      "at": "2026-12-07T10:46:43.187Z",
+      "message": "任务 3 条，详情 3 条",
+      "status": "ok"
     }
   },
   "weekStart": "2026-12-07"
