@@ -1146,10 +1146,12 @@
           later(step, 360);
         }
 
+        var loading = null;
         function load() {
+          if (loading) return loading;
           var ctrl = new AbortController();
           var killer = setTimeout(function () { ctrl.abort(); }, 4000);
-          return fetch("data/projection.json?t=" + Date.now(), { cache: "no-store", signal: ctrl.signal })
+          loading = fetch("data/projection.json?t=" + Date.now(), { cache: "no-store", signal: ctrl.signal })
             .then(function (res) {
               if (!res.ok) { state.raw = null; state.load = "missing"; return; }
               return res.json().then(function (data) {
@@ -1161,7 +1163,9 @@
               }, function () { state.raw = null; state.load = "invalid"; });
             })
             .catch(function () { state.raw = null; state.load = "missing"; })
-            .then(function () { clearTimeout(killer); apply(false); });
+            .finally(function () { clearTimeout(killer); loading = null; })
+            .then(function () { apply(false); });
+          return loading;
         }
 
         Array.prototype.forEach.call(document.querySelectorAll(".phase"), function (btn) {
@@ -1201,7 +1205,11 @@
           if (AUTOPLAY) startStory();
           else drawWires();
         });
-        setInterval(load, 60000);
+        // Poll only the static public snapshot, not the authenticated portal.
+        setInterval(function () { if (!document.hidden) load(); }, 5000);
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) load();
+        });
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawWires);
       })();
     </script>

@@ -96,3 +96,10 @@ python3 -m http.server 4173
 ```
 
 打开 `http://127.0.0.1:4173/` 会自动播放搭建 → 运行 → 改造，最后收束到北极星周报。`?view=board` 直接停在运行全貌，`?view=report` 打开周报。系统开启「减少动态效果」时不自动播放。
+
+
+### 事件刷新（保留定时兜底）
+
+- 大屏仓的脚本或投影工作流合并到 `main` 时自动重跑。门户成功写入和共享仓 `queue/**` 更新可发送 `workshop_projection_changed`；事件正文只有类型，不包含任何任务数据或令牌。
+- 启用事件源：把仅允许对 `workshop-dashboard` 执行 GitHub repository dispatch 的细粒度凭据（GitHub 要求目标仓 Contents: Write）配置为门户 Amplify production 和共享仓 GitHub Actions 的 `WORKSHOP_DASHBOARD_DISPATCH_TOKEN`。不替换既有读取凭据，不在仓库或聊天存放原文。没配置时仍走定时／手动同步。建议分别发短期、独立凭据。
+- 浏览器可见时每 5 秒读一次静态 JSON，回到页面立即读，不直接访问门户。触发不等于上线：验收需比对源变更时间、Actions 和 Pages 完成时间，并从公开域名读到对应快照。

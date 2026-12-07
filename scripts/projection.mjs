@@ -556,8 +556,10 @@ export async function loadPortal(fetchImpl, token, log) {
   let detailError = '';
   let detailOk = 0;
   if (!detailsComplete) detailError = '任务超过 60 条，未逐条拉详情';
-  if (detailsComplete) {
-    for (const summary of tasks) {
+  // Bounded parallel batches; stop launching new batches after a failed one.
+  // A partial batch still goes through the existing last-good-detail fallback.
+  for (let offset = 0; detailsComplete && offset < tasks.length; offset += 6) {
+    const results = await Promise.all(tasks.slice(offset, offset + 6).map(async (summary) => {
       const detailUrl = `${PORTAL}/portal/workshop/${encodeURIComponent(summary.id)}`;
       try {
         const body = await getJson(fetchImpl, detailUrl, token, 'application/json', say, 'portal');
@@ -565,13 +567,14 @@ export async function loadPortal(fetchImpl, token, log) {
         summary.media = body.task.media;
         summary.status_log = body.task.status_log;
         if (body.task.updated_at) summary.updated_at = body.task.updated_at;
-        detailOk += 1;
+        return null;
       } catch (err) {
-        detailsComplete = false;
-        detailError = failText(err);
-        break;
+        return failText(err);
       }
-    }
+    }));
+    detailOk += results.filter(result => result === null).length;
+    detailError = results.find(result => result !== null) || '';
+    detailsComplete = !detailError;
   }
   const message = redact(`${detailsComplete
     ? `任务 ${tasks.length} 条，详情 ${detailOk} 条`
