@@ -3,7 +3,8 @@
 // 不写 0 冒充没读到的新数据。令牌只放在请求头里，不进日志和投影正文。
 
 const CLUSTER = 'joker162008-sketch/ai-cluster';
-const PORTAL = 'https://gongfang.derex.cc.cd';
+// 投影用 Amplify 官方入口；不依赖门户自定义域名的 DNS／证书配置。
+const PORTAL = 'https://gongfang-site.amplify.app';
 const EXECUTOR = { r740: 'grok', devin: 'devin', pax: 'pax' };
 const QUEUE_STATUS = { pending: 'waiting', claimed: 'running', done: 'done', failed: 'blocked' };
 const RANK = { running: 4, waiting: 3, blocked: 2, done: 1 };
