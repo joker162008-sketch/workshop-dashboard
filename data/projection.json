@@ -1,0 +1,55 @@
+{
+  "approvals": {
+    "userFirst": {
+      "count": 1,
+      "title": "上传的音频：smoke-test-tone.mp3",
+      "waitingOn": "用户",
+      "waitingSince": "2026-12-05T23:20:56.253Z"
+    },
+    "yibaoFinal": {
+      "count": 0
+    }
+  },
+  "counts": {
+    "awaitingFinalReview": 0,
+    "awaitingFirstReview": 1,
+    "inProduction": 1
+  },
+  "generatedAt": "2026-12-07T08:07:38.184Z",
+  "inputs": [
+    {
+      "active": true,
+      "count": 1,
+      "hint": "上传的音频：smoke-test-tone.mp3",
+      "id": "portal-orders"
+    },
+    {
+      "active": true,
+      "count": 1,
+      "id": "yibao-uploads"
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-12-05T23:20:56.253Z",
+      "kind": "portal",
+      "text": "上传的音频：smoke-test-tone.mp3 → 待初审"
+    },
+    {
+      "at": "2026-12-05T09:21:12.614+00:00",
+      "kind": "portal",
+      "text": "千字文 → 生产中"
+    },
+    {
+      "at": "2026-12-05T03:16:12.315441+00:00",
+      "kind": "portal",
+      "text": "上传的音频：smoke-test-tone.mp3 → 已提交"
+    },
+    {
+      "at": "2026-12-04T10:38:49.607+00:00",
+      "kind": "portal",
+      "text": "幼儿园消防培训 → 已退回"
+    }
+  ],
+  "schemaVersion": 1
+}
