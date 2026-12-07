@@ -1,55 +1,189 @@
 {
-  "approvals": {
-    "userFirst": {
-      "count": 1,
-      "title": "上传的音频：smoke-test-tone.mp3",
-      "waitingOn": "用户",
-      "waitingSince": "2026-12-05T23:20:56.253Z"
-    },
-    "yibaoFinal": {
-      "count": 0
-    }
-  },
-  "counts": {
-    "awaitingFinalReview": 0,
-    "awaitingFirstReview": 1,
-    "inProduction": 1
-  },
-  "generatedAt": "2026-12-07T08:07:38.184Z",
-  "inputs": [
+  "agents": [
     {
-      "active": true,
-      "count": 1,
-      "hint": "上传的音频：smoke-test-tone.mp3",
-      "id": "portal-orders"
-    },
-    {
-      "active": true,
-      "count": 1,
-      "id": "yibao-uploads"
+      "chips": [
+        "results-sz-seg1-4-concat-2026-12-05"
+      ],
+      "id": "grok",
+      "status": "done",
+      "task": "handoffs/r740-sz-seg14-concat-2026-12-05.md"
     }
   ],
+  "calendar": [
+    {
+      "date": "2026-12-07",
+      "mark": "active"
+    }
+  ],
+  "coordinator": {
+    "line": "最近完成 handoffs/r740-sz-seg14-concat-2026-12-05.md",
+    "status": "done"
+  },
+  "events": [
+    {
+      "at": "2026-12-07T00:31:55Z",
+      "detail": "f9a8960",
+      "title": "Merge pull request #7 from joker162008-sketch/cursor/fix-links-rule1-pr1-spec-5e3c"
+    },
+    {
+      "at": "2026-12-07T00:03:44Z",
+      "detail": "b9648de",
+      "title": "Fix broken memory links, correct image-gen assignment, revise PR-1 checker spec"
+    },
+    {
+      "at": "2026-12-06T12:46:15Z",
+      "detail": "2cb792b",
+      "title": "task update: dashboard redesign - tonight delivery per user order 2026-12-06, DNS prerequisite done"
+    },
+    {
+      "at": "2026-12-06T12:40:40Z",
+      "detail": "686cb25",
+      "title": "task: workshop dashboard visual redesign spec (benchmark Grok Bot workbench demo, user 2026-12-06)"
+    },
+    {
+      "at": "2026-12-05T23:20:18Z",
+      "detail": "67fe595",
+      "title": "results: kickoff 件一 dashboard repo created, Pages building, DNS pending"
+    },
+    {
+      "at": "2026-12-05T23:15:37Z",
+      "detail": "57a4b0c",
+      "title": "results: sz seg1-4 concat (22.2 s, -16 LUFS) + queue/ protocol + Q-001 + kickoff report"
+    },
+    {
+      "at": "2026-12-05T23:04:04Z",
+      "detail": "cf33b96",
+      "title": "kickoff: Grok automation total order + dashboard site files + concat source note"
+    },
+    {
+      "at": "2026-12-05T22:55:53Z",
+      "detail": "ac68936",
+      "title": "go: sz seg1-4 concat execute on kpl-1 (per r740-sz-seg14-concat order)"
+    },
+    {
+      "at": "2026-12-05T14:48:54Z",
+      "detail": "791aeea",
+      "title": "results: sz chant v3 by-line (4 segs, 6.0–6.3 s, user-approved by ear) + R3 row"
+    },
+    {
+      "at": "2026-12-05T12:24:36Z",
+      "detail": "5e0d807",
+      "title": "sz: chant v3 re-record book (pingze rhythm) for Modal lip-sync rework"
+    },
+    {
+      "at": "2026-12-05T12:06:05Z",
+      "detail": "189250d",
+      "title": "handoff: sz seg1-4 concat order for Muse 2026-12-05"
+    },
+    {
+      "at": "2026-12-05T11:40:03Z",
+      "detail": "dcaeaac",
+      "title": "sz seg-3/4 compose (duration follows audio, archive version) 2026-12-05"
+    }
+  ],
+  "generatedAt": "2026-12-07T08:16:22.727Z",
   "log": [
     {
-      "at": "2026-12-05T23:20:56.253Z",
-      "kind": "portal",
-      "text": "上传的音频：smoke-test-tone.mp3 → 待初审"
+      "at": "2026-12-07T00:31:55Z",
+      "kind": "commit",
+      "text": "Merge pull request #7 from joker162008-sketch/cursor/fix-links-rule1-pr1-spec-5e3c"
     },
     {
-      "at": "2026-12-05T09:21:12.614+00:00",
-      "kind": "portal",
-      "text": "千字文 → 生产中"
+      "at": "2026-12-07T00:03:44Z",
+      "kind": "commit",
+      "text": "Fix broken memory links, correct image-gen assignment, revise PR-1 checker spec"
     },
     {
-      "at": "2026-12-05T03:16:12.315441+00:00",
-      "kind": "portal",
-      "text": "上传的音频：smoke-test-tone.mp3 → 已提交"
+      "at": "2026-12-06T12:46:15Z",
+      "kind": "commit",
+      "text": "task update: dashboard redesign - tonight delivery per user order 2026-12-06, DNS prerequisite done"
     },
     {
-      "at": "2026-12-04T10:38:49.607+00:00",
-      "kind": "portal",
-      "text": "幼儿园消防培训 → 已退回"
+      "at": "2026-12-06T12:40:40Z",
+      "kind": "commit",
+      "text": "task: workshop dashboard visual redesign spec (benchmark Grok Bot workbench demo, user 2026-12-06)"
+    },
+    {
+      "at": "2026-12-05T23:20:18Z",
+      "kind": "commit",
+      "text": "results: kickoff 件一 dashboard repo created, Pages building, DNS pending"
+    },
+    {
+      "at": "2026-12-05T23:20:18Z",
+      "kind": "handoff",
+      "text": "回交 handoffs/results-automation-kickoff-2026-12-05.md"
+    },
+    {
+      "at": "2026-12-05T23:15:37Z",
+      "kind": "commit",
+      "text": "results: sz seg1-4 concat (22.2 s, -16 LUFS) + queue/ protocol + Q-001 + kickoff report"
+    },
+    {
+      "at": "2026-12-05T23:15:37Z",
+      "kind": "handoff",
+      "text": "回交 handoffs/results-automation-kickoff-2026-12-05.md、handoffs/results-sz-seg1-4-concat-2026-12-05/SHA256SUMS.txt、handoffs/results-sz-seg1-4-concat-2026-12-05/frame-0.000.jpg"
+    },
+    {
+      "at": "2026-12-05T23:04:04Z",
+      "kind": "commit",
+      "text": "kickoff: Grok automation total order + dashboard site files + concat source note"
+    },
+    {
+      "at": "2026-12-05T22:55:53Z",
+      "kind": "commit",
+      "text": "go: sz seg1-4 concat execute on kpl-1 (per r740-sz-seg14-concat order)"
+    },
+    {
+      "at": "2026-12-05T14:48:54Z",
+      "kind": "commit",
+      "text": "results: sz chant v3 by-line (4 segs, 6.0–6.3 s, user-approved by ear) + R3 row"
+    },
+    {
+      "at": "2026-12-05T14:48:54Z",
+      "kind": "handoff",
+      "text": "回交 handoffs/results-sz-chant-v3-2026-12-05/SHA256SUMS、handoffs/results-sz-chant-v3-2026-12-05/chant3-seg1.wav、handoffs/results-sz-chant-v3-2026-12-05/chant3-seg2.wav"
+    },
+    {
+      "at": "2026-12-05T12:24:36Z",
+      "kind": "commit",
+      "text": "sz: chant v3 re-record book (pingze rhythm) for Modal lip-sync rework"
+    },
+    {
+      "at": "2026-12-05T12:06:05Z",
+      "kind": "commit",
+      "text": "handoff: sz seg1-4 concat order for Muse 2026-12-05"
+    },
+    {
+      "at": "2026-12-05T11:40:03Z",
+      "kind": "commit",
+      "text": "sz seg-3/4 compose (duration follows audio, archive version) 2026-12-05"
+    },
+    {
+      "at": "2026-12-05T11:40:03Z",
+      "kind": "handoff",
+      "text": "回交 handoffs/results-sz-seg34-compose-2026-12-05/SHA256SUMS.txt、handoffs/results-sz-seg34-compose-2026-12-05/extract_frames.py、handoffs/results-sz-seg34-compose-2026-12-05/line_timestamps_seg3.json"
+    },
+    {
+      "at": "2026-12-05T11:29:59Z",
+      "kind": "commit",
+      "text": "sz: final assembly task book pre-positioned"
+    },
+    {
+      "at": "2026-12-05T11:28:15Z",
+      "kind": "commit",
+      "text": "rules: 2026-12-05 division update - image output to R740/Grok self-serve, Codex docs/masters only"
+    },
+    {
+      "at": "2026-12-05T11:14:31Z",
+      "kind": "commit",
+      "text": "sz seg34 scenes b64 3/3"
+    },
+    {
+      "at": "2026-12-05T11:14:31Z",
+      "kind": "handoff",
+      "text": "回交 handoffs/results-sz-seg34-scenes-2026-12-05/scene-seg4-mengmu.b64.part-02、handoffs/results-sz-seg34-scenes-2026-12-05/scene-seg4-mengmu.b64.part-03"
     }
   ],
-  "schemaVersion": 1
+  "schemaVersion": 1,
+  "weekStart": "2026-12-07"
 }
