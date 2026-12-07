@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "projection.schema.json",
+  "title": "工坊大屏投影",
+  "description": "workshop-dashboard 的唯一动态数据文件 data/projection.json 的形状。由门户状态与共享仓回执自动投影生成（v4 单 B），页面用 fetch 读取。缺文件、无效 JSON、缺字段、null、类型不符，页面该处显示「待接入」。不要写入占位数字、演示数或猜测值；未知就省略该字段或置 null。智能体名单与输入源名称不在此文件里，它们是页面静态配置。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schemaVersion"],
+  "properties": {
+    "schemaVersion": {
+      "description": "契约版本。当前只认 1。",
+      "const": 1
+    },
+    "generatedAt": {
+      "description": "投影生成时间，ISO 8601。能解析时顶栏红点为 LIVE，并显示新加坡时间。缺失则 LIVE 位显示「待接入」，其他已给字段仍照常显示。",
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "weekStart": {
+      "description": "周历所在周的任意一天，YYYY-MM-DD。缺省时周历用新加坡当日所在周（周一至周日）。只决定看哪一周，不是业务计数。",
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "counts": {
+      "description": "顶栏四个计数。每个键都是 JSON 数字；缺省或 null 显示「待接入」。0 是合法真实值。",
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "northStarUsed": {
+          "description": "本周终验通过且实际使用数（北极星）。",
+          "type": ["number", "null"]
+        },
+        "inProduction": {
+          "description": "在产单数。",
+          "type": ["number", "null"]
+        },
+        "awaitingFirstReview": {
+          "description": "待初审数。",
+          "type": ["number", "null"]
+        },
+        "awaitingFinalReview": {
+          "description": "待终审数。",
+          "type": ["number", "null"]
+        }
+      }
+    },
+    "inputs": {
+      "description": "左栏输入源。只认 id：portal-orders（门户新单）、yibao-uploads（怡宝上传素材）、radar（雷达选题）。",
+      "type": ["array", "null"],
+      "items": { "$ref": "#/$defs/input" }
+    },
+    "agents": {
+      "description": "智能体状态。只认 id：devin、grok、codex、serena、modal、pax、portal。名单与专属色是页面静态配置。",
+      "type": ["array", "null"],
+      "items": { "$ref": "#/$defs/agent" }
+    },
+    "coordinator": {
+      "description": "总协调节点，固定是万物生。",
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "status": { "$ref": "#/$defs/status" },
+        "line": {
+          "description": "节点下方一句现状。缺省显示「待接入」。",
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "calendar": {
+      "description": "周历勾选。缺整个数组：勾选显示「待接入」。空数组：显示「本周无登记勾选」，不打勾。",
+      "type": ["array", "null"],
+      "items": { "$ref": "#/$defs/day" }
+    },
+    "events": {
+      "description": "事件链。缺数组显示「待接入」。空数组显示「暂无事件」。",
+      "type": ["array", "null"],
+      "items": { "$ref": "#/$defs/event" }
+    },
+    "approvals": {
+      "description": "审批卡。userFirst＝用户初审，yibaoFinal＝怡宝终审。缺对象则该卡「待接入」。",
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "userFirst": { "$ref": "#/$defs/approval" },
+        "yibaoFinal": { "$ref": "#/$defs/approval" }
+      }
+    },
+    "log": {
+      "description": "实时执行日志，真实回执。缺数组显示「待接入」。空数组显示「暂无回执」。",
+      "type": ["array", "null"],
+      "items": { "$ref": "#/$defs/logEntry" }
+    },
+    "weeklyReport": {
+      "description": "结尾北极星周报。",
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "weekId": {
+          "description": "周次标签，例如 2026-W50。缺省显示「周次待接入」。",
+          "type": ["string", "null"]
+        },
+        "effectiveDeliveries": {
+          "description": "本周有效交付数。",
+          "type": ["number", "null"]
+        },
+        "firstPassRate": {
+          "description": "一次通过率，0 到 1 的比例（0.5 表示 50%）。超出 0–1 时页面原样显示该数字，不加百分号。",
+          "type": ["number", "null"]
+        },
+        "note": {
+          "description": "可选一句说明。缺省则不显示该行。",
+          "type": ["string", "null"]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "status": {
+      "description": "running/在跑/运行中/已启用，done/已完成，waiting/等待，blocked/卡住，idle/空闲。running 与 done 点亮绿色状态勾。其他非空字符串照原文显示，不点亮绿勾。",
+      "type": ["string", "null"]
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id"],
+      "properties": {
+        "id": { "enum": ["portal-orders", "yibao-uploads", "radar"] },
+        "count": { "type": ["number", "null"] },
+        "hint": {
+          "description": "可选短句，替换静态角色副标题。缺省保留静态副标题（收单 / 素材 / 选题），不是假数据。",
+          "type": ["string", "null"]
+        },
+        "active": {
+          "description": "仅 true 时左栏显示在接单的圆点。",
+          "type": ["boolean", "null"]
+        }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id"],
+      "properties": {
+        "id": { "enum": ["devin", "grok", "codex", "serena", "modal", "pax", "portal"] },
+        "status": { "$ref": "#/$defs/status" },
+        "task": {
+          "description": "当前在做什么。缺省卡片上显示「待接入」。",
+          "type": ["string", "null"]
+        },
+        "chips": {
+          "description": "可选标签，例如产物名。缺省不显示标签行。",
+          "type": ["array", "null"],
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "day": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["date"],
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "mark": {
+          "description": "done 打勾，active 画圆点。其他值忽略。",
+          "enum": ["done", "active", "none"]
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "at": { "type": ["string", "null"], "format": "date-time" },
+        "title": { "type": ["string", "null"] },
+        "detail": { "type": ["string", "null"] }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "waitingOn": {
+          "description": "在等谁，例如「用户」或「怡宝」。",
+          "type": ["string", "null"]
+        },
+        "title": { "type": ["string", "null"] },
+        "waitingSince": {
+          "description": "开始等待的时间。页面据此计算「已等」。",
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "waitingLabel": {
+          "description": "waitingSince 无法解析时才采用的已等文案。",
+          "type": ["string", "null"]
+        },
+        "count": {
+          "description": "排队件数。",
+          "type": ["number", "null"]
+        },
+        "detail": { "type": ["string", "null"] }
+      }
+    },
+    "logEntry": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "at": { "type": ["string", "null"], "format": "date-time" },
+        "kind": {
+          "description": "commit＝仓提交，portal＝门户状态，handoff＝回交登记。其他字符串照原文显示。",
+          "type": ["string", "null"]
+        },
+        "text": {
+          "description": "回执正文。没有 text 的条目会被跳过。",
+          "type": ["string", "null"]
+        }
+      }
+    }
+  }
+}
