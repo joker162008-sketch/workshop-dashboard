@@ -1,0 +1,49 @@
+name: 投影
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: projection
+  cancel-in-progress: false
+
+jobs:
+  project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取出 main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 生成投影
+        env:
+          AI_CLUSTER_READ_TOKEN: ${{ secrets.AI_CLUSTER_READ_TOKEN }}
+          GONGFANG_REVIEW_ADMIN_TOKEN: ${{ secrets.GONGFANG_REVIEW_ADMIN_TOKEN }}
+        run: node scripts/projection.mjs
+
+      - name: 有变化才提交回 main
+        run: |
+          if [ ! -f data/projection.json ]; then
+            echo "没有投影文件，不提交"
+            exit 0
+          fi
+          git add data/projection.json
+          if git diff --cached --quiet; then
+            echo "投影内容无变化，不提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "更新工坊投影"
+          git push origin HEAD:main
