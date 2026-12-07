@@ -65,7 +65,7 @@ GitHub Pages 静态站（`derex.cn.mt`）。页面只有 `index.html`，动效�
 | Secret | 最小权限 | 用来读什么 |
 | --- | --- | --- |
 | `AI_CLUSTER_READ_TOKEN` | 细粒度个人访问令牌，只勾选仓库 `joker162008-sketch/ai-cluster`，权限 **Contents: Read-only** | `queue/`、最近提交、`handoffs/WORKSHOP-LEDGER.md` |
-| `GONGFANG_REVIEW_ADMIN_TOKEN` | 门户工坊管理员 Bearer 原文（服务端存的是它的 SHA-256，这里填原文） | `GET https://gongfang.derex.cc.cd/portal/workshop` 任务列表，以及单条任务详情里的素材和状态日志 |
+| `GONGFANG_REVIEW_ADMIN_TOKEN` | 门户工坊管理员 Bearer 原文（服务端存的是它的 SHA-256，这里填原文） | `GET https://gongfang-site.amplify.app/portal/workshop` 任务列表，以及单条任务详情里的素材和状态日志 |
 
 配好后：本仓 **Actions → 投影 → Run workflow**，选 `main` 再运行。成功且数据有变化时，会多一个「更新工坊投影」提交。若 main 开了分支保护、不允许 Actions 推送，需要给 `github-actions[bot]` 放行，否则提交步骤会失败，页面仍停在上一次投影。
 
