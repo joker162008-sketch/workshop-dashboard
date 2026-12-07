@@ -454,3 +454,25 @@ test('共享仓队列能读、门户失败时只写队列侧', async () => {
   assert.equal(out.calendar, undefined);
   assert.equal(JSON.stringify(out).includes(TOKEN), false);
 });
+
+
+test('限流为六个详情请求；成功时数据完整、坏批次后停止继续请求', async () => {
+  const fixture = Array.from({ length: 13 }, (_, i) => ({ id: String(i), status: '待初审' }));
+  for (const failure of [false, true]) {
+    let active = 0, peak = 0, requests = 0;
+    const result = await loadPortal(async (url) => {
+      const tail = new URL(url).pathname.split('/').pop();
+      if (tail === 'workshop') return Response.json({ ok: true, tasks: fixture });
+      requests++;
+      peak = Math.max(peak, ++active);
+      await new Promise(resolve => setTimeout(resolve, 7));
+      active--;
+      if (failure && tail === '0') return Response.json({ ok: false }, { status: 503 });
+      return Response.json({ ok: true, task: { media: { items: [] }, status_log: [] } });
+    }, TOKEN);
+    assert.equal(peak, 6);
+    assert.equal(requests, failure ? 6 : 13);
+    assert.equal(result.portal.detailsComplete, !failure);
+    assert.equal(result.portal.tasks.length, 13);
+  }
+});
