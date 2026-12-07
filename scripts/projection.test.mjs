@@ -328,8 +328,10 @@ test('源状态时间变了不算内容变化', () => {
 
 test('门户游标不前进时收下已读到的任务，不把整源判失败', async () => {
   let calls = 0;
-  const loaded = await loadPortal(async (url) => {
+  const loaded = await loadPortal(async (url, init) => {
     calls += 1;
+    assert.equal(new URL(url).origin, 'https://gongfang-site.amplify.app');
+    assert.equal(init.headers.Authorization, 'Bearer ' + TOKEN);
     if (String(url).endsWith('/a')) {
       return { ok: true, status: 200, json: async () => ({ ok: true, task: { media: { items: [] }, status_log: [] } }) };
     }
@@ -392,7 +394,7 @@ test('门户 401 时保留上次门户字段，日志有地址和状态码且不
   assert.equal(JSON.stringify(next).includes(TOKEN), false);
   const joined = logs.join('\n');
   assert.equal(joined.includes(TOKEN), false);
-  assert.match(joined, /portal https:\/\/gongfang\.derex\.cc\.cd\/portal\/workshop → 401/);
+  assert.match(joined, /portal https:\/\/gongfang-site\.amplify\.app\/portal\/workshop → 401/);
   assert.match(joined, /\[redacted\]/);
   assert.match(joined, /ai-cluster 队列 1 个文件/);
 });
