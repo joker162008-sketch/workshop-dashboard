@@ -2,14 +2,21 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "projection.schema.json",
   "title": "工坊大屏投影",
-  "description": "workshop-dashboard 的唯一动态数据文件 data/projection.json 的形状。由门户状态与共享仓回执自动投影生成（v4 单 B），页面用 fetch 读取。缺文件、无效 JSON、缺字段、null、类型不符，页面该处显示「待接入」。不要写入占位数字、演示数或猜测值；未知就省略该字段或置 null。智能体名单与输入源名称不在此文件里，它们是页面静态配置。",
+  "description": "workshop-dashboard 的唯一动态数据文件 data/projection.json 的形状。由门户状态与共享仓回执自动投影生成（v4 单 B；v2 另由门户常驻工作者合并 executors、northStar 两段，见 gongfang-site #17），页面用 fetch 读取。缺文件、无效 JSON、缺字段、null、类型不符，页面该处显示「待接入」。不要写入占位数字、演示数或猜测值；未知就省略该字段或置 null。智能体名单与输入源名称不在此文件里，它们是页面静态配置。",
   "type": "object",
   "additionalProperties": true,
   "required": ["schemaVersion"],
+  "allOf": [
+    {
+      "description": "schemaVersion 为 1 时不得出现 v2 段。",
+      "if": { "properties": { "schemaVersion": { "const": 1 } } },
+      "then": { "properties": { "executors": false, "northStar": false } }
+    }
+  ],
   "properties": {
     "schemaVersion": {
-      "description": "契约版本。当前只认 1。",
-      "const": 1
+      "description": "契约版本，只认 1 或 2。2 ＝ 1 的全部字段＋可选的 executors、northStar 两段；schemaVersion 为 1 时不得出现这两段。",
+      "enum": [1, 2]
     },
     "generatedAt": {
       "description": "投影生成时间，ISO 8601。能解析时顶栏红点为 LIVE，并显示新加坡时间。缺失则 LIVE 位显示「待接入」，其他已给字段仍照常显示。",
@@ -96,7 +103,48 @@
       "additionalProperties": true,
       "properties": {
         "ai-cluster": { "$ref": "#/$defs/sourceStatus" },
-        "portal": { "$ref": "#/$defs/sourceStatus" }
+        "portal": { "$ref": "#/$defs/sourceStatus" },
+        "executors": { "$ref": "#/$defs/executorsSource" }
+      }
+    },
+    "executors": {
+      "description": "仅 v2，可选。执行方自报状态（ai-cluster handoffs/status/<executor>.json），由门户常驻工作者按固定顺序 devin、codex、grok、serena、modal、pax 合并。状态目录读不到时为空数组，并在 sources.executors 记 error。缺省或 null 表示未接入。",
+      "type": ["array", "null"],
+      "items": { "$ref": "#/$defs/executor" }
+    },
+    "northStar": {
+      "description": "仅 v2，可选。北极星段，由门户 buildNorthStar() 从任务 status_log 计算。一次终审结论都没有（decided=0）时整段缺省，不写 0。",
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "required": ["schema", "week", "doneThisWeek", "firstPassRate", "inProduction"],
+      "properties": {
+        "schema": { "description": "段内版本标记。", "const": "north-star/v1" },
+        "week": {
+          "description": "统计周：北京时间周一 00:00 起。",
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["start"],
+          "properties": {
+            "start": { "description": "本周起点，ISO 8601。", "type": "string", "format": "date-time" },
+            "timezone": { "type": ["string", "null"] },
+            "weekStartsOn": { "enum": ["monday"] }
+          }
+        },
+        "doneThisWeek": { "description": "本周进入「已完成」的单数。", "type": "integer", "minimum": 0 },
+        "firstPassRate": {
+          "description": "终验一次通过率。passed＋failed＝decided；decided 至少为 1（为 0 时整段缺省）。",
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["rate", "passed", "failed", "decided"],
+          "properties": {
+            "rate": { "description": "passed ÷ decided，0 到 1，保留 4 位小数。", "type": "number", "minimum": 0, "maximum": 1 },
+            "passed": { "type": "integer", "minimum": 0 },
+            "failed": { "type": "integer", "minimum": 0 },
+            "decided": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "inProduction": { "description": "处理中＋生产中＋修改中，与 counts.inProduction 同口径。", "type": "integer", "minimum": 0 },
+        "basis": { "description": "口径说明文字。", "type": ["string", "null"] }
       }
     },
     "weeklyReport": {
@@ -225,6 +273,56 @@
           "description": "本次写入这条状态的时间，ISO 8601。",
           "type": ["string", "null"],
           "format": "date-time"
+        }
+      }
+    },
+    "executorId": { "enum": ["devin", "codex", "grok", "serena", "modal", "pax"] },
+    "executor": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["executor", "state", "updated_at"],
+      "properties": {
+        "executor": { "$ref": "#/$defs/executorId" },
+        "state": {
+          "description": "working 在做，idle 空闲，blocked 卡住，offline 离线。",
+          "enum": ["working", "idle", "blocked", "offline"]
+        },
+        "current_task": {
+          "description": "当前任务一句话。state 为 working 或 blocked 时必填且非空。",
+          "type": ["string", "null"]
+        },
+        "updated_at": {
+          "description": "执行方最后一次自报时间，带时区的 ISO 8601。",
+          "type": "string",
+          "format": "date-time"
+        },
+        "detail_url": {
+          "description": "详情链接，只认 https，或 null。",
+          "type": ["string", "null"],
+          "pattern": "^https://"
+        },
+        "stale": {
+          "description": "工作者合并时 updated_at 已超过 30 分钟则为 true。",
+          "type": "boolean"
+        }
+      },
+      "if": { "properties": { "state": { "enum": ["working", "blocked"] } } },
+      "then": { "required": ["current_task"], "properties": { "current_task": { "type": "string", "pattern": "\\S" } } }
+    },
+    "executorsSource": {
+      "description": "sources.executors：执行方状态目录本次读取结果。缺文件的执行方列进 missing，坏文件和名单外文件列进 invalid。",
+      "allOf": [{ "$ref": "#/$defs/sourceStatus" }],
+      "type": "object",
+      "properties": {
+        "missing": { "type": ["array", "null"], "items": { "$ref": "#/$defs/executorId" } },
+        "invalid": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["file", "error"],
+            "properties": { "file": { "type": "string" }, "error": { "type": "string" } }
+          }
         }
       }
     },

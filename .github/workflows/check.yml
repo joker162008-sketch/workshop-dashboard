@@ -1,0 +1,27 @@
+name: 校验
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['data/**', 'scripts/**', '.github/workflows/check.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 单测
+        run: node --test scripts/*.test.mjs
+
+      - name: 投影与样例过 schema
+        run: node scripts/validate-projection.mjs data/projection.json scripts/fixtures/*.json
