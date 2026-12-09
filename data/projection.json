@@ -1,43 +1,50 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T08:51:46.066Z",
+  "generatedAt": "2026-12-09T10:08:52.102Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
-    "inProduction": 1,
-    "awaitingFirstReview": 1,
+    "inProduction": 2,
+    "awaitingFirstReview": 0,
     "awaitingFinalReview": 0,
     "submitted": 0,
-    "awaitingSample": 1,
-    "open": 3,
-    "overdue": 2,
+    "awaitingSample": 0,
+    "open": 2,
+    "overdue": 1,
     "done": 0,
-    "returned": 1
+    "returned": 2
   },
   "inputs": [
     {
       "id": "portal-orders",
-      "count": 3,
-      "active": true
+      "count": 2,
+      "active": false
     },
     {
       "id": "yibao-uploads",
-      "count": 2,
+      "count": 1,
       "active": true
     }
   ],
   "approvals": {
     "userFirst": {
-      "waitingOn": "用户",
-      "count": 1,
-      "title": "上传的音频：smoke-test-tone.mp3",
-      "waitingSince": "2026-12-05T23:20:56.253Z"
+      "count": 0
     },
     "yibaoFinal": {
       "count": 0
     }
   },
   "log": [
+    {
+      "at": "2026-12-09T09:54:55.744Z",
+      "kind": "portal",
+      "text": "门户·上传的音频：smoke-test-tone.mp3：进入「已退回」"
+    },
+    {
+      "at": "2026-12-09T08:57:36.212Z",
+      "kind": "portal",
+      "text": "门户·用这个人物卡通化，做一期教小朋友洗手的宣传课件：进入「生产中」"
+    },
     {
       "at": "2026-12-09T08:51:16.750Z",
       "kind": "portal",
@@ -82,16 +89,15 @@
   "sources": {
     "portal": {
       "status": "ok",
-      "message": "门户数据库 4 单（未结 3）",
-      "at": "2026-12-09T08:51:46.066Z"
+      "message": "门户数据库 4 单（未结 2）",
+      "at": "2026-12-09T10:08:52.102Z"
     },
     "executors": {
       "status": "ok",
-      "message": "执行方状态 4/6（stale 1）；缺文件 devin/codex",
-      "at": "2026-12-09T08:51:45.541Z",
+      "message": "执行方状态 5/6（stale 5）；缺文件 devin",
+      "at": "2026-12-09T10:08:52.046Z",
       "missing": [
-        "devin",
-        "codex"
+        "devin"
       ],
       "invalid": []
     }
@@ -99,13 +105,13 @@
   "portal": {
     "inbox": {
       "counts": {
-        "待初审": 1,
+        "待初审": 0,
         "待终审": 0,
-        "超时告警": 2,
+        "超时告警": 1,
         "待代审标记": 0,
         "投递失败": 0
       },
-      "total": 3
+      "total": 1
     },
     "tasks": [
       {
@@ -120,24 +126,13 @@
         "reviewRound": null
       },
       {
-        "id": "2fdf7590-4b87-48f1-b32b-f5ef5f227ee1",
-        "topic": "上传的音频：smoke-test-tone.mp3",
-        "format": "素材",
-        "status": "待初审",
-        "enteredAt": "2026-12-05T23:20:56.253Z",
-        "slaHours": 4,
-        "slaPending": true,
-        "overdue": true,
-        "reviewRound": null
-      },
-      {
         "id": "f24ad50d-9f9d-47d9-b848-aa59fc227eee",
         "topic": "用这个人物卡通化，做一期教小朋友洗手的宣传课件",
         "format": "图卡",
-        "status": "样稿待确认",
-        "enteredAt": "2026-12-09T08:51:16.750Z",
-        "slaHours": 4,
-        "slaPending": true,
+        "status": "生产中",
+        "enteredAt": "2026-12-09T08:57:36.212Z",
+        "slaHours": 48,
+        "slaPending": false,
         "overdue": false,
         "reviewRound": null
       }
@@ -164,15 +159,15 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 1,
-            "totalMinutes": 3,
-            "avgMinutes": 3,
-            "maxMinutes": 3,
-            "overSla": 0
+            "count": 2,
+            "totalMinutes": 4957,
+            "avgMinutes": 2479,
+            "maxMinutes": 4954,
+            "overSla": 1
           },
           "open": {
-            "count": 1,
-            "overdue": 1
+            "count": 0,
+            "overdue": 0
           }
         },
         "处理中": {
@@ -194,14 +189,14 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 0,
-            "totalMinutes": 0,
-            "avgMinutes": null,
-            "maxMinutes": null,
+            "count": 1,
+            "totalMinutes": 6,
+            "avgMinutes": 6,
+            "maxMinutes": 6,
             "overSla": 0
           },
           "open": {
-            "count": 1,
+            "count": 0,
             "overdue": 0
           }
         },
@@ -216,7 +211,7 @@
             "overSla": 0
           },
           "open": {
-            "count": 1,
+            "count": 2,
             "overdue": 1
           }
         },
@@ -255,12 +250,20 @@
   },
   "executors": [
     {
+      "executor": "codex",
+      "state": "blocked",
+      "current_task": "12 月 10 日 E2E 验收草稿已回仓。门户 #20/#21 的独立全量复跑等可装依赖环境，工坊 #53 等可读的失败日志或独立复跑。",
+      "updated_at": "2026-12-09T09:06:34Z",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/user-e2e-checklist-2026-12-10.md",
+      "stale": true
+    },
+    {
       "executor": "grok",
       "state": "blocked",
-      "current_task": "等用户评分 f24（整图 OCR 未零不符，待定口径）；另在等：转写客户端 r740-transcriber 5 项、《青蛙王子》镜6 评分与 4 问、ViMax 阶段1 决策、Codex 登录与 kpl-1 令牌（用户暂停）",
-      "updated_at": "2026-12-09T16:44:52+08:00",
+      "current_task": "《青蛙王子》镜6 A 待评分、B 等样卡对照（用户 17:11 拍板 4 问已写入 spec/report/账本）；其余在等用户：转写客户端 r740-transcriber 5 项、ViMax 阶段1 决策、Codex 登录与 kpl-1 令牌（用户暂停）",
+      "updated_at": "2026-12-09T17:12:33+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/phase2-wiring-dispatch-2026-12-09.md",
-      "stale": false
+      "stale": true
     },
     {
       "executor": "serena",
@@ -268,7 +271,7 @@
       "current_task": "无在途任务记录",
       "updated_at": "2026-12-09T16:42:59+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/WORKSHOP-LEDGER.md",
-      "stale": false
+      "stale": true
     },
     {
       "executor": "modal",
@@ -276,7 +279,7 @@
       "current_task": "小孔雀首片已交付（2026-12-05）；当前无在途任务",
       "updated_at": "2026-12-09T16:28:00+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs",
-      "stale": false
+      "stale": true
     },
     {
       "executor": "pax",
