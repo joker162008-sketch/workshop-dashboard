@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T20:36:15.068Z",
+  "generatedAt": "2026-12-09T20:46:26.352Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -90,12 +90,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 4 单（未结 2）",
-      "at": "2026-12-09T20:36:15.068Z"
+      "at": "2026-12-09T20:46:26.352Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 5）",
-      "at": "2026-12-09T20:36:15.292Z",
+      "at": "2026-12-09T20:46:26.272Z",
       "missing": [],
       "invalid": []
     }
@@ -265,9 +265,9 @@
     },
     {
       "executor": "grok",
-      "state": "working",
-      "current_task": "f24：PaddleOCR 复核 04/06/07，然后组装 final/；其余在等：转写客户端 r740-transcriber 5 项；Codex 登录与 kpl-1 令牌用户暂停；ViMax 用户暂停；《青蛙王子》镜6 A、B 待评分",
-      "updated_at": "2026-12-10T04:25:31+08:00",
+      "state": "blocked",
+      "current_task": "等用户：转写客户端 r740-transcriber 5 项；Codex 登录与 kpl-1 令牌用户暂停；ViMax 用户暂停；《青蛙王子》镜6 A、B 待评分；f24 全套 9 张已交付（final/ c176159），等总管门户登记与怡宝终审",
+      "updated_at": "2026-12-10T04:32:49+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/phase2-wiring-dispatch-2026-12-09.md",
       "stale": false
     },
