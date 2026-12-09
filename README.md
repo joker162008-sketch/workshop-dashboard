@@ -1,112 +1,34 @@
 # 工坊工作台
 
-GitHub Pages 静态站（`derex.cn.mt`）。页面只有 `index.html`，动效用原生 CSS / JS。
+GitHub Pages 静态页（`derex.cn.mt`）。`index.html` 使用原生 HTML、CSS、JS。保留 `CNAME`。
 
-视觉对标「Grok Bot 工作台」：浅色粉彩底、白色大圆角卡片、总协调节点连到各智能体、流动光点，以及搭建 / 运行 / 改造三段动效。大屏按 16:9 横排，窄屏改为纵向堆叠。
+## 数据与刷新
 
-## 数据铁律
+- 页面只读同仓 [data/projection.json](data/projection.json)。可见时每 5 秒读取，回到页面立即读取。字段类型见 [schema](data/projection.schema.json)。
+- 缺文件、无效数据、缺字段或类型不符时显示「待接入」；源读取失败时，适用位置提示门户或共享仓失败。有效的 `0` 照实显示，空数组显示「暂无」或相应空态。
+- 智能体名称、颜色和输入源名称由页面配置。计数、队列状态、周历、待审、日志与周报来自投影；缺 `weekStart` 时用新加坡本周。
+- [投影脚本](scripts/projection.mjs) 从门户任务和共享仓队列、提交、台账汇总。源读失败时按字段沿用上一份快照，`sources` 记录状态。门户详情不齐时，沿用已有上传数和门户日志。北极星实际使用数与雷达输入暂无来源。
+- [工作流](.github/workflows/projection.yml) 每 15 分钟兜底，也支持手动运行、接收 `workshop_projection_changed`，以及 main 上脚本或工作流更新。仅业务内容变化时提交快照。
 
-所有数字和状态只来自同仓 `data/projection.json`（门户状态 + 共享仓回执的自动投影，v4 单 B）。页面 `fetch` 这个文件，约每 60 秒重读一次。
+## 部署配置
 
-- 文件不存在、JSON 无效、字段缺失、值为 `null`、类型不符：该处显示 **待接入**。
-- 投影由 GitHub Actions 写入。某个源这次没读到时，保留文件里该源上一次的字段，不写 0 冒充，并在 `sources` 记下 `ok` / `error`。两个 secret 都没配时，工作流不提交 `projection.json`。
-- 显式空数组是真实空态：事件链写「暂无事件」，日志写「暂无回执」，周历写「本周无登记勾选」。
-- `0` 是合法数字，会照实显示。
-- 智能体名单、专属色、输入源名称是静态配置，写在 `index.html` 里。
-
-形状见 [`data/projection.schema.json`](data/projection.schema.json)，`schemaVersion` 只认 1 或 2：
-
-- **v1**：下文「字段对照」里的全部字段，本仓投影脚本产出的就是 v1。v1 不得带 `executors`、`northStar`。
-- **v2**：v1 全部字段，外加两个可选段（门户 gongfang-site #17 的常驻工作者写入）。`executors[]` 是执行方自报状态，字段为 `executor`、`state`（working/idle/blocked/offline）、`current_task`（working、blocked 时必填）、`updated_at`（带时区）、`detail_url`（https 或 null）、`stale`；同时带 `sources.executors`，含 `missing`、`invalid`。`northStar` 字段为 `schema`（`north-star/v1`）、`week.start`、`doneThisWeek`、`firstPassRate`（`rate` 0–1，`passed`/`failed`/`decided`）、`inProduction`、`basis`。算不出时整段缺省。页面目前不展示这两段，v2 投影其余字段照 v1 显示。
-
-校验：`node scripts/validate-projection.mjs [文件…]`（缺省校验 `data/projection.json`）。全部通过退出 0，有不符退出 1，读不到文件退出 2。样例放在 `scripts/fixtures/`：`projection.v1.json` 是 v1 实投影；`projection.v2.json` 与 `projection.v2-executors-missing.json` 用 #17 自测脚本的同一组造数实跑得到，后者是状态目录缺失的情形。工作流 `.github/workflows/check.yml` 在 PR 上跑单测和校验。
-
-投影程序把结果写到 `data/projection.json`（与 schema 同目录），不要改 `CNAME`，也不要另起后端。
-
-## 静态配置（不是投影）
-
-| 位置 | 内容 |
+| 大屏仓 Actions secret | 用途 |
 | --- | --- |
-| 总协调节点 | 万物生 |
-| 智能体 | Devin 开发、Grok 出图/渲染/配音、Codex 文档、Serena 声线、Modal 口型动画、Pax 3D 资产、门户 收单/终审 |
-| 左栏输入 | 门户新单、怡宝上传素材、雷达选题 |
-| 阶段页签 | 搭建、运行、改造（只切换视图，不产生数字） |
-| 周历日期 | 缺 `weekStart` 时用新加坡当日所在周 |
+| `AI_CLUSTER_READ_TOKEN` | 读 `ai-cluster` 的队列、提交和台账。细粒度 Contents: Read-only。 |
+| `GONGFANG_REVIEW_ADMIN_TOKEN` | 门户管理员 Bearer 凭据，用于任务列表和详情。 |
 
-输入源副标题「收单 / 素材 / 选题」也是静态角色名。投影若提供 `hint`，才换成那句真实短句。
+两项均未配置时，工作流不提交快照。首次设置后，在 **Actions → 投影 → Run workflow** 选择 `main`。若提交受分支规则阻挡，查看工作流日志，页面会继续使用上一份快照。
 
-## 字段对照
+门户生产环境和共享仓 Actions 可配置目标为本仓的 `WORKSHOP_DASHBOARD_DISPATCH_TOKEN`（GitHub Contents: Write），用来提前触发投影。事件只传类型。验证上线时核对源变更、Actions、Pages 完成时间和公开域名快照。凭据只放相应 secret 配置。
 
-投影里没有这些字段时，页面显示「待接入」。
+## 本地验证
 
-| 界面 | 字段 |
-| --- | --- |
-| LIVE 红点 | `generatedAt` 能解析才点亮；否则该徽标为「待接入」 |
-| 投影时间 | `generatedAt` |
-| 北极星 | `counts.northStarUsed`（本周终验通过且实际使用数） |
-| 在产 | `counts.inProduction` |
-| 待初审 | `counts.awaitingFirstReview` |
-| 待终审 | `counts.awaitingFinalReview` |
-| 输入源件数 / 在接 | `inputs[].count` / `inputs[].active`（id：`portal-orders`、`yibao-uploads`、`radar`） |
-| 智能体状态勾与标签 | `agents[].status` |
-| 智能体在做什么 | `agents[].task` |
-| 智能体标签 | `agents[].chips`（可选，缺了不显示这一行） |
-| 万物生一句现状 | `coordinator.line`；`coordinator.status` 只控制节点是否加强光 |
-| 周历勾选 | `calendar[]` 的 `date` + `mark`（`done` 打勾，`active` 圆点） |
-| 事件链 | `events[].at` / `title` / `detail` |
-| 用户初审卡 | `approvals.userFirst`（`waitingOn`、`title`、`waitingSince`、`count`、`detail`） |
-| 怡宝终审卡 | `approvals.yibaoFinal`（同上） |
-| 实时执行日志 | `log[].at` / `kind` / `text`（`commit` 仓提交、`portal` 门户状态、`handoff` 回交登记） |
-| 周报有效交付 | `weeklyReport.effectiveDeliveries` |
-| 周报一次通过率 | `weeklyReport.firstPassRate`（0–1；超出区间则原样显示、不加百分号） |
-| 周次 | `weeklyReport.weekId` |
-
-状态取值：`running` / `done` / `waiting` / `blocked` / `idle`，也认「在跑、已完成、等待、卡住、空闲、已启用」。只有 `running` 与 `done` 会把状态勾翻绿。
-
-## 定时投影
-
-工作流 `.github/workflows/projection.yml` 约每 15 分钟跑一次，也可以手动触发。脚本是 `scripts/projection.mjs`，只用 Node 内置能力。内容（不算生成时间）有变化才提交回 `main`。
-
-需要在 **本仓** 配两个 Actions secret：打开 GitHub 上的 `joker162008-sketch/workshop-dashboard` → **Settings → Secrets and variables → Actions → New repository secret**。
-
-| Secret | 最小权限 | 用来读什么 |
-| --- | --- | --- |
-| `AI_CLUSTER_READ_TOKEN` | 细粒度个人访问令牌，只勾选仓库 `joker162008-sketch/ai-cluster`，权限 **Contents: Read-only** | `queue/`、最近提交、`handoffs/WORKSHOP-LEDGER.md` |
-| `GONGFANG_REVIEW_ADMIN_TOKEN` | 门户工坊管理员 Bearer 原文（服务端存的是它的 SHA-256，这里填原文） | `GET https://gongfang-site.amplify.app/portal/workshop` 任务列表，以及单条任务详情里的素材和状态日志 |
-
-配好后：本仓 **Actions → 投影 → Run workflow**，选 `main` 再运行。成功且数据有变化时，会多一个「更新工坊投影」提交。若 main 开了分支保护、不允许 Actions 推送，需要给 `github-actions[bot]` 放行，否则提交步骤会失败，页面仍停在上一次投影。
-
-字段从哪来、哪些仍会待接入，见脚本注释和下面这张表。单测：`node --test scripts/*.test.mjs`。
-
-| 投影字段 | 数据源 | 读不到时 |
-| --- | --- | --- |
-| `agents` 里的 grok / devin / pax | 队列 `executor`：r740→Grok，devin→Devin，pax→Pax；status pending/claimed/done/failed | 队列失败则保留上次的智能体；读到了但没有该 executor 才省略该智能体 |
-| `coordinator` | 队列里优先级最高的一单 | 队列失败则保留上次的总协调 |
-| `log` 的 commit、`events`、`calendar` | ai-cluster 最近 15 条提交 | 提交列表失败则保留上次的事件、周历和提交日志（不写成「暂无」） |
-| `log` 的 handoff | 提交碰到 `handoffs/results-*`，或队列补丁把 status 改成 done | 没有这类提交就不写这一条 |
-| `weeklyReport` | 台账里仅当存在完整的 `<!-- projection-weekly -->` 块 | 台账文件读失败则保留上次周报。文件读到了但没有这块，仍省略 |
-| `counts.inProduction` | 门户状态 处理中、生产中、修改中 | 门户失败则保留上次的 `counts`；没有上次值才省略 |
-| `counts.awaitingFirstReview` | 门户状态 待初审 | 同上 |
-| `counts.awaitingFinalReview` | 门户状态 待终审 | 同上 |
-| `approvals.userFirst` / `yibaoFinal` | 待初审等用户，待终审等怡宝；开始时间优先用状态日志，否则用 `updated_at` | 门户失败则保留上次的审批；没有上次值才省略 |
-| `inputs` portal-orders | 状态为已提交或待初审的任务数 | 门户失败则保留上次的输入 |
-| `inputs` yibao-uploads | 任务详情里的 `media.items` 条数；列表接口本身不带素材，要逐条详情都成功才写 | 详情不齐则保留上次的上传数 |
-| `log` 的 portal | 任务详情里的 `status_log` | 详情不齐则保留上次的门户日志。和提交日志合并时各自先留位置，避免被前 20 条提交挤掉 |
-| `sources` | 每个源的 `status`（ok/error）、`message`、`at` | 只追加。失败原因的响应片段打在工作流日志里，不写进这个文件 |
-
-这些字段没有数据源，投影程序不会写，页面保持待接入：`counts.northStarUsed`（「实际使用」没有登记）、`inputs` 的 radar、Serena / Modal / Codex 的状态（队列没有这些 executor）。
-
-## 本地查看
-
-```bash
+```sh
+node --test scripts/*.test.mjs
+node scripts/validate-projection.mjs data/projection.json scripts/fixtures/*.json
 python3 -m http.server 4173
 ```
 
-打开 `http://127.0.0.1:4173/` 会自动播放搭建 → 运行 → 改造，最后收束到北极星周报。`?view=board` 直接停在运行全貌，`?view=report` 打开周报。系统开启「减少动态效果」时不自动播放。
+打开 `http://127.0.0.1:4173/`。用 `?view=board` 查看运行大屏，用 `?view=report` 查看周报。系统开启减少动态效果时不自动播放。
 
-
-### 事件刷新（保留定时兜底）
-
-- 大屏仓的脚本或投影工作流合并到 `main` 时自动重跑。门户成功写入和共享仓 `queue/**` 更新可发送 `workshop_projection_changed`；事件正文只有类型，不包含任何任务数据或令牌。
-- 启用事件源：把仅允许对 `workshop-dashboard` 执行 GitHub repository dispatch 的细粒度凭据（GitHub 要求目标仓 Contents: Write）配置为门户 Amplify production 和共享仓 GitHub Actions 的 `WORKSHOP_DASHBOARD_DISPATCH_TOKEN`。不替换既有读取凭据，不在仓库或聊天存放原文。没配置时仍走定时／手动同步。建议分别发短期、独立凭据。
-- 浏览器可见时每 5 秒读一次静态 JSON，回到页面立即读，不直接访问门户。触发不等于上线：验收需比对源变更时间、Actions 和 Pages 完成时间，并从公开域名读到对应快照。
+本仓投影脚本仍生成 v1。校验器兼容 v1 和 v2。v2 可带门户工作者的 `executors` 和 `northStar`，页面仍按共用字段渲染。校验样例见 [scripts/fixtures](scripts/fixtures)，CI 入口见 [check.yml](.github/workflows/check.yml)。
