@@ -1,12 +1,29 @@
 {
-  "agents": [
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T19:54:56.648Z",
+  "generator": "gongfang-portal",
+  "notice": "自动生成，勿手改",
+  "counts": {
+    "inProduction": 2,
+    "awaitingFirstReview": 0,
+    "awaitingFinalReview": 0,
+    "submitted": 0,
+    "awaitingSample": 0,
+    "open": 2,
+    "overdue": 1,
+    "done": 0,
+    "returned": 2
+  },
+  "inputs": [
     {
-      "chips": [
-        "results-sz-seg1-4-concat-2026-12-05"
-      ],
-      "id": "grok",
-      "status": "done",
-      "task": "handoffs/r740-sz-seg14-concat-2026-12-05.md"
+      "id": "portal-orders",
+      "count": 2,
+      "active": false
+    },
+    {
+      "id": "yibao-uploads",
+      "count": 1,
+      "active": true
     }
   ],
   "approvals": {
@@ -17,182 +34,7 @@
       "count": 0
     }
   },
-  "calendar": [
-    {
-      "date": "2026-12-09",
-      "mark": "active"
-    },
-    {
-      "date": "2026-12-10",
-      "mark": "active"
-    }
-  ],
-  "coordinator": {
-    "line": "最近完成 handoffs/r740-sz-seg14-concat-2026-12-05.md",
-    "status": "done"
-  },
-  "counts": {
-    "awaitingFinalReview": 0,
-    "awaitingFirstReview": 0,
-    "awaitingSample": 0,
-    "done": 0,
-    "inProduction": 2,
-    "open": 2,
-    "overdue": 1,
-    "returned": 2,
-    "submitted": 0
-  },
-  "events": [
-    {
-      "at": "2026-12-09T17:45:54Z",
-      "detail": "f2d4b10",
-      "title": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T17:30:51Z",
-      "detail": "aa8447d",
-      "title": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T17:15:53Z",
-      "detail": "df26753",
-      "title": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T17:00:53Z",
-      "detail": "7a1fa7c",
-      "title": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T16:45:53Z",
-      "detail": "897388a",
-      "title": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T16:30:51Z",
-      "detail": "3e64650",
-      "title": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T16:15:52Z",
-      "detail": "1734509",
-      "title": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T16:00:51Z",
-      "detail": "d46ed68",
-      "title": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T15:45:52Z",
-      "detail": "b2b9f36",
-      "title": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T15:30:51Z",
-      "detail": "6d7b454",
-      "title": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T15:15:55Z",
-      "detail": "dc87755",
-      "title": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T15:01:01Z",
-      "detail": "543f236",
-      "title": "bus: board update"
-    }
-  ],
-  "generatedAt": "2026-12-09T17:54:21.439Z",
-  "inputs": [
-    {
-      "active": false,
-      "count": 2,
-      "id": "portal-orders"
-    },
-    {
-      "active": true,
-      "count": 1,
-      "id": "yibao-uploads"
-    }
-  ],
   "log": [
-    {
-      "at": "2026-12-09T17:45:54Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T17:30:51Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T17:15:53Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T17:00:53Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T16:45:53Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T16:30:51Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T16:15:52Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T16:00:51Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T15:45:52Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T15:30:51Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T15:15:55Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T15:01:01Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T14:57:48Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T14:45:52Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
-    {
-      "at": "2026-12-09T14:30:54Z",
-      "kind": "commit",
-      "text": "bus: board update"
-    },
     {
       "at": "2026-12-09T09:54:55.744Z",
       "kind": "portal",
@@ -217,20 +59,241 @@
       "at": "2026-12-08T07:45:59.534Z",
       "kind": "portal",
       "text": "门户·用这个人物卡通化，做一期教小朋友洗手的宣传课件：进入「已提交」"
+    },
+    {
+      "at": "2026-12-08T07:45:59.534Z",
+      "kind": "portal",
+      "text": "门户·用这个人物卡通化，做一期教小朋友洗手的宣传课件：进入「待初审」"
+    },
+    {
+      "at": "2026-12-05T23:20:56.253Z",
+      "kind": "portal",
+      "text": "门户·上传的音频：smoke-test-tone.mp3：进入「待初审」"
+    },
+    {
+      "at": "2026-12-05T09:21:12.614Z",
+      "kind": "portal",
+      "text": "门户·千字文：进入「生产中」"
+    },
+    {
+      "at": "2026-12-05T03:16:12.315Z",
+      "kind": "portal",
+      "text": "门户·上传的音频：smoke-test-tone.mp3：进入「已提交」"
+    },
+    {
+      "at": "2026-12-04T10:38:49.607Z",
+      "kind": "portal",
+      "text": "门户·幼儿园消防培训：进入「已退回」"
     }
   ],
-  "schemaVersion": 1,
   "sources": {
-    "ai-cluster": {
-      "at": "2026-12-09T17:54:21.439Z",
-      "message": "队列 1 个文件，提交 15 条，台账已读",
-      "status": "ok"
-    },
     "portal": {
-      "at": "2026-12-09T17:54:21.439Z",
-      "message": "列表失败 HTTP 401",
-      "status": "error"
+      "status": "ok",
+      "message": "门户数据库 4 单（未结 2）",
+      "at": "2026-12-09T19:54:56.648Z"
+    },
+    "executors": {
+      "status": "ok",
+      "message": "执行方状态 6/6（stale 6）",
+      "at": "2026-12-09T19:54:56.556Z",
+      "missing": [],
+      "invalid": []
     }
   },
-  "weekStart": "2026-12-10"
+  "portal": {
+    "inbox": {
+      "counts": {
+        "待初审": 0,
+        "待终审": 0,
+        "超时告警": 1,
+        "待代审标记": 0,
+        "投递失败": 0
+      },
+      "total": 1
+    },
+    "tasks": [
+      {
+        "id": "32ab6325-afc7-4c43-8b6e-8b6270d7a4be",
+        "topic": "千字文",
+        "format": "视频",
+        "status": "生产中",
+        "enteredAt": "2026-12-05T09:21:12.614Z",
+        "slaHours": 48,
+        "slaPending": false,
+        "overdue": true,
+        "reviewRound": null
+      },
+      {
+        "id": "f24ad50d-9f9d-47d9-b848-aa59fc227eee",
+        "topic": "用这个人物卡通化，做一期教小朋友洗手的宣传课件",
+        "format": "图卡",
+        "status": "生产中",
+        "enteredAt": "2026-12-09T08:57:36.212Z",
+        "slaHours": 48,
+        "slaPending": false,
+        "overdue": false,
+        "reviewRound": null
+      }
+    ],
+    "timing": {
+      "basis": "portal_tasks.status_log（进入时间 at＋离开时间 left_at＋停留秒数 stay_seconds）",
+      "byStatus": {
+        "已提交": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 2,
+            "totalMinutes": 1205,
+            "avgMinutes": 603,
+            "maxMinutes": 1205,
+            "overSla": 1
+          },
+          "open": {
+            "count": 0,
+            "overdue": 0
+          }
+        },
+        "待初审": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 2,
+            "totalMinutes": 4957,
+            "avgMinutes": 2479,
+            "maxMinutes": 4954,
+            "overSla": 1
+          },
+          "open": {
+            "count": 0,
+            "overdue": 0
+          }
+        },
+        "处理中": {
+          "slaHours": 24,
+          "slaPending": false,
+          "closed": {
+            "count": 1,
+            "totalMinutes": 1503,
+            "avgMinutes": 1503,
+            "maxMinutes": 1503,
+            "overSla": 1
+          },
+          "open": {
+            "count": 0,
+            "overdue": 0
+          }
+        },
+        "样稿待确认": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 1,
+            "totalMinutes": 6,
+            "avgMinutes": 6,
+            "maxMinutes": 6,
+            "overSla": 0
+          },
+          "open": {
+            "count": 0,
+            "overdue": 0
+          }
+        },
+        "生产中": {
+          "slaHours": 48,
+          "slaPending": false,
+          "closed": {
+            "count": 0,
+            "totalMinutes": 0,
+            "avgMinutes": null,
+            "maxMinutes": null,
+            "overSla": 0
+          },
+          "open": {
+            "count": 2,
+            "overdue": 1
+          }
+        },
+        "待终审": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 0,
+            "totalMinutes": 0,
+            "avgMinutes": null,
+            "maxMinutes": null,
+            "overSla": 0
+          },
+          "open": {
+            "count": 0,
+            "overdue": 0
+          }
+        },
+        "修改中": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 0,
+            "totalMinutes": 0,
+            "avgMinutes": null,
+            "maxMinutes": null,
+            "overSla": 0
+          },
+          "open": {
+            "count": 0,
+            "overdue": 0
+          }
+        }
+      }
+    }
+  },
+  "executors": [
+    {
+      "executor": "devin",
+      "state": "offline",
+      "current_task": "种子文件由助手代建（收编 PR #10），等 Devin 本人回写真实状态",
+      "updated_at": "2026-12-09T20:45:00+08:00",
+      "detail_url": null,
+      "stale": true
+    },
+    {
+      "executor": "codex",
+      "state": "blocked",
+      "current_task": "12 月 10 日 E2E 验收草稿已回仓。门户 #20/#21 的独立全量复跑等可装依赖环境，工坊 #53 等可读的失败日志或独立复跑。",
+      "updated_at": "2026-12-09T09:06:34Z",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/user-e2e-checklist-2026-12-10.md",
+      "stale": true
+    },
+    {
+      "executor": "grok",
+      "state": "blocked",
+      "current_task": "等外部：f24 全套 7 张净图已改派 Devin（用户 18:25 选 B），净图到 final-src/ 后 Grok 排字/OCR/组装；等用户：转写客户端 r740-transcriber 5 项；Codex 登录与 kpl-1 令牌用户暂停；ViMax 用户暂停；《青蛙王子》镜6 A、B 待评分",
+      "updated_at": "2026-12-09T18:27:00+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/phase2-wiring-dispatch-2026-12-09.md",
+      "stale": true
+    },
+    {
+      "executor": "serena",
+      "state": "idle",
+      "current_task": "无在途任务记录",
+      "updated_at": "2026-12-09T16:42:59+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/WORKSHOP-LEDGER.md",
+      "stale": true
+    },
+    {
+      "executor": "modal",
+      "state": "idle",
+      "current_task": "小孔雀首片已交付（2026-12-05）；当前无在途任务",
+      "updated_at": "2026-12-09T16:28:00+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs",
+      "stale": true
+    },
+    {
+      "executor": "pax",
+      "state": "working",
+      "current_task": "第二批审合收尾：gongfang-site #25 实跑补跑进行中（静态三门已全过）；第二段新单：状态文件本件交付中，大屏 v2 外部验收与 f24 排字交叉核验待前置到位后开工",
+      "updated_at": "2026-12-09T16:18:19+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs/reviews",
+      "stale": true
+    }
+  ]
 }
