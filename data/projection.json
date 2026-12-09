@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T19:54:56.648Z",
+  "generatedAt": "2026-12-09T20:31:03.408Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -90,12 +90,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 4 单（未结 2）",
-      "at": "2026-12-09T19:54:56.648Z"
+      "at": "2026-12-09T20:31:03.408Z"
     },
     "executors": {
       "status": "ok",
-      "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-09T19:54:56.556Z",
+      "message": "执行方状态 6/6（stale 5）",
+      "at": "2026-12-09T20:31:04.130Z",
       "missing": [],
       "invalid": []
     }
@@ -266,10 +266,10 @@
     {
       "executor": "grok",
       "state": "blocked",
-      "current_task": "等外部：f24 全套 7 张净图已改派 Devin（用户 18:25 选 B），净图到 final-src/ 后 Grok 排字/OCR/组装；等用户：转写客户端 r740-transcriber 5 项；Codex 登录与 kpl-1 令牌用户暂停；ViMax 用户暂停；《青蛙王子》镜6 A、B 待评分",
-      "updated_at": "2026-12-09T18:27:00+08:00",
+      "current_task": "f24 全套 9 张已排字，OCR 文字条带 6/9 零不符，04/06/07 三张差 1–2 字，等用户/总管裁定（final/ 未交）；其余在等：转写客户端 r740-transcriber 5 项；Codex 登录与 kpl-1 令牌用户暂停；ViMax 用户暂停；《青蛙王子》镜6 A、B 待评分",
+      "updated_at": "2026-12-10T04:08:28+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/phase2-wiring-dispatch-2026-12-09.md",
-      "stale": true
+      "stale": false
     },
     {
       "executor": "serena",
