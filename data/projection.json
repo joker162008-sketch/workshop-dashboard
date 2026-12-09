@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T08:51:01.919Z",
+  "generatedAt": "2026-12-09T08:51:46.066Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
-    "inProduction": 2,
+    "inProduction": 1,
     "awaitingFirstReview": 1,
     "awaitingFinalReview": 0,
     "submitted": 0,
-    "awaitingSample": 0,
+    "awaitingSample": 1,
     "open": 3,
-    "overdue": 3,
+    "overdue": 2,
     "done": 0,
     "returned": 1
   },
@@ -38,6 +38,11 @@
     }
   },
   "log": [
+    {
+      "at": "2026-12-09T08:51:16.750Z",
+      "kind": "portal",
+      "text": "门户·用这个人物卡通化，做一期教小朋友洗手的宣传课件：进入「样稿待确认」"
+    },
     {
       "at": "2026-12-08T07:48:40.160Z",
       "kind": "portal",
@@ -78,12 +83,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 4 单（未结 3）",
-      "at": "2026-12-09T08:51:01.919Z"
+      "at": "2026-12-09T08:51:46.066Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 4/6（stale 1）；缺文件 devin/codex",
-      "at": "2026-12-09T08:51:02.493Z",
+      "at": "2026-12-09T08:51:45.541Z",
       "missing": [
         "devin",
         "codex"
@@ -96,11 +101,11 @@
       "counts": {
         "待初审": 1,
         "待终审": 0,
-        "超时告警": 3,
+        "超时告警": 2,
         "待代审标记": 0,
         "投递失败": 0
       },
-      "total": 4
+      "total": 3
     },
     "tasks": [
       {
@@ -129,11 +134,11 @@
         "id": "f24ad50d-9f9d-47d9-b848-aa59fc227eee",
         "topic": "用这个人物卡通化，做一期教小朋友洗手的宣传课件",
         "format": "图卡",
-        "status": "处理中",
-        "enteredAt": "2026-12-08T07:48:40.160Z",
-        "slaHours": 24,
-        "slaPending": false,
-        "overdue": true,
+        "status": "样稿待确认",
+        "enteredAt": "2026-12-09T08:51:16.750Z",
+        "slaHours": 4,
+        "slaPending": true,
+        "overdue": false,
         "reviewRound": null
       }
     ],
@@ -174,15 +179,15 @@
           "slaHours": 24,
           "slaPending": false,
           "closed": {
-            "count": 0,
-            "totalMinutes": 0,
-            "avgMinutes": null,
-            "maxMinutes": null,
-            "overSla": 0
+            "count": 1,
+            "totalMinutes": 1503,
+            "avgMinutes": 1503,
+            "maxMinutes": 1503,
+            "overSla": 1
           },
           "open": {
-            "count": 1,
-            "overdue": 1
+            "count": 0,
+            "overdue": 0
           }
         },
         "样稿待确认": {
@@ -196,7 +201,7 @@
             "overSla": 0
           },
           "open": {
-            "count": 0,
+            "count": 1,
             "overdue": 0
           }
         },
