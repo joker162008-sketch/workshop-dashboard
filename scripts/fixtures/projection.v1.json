@@ -1,0 +1,234 @@
+{
+  "agents": [
+    {
+      "chips": [
+        "results-sz-seg1-4-concat-2026-12-05"
+      ],
+      "id": "grok",
+      "status": "done",
+      "task": "handoffs/r740-sz-seg14-concat-2026-12-05.md"
+    }
+  ],
+  "approvals": {
+    "userFirst": {
+      "count": 1,
+      "title": "上传的音频：smoke-test-tone.mp3",
+      "waitingOn": "用户",
+      "waitingSince": "2026-12-05T23:20:56.253Z"
+    },
+    "yibaoFinal": {
+      "count": 0
+    }
+  },
+  "calendar": [
+    {
+      "date": "2026-12-07",
+      "mark": "active"
+    },
+    {
+      "date": "2026-12-08",
+      "mark": "active"
+    }
+  ],
+  "coordinator": {
+    "line": "最近完成 handoffs/r740-sz-seg14-concat-2026-12-05.md",
+    "status": "done"
+  },
+  "counts": {
+    "awaitingFinalReview": 0,
+    "awaitingFirstReview": 1,
+    "inProduction": 1
+  },
+  "events": [
+    {
+      "at": "2026-12-08T00:05:09Z",
+      "detail": "307498f",
+      "title": "派单：格林黄金样集镜6样帧A/B对比（R740/Grok自领）"
+    },
+    {
+      "at": "2026-12-08T00:03:01Z",
+      "detail": "8005069",
+      "title": "Merge PR #8: PR-1 交接文件校验器（只告警）"
+    },
+    {
+      "at": "2026-12-07T22:55:37Z",
+      "detail": "23b6c9a",
+      "title": "task: ViMax trial on R740 (candidate C, stage 0 only, no keys/no paid API)"
+    },
+    {
+      "at": "2026-12-07T11:30:33Z",
+      "detail": "067b7b8",
+      "title": "ledger: backfill 2026-12-05..07 (SanZiJing rounds, VoxCPM2 done, portal PR #10/#11/#12, v4 B/C, duplicate PR cleanup)"
+    },
+    {
+      "at": "2026-12-07T10:56:11Z",
+      "detail": "c65d388",
+      "title": "feat: notify dashboard when the main queue changes (#9)"
+    },
+    {
+      "at": "2026-12-07T00:50:01Z",
+      "detail": "5ebbfe1",
+      "title": "check_handoffs: don't treat ./x.md as hostname; skip footnote definitions"
+    },
+    {
+      "at": "2026-12-07T00:47:34Z",
+      "detail": "3f39179",
+      "title": "check_handoffs: check bare ./ ../ refs, reference-style link defs, R3 separator width and blank-line splits"
+    },
+    {
+      "at": "2026-12-07T00:44:10Z",
+      "detail": "b7ac873",
+      "title": "check_handoffs: clarify R3 append-only message"
+    },
+    {
+      "at": "2026-12-07T00:43:42Z",
+      "detail": "dbf78cd",
+      "title": "PR-1: add warn-only handoffs checker and workflow"
+    },
+    {
+      "at": "2026-12-07T00:31:55Z",
+      "detail": "f9a8960",
+      "title": "Merge pull request #7 from joker162008-sketch/cursor/fix-links-rule1-pr1-spec-5e3c"
+    },
+    {
+      "at": "2026-12-07T00:03:44Z",
+      "detail": "b9648de",
+      "title": "Fix broken memory links, correct image-gen assignment, revise PR-1 checker spec"
+    },
+    {
+      "at": "2026-12-06T12:46:15Z",
+      "detail": "2cb792b",
+      "title": "task update: dashboard redesign - tonight delivery per user order 2026-12-06, DNS prerequisite done"
+    }
+  ],
+  "generatedAt": "2026-12-08T06:34:35.882Z",
+  "inputs": [
+    {
+      "active": true,
+      "count": 1,
+      "hint": "上传的音频：smoke-test-tone.mp3",
+      "id": "portal-orders"
+    },
+    {
+      "active": true,
+      "count": 1,
+      "id": "yibao-uploads"
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-12-08T00:05:09Z",
+      "kind": "commit",
+      "text": "派单：格林黄金样集镜6样帧A/B对比（R740/Grok自领）"
+    },
+    {
+      "at": "2026-12-08T00:03:01Z",
+      "kind": "commit",
+      "text": "Merge PR #8: PR-1 交接文件校验器（只告警）"
+    },
+    {
+      "at": "2026-12-07T22:55:37Z",
+      "kind": "commit",
+      "text": "task: ViMax trial on R740 (candidate C, stage 0 only, no keys/no paid API)"
+    },
+    {
+      "at": "2026-12-07T11:30:33Z",
+      "kind": "commit",
+      "text": "ledger: backfill 2026-12-05..07 (SanZiJing rounds, VoxCPM2 done, portal PR #10/#11/#12, v4 B/C, duplicate PR cleanup)"
+    },
+    {
+      "at": "2026-12-07T10:56:11Z",
+      "kind": "commit",
+      "text": "feat: notify dashboard when the main queue changes (#9)"
+    },
+    {
+      "at": "2026-12-07T00:50:01Z",
+      "kind": "commit",
+      "text": "check_handoffs: don't treat ./x.md as hostname; skip footnote definitions"
+    },
+    {
+      "at": "2026-12-07T00:47:34Z",
+      "kind": "commit",
+      "text": "check_handoffs: check bare ./ ../ refs, reference-style link defs, R3 separator width and blank-line splits"
+    },
+    {
+      "at": "2026-12-07T00:44:10Z",
+      "kind": "commit",
+      "text": "check_handoffs: clarify R3 append-only message"
+    },
+    {
+      "at": "2026-12-07T00:43:42Z",
+      "kind": "commit",
+      "text": "PR-1: add warn-only handoffs checker and workflow"
+    },
+    {
+      "at": "2026-12-07T00:31:55Z",
+      "kind": "commit",
+      "text": "Merge pull request #7 from joker162008-sketch/cursor/fix-links-rule1-pr1-spec-5e3c"
+    },
+    {
+      "at": "2026-12-07T00:03:44Z",
+      "kind": "commit",
+      "text": "Fix broken memory links, correct image-gen assignment, revise PR-1 checker spec"
+    },
+    {
+      "at": "2026-12-06T12:46:15Z",
+      "kind": "commit",
+      "text": "task update: dashboard redesign - tonight delivery per user order 2026-12-06, DNS prerequisite done"
+    },
+    {
+      "at": "2026-12-06T12:40:40Z",
+      "kind": "commit",
+      "text": "task: workshop dashboard visual redesign spec (benchmark Grok Bot workbench demo, user 2026-12-06)"
+    },
+    {
+      "at": "2026-12-05T23:20:56.253Z",
+      "kind": "portal",
+      "text": "上传的音频：smoke-test-tone.mp3 → 待初审"
+    },
+    {
+      "at": "2026-12-05T23:20:18Z",
+      "kind": "commit",
+      "text": "results: kickoff 件一 dashboard repo created, Pages building, DNS pending"
+    },
+    {
+      "at": "2026-12-05T23:20:18Z",
+      "kind": "handoff",
+      "text": "回交 handoffs/results-automation-kickoff-2026-12-05.md"
+    },
+    {
+      "at": "2026-12-05T23:15:37Z",
+      "kind": "commit",
+      "text": "results: sz seg1-4 concat (22.2 s, -16 LUFS) + queue/ protocol + Q-001 + kickoff report"
+    },
+    {
+      "at": "2026-12-05T09:21:12.614+00:00",
+      "kind": "portal",
+      "text": "千字文 → 生产中"
+    },
+    {
+      "at": "2026-12-05T03:16:12.315441+00:00",
+      "kind": "portal",
+      "text": "上传的音频：smoke-test-tone.mp3 → 已提交"
+    },
+    {
+      "at": "2026-12-04T10:38:49.607+00:00",
+      "kind": "portal",
+      "text": "幼儿园消防培训 → 已退回"
+    }
+  ],
+  "schemaVersion": 1,
+  "sources": {
+    "ai-cluster": {
+      "at": "2026-12-08T06:34:35.882Z",
+      "message": "队列 1 个文件，提交 15 条，台账已读",
+      "status": "ok"
+    },
+    "portal": {
+      "at": "2026-12-08T06:34:35.882Z",
+      "message": "任务 3 条，详情 3 条",
+      "status": "ok"
+    }
+  },
+  "weekStart": "2026-12-08"
+}

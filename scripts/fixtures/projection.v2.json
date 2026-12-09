@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T09:50:09.037Z",
+  "generator": "gongfang-portal",
+  "notice": "自动生成，勿手改",
+  "counts": {
+    "inProduction": 3,
+    "awaitingFirstReview": 0,
+    "awaitingFinalReview": 1,
+    "submitted": 0,
+    "awaitingSample": 0,
+    "open": 4,
+    "overdue": 2,
+    "done": 3,
+    "returned": 2
+  },
+  "inputs": [
+    {
+      "id": "portal-orders",
+      "count": 4,
+      "active": false
+    },
+    {
+      "id": "yibao-uploads",
+      "count": 0,
+      "active": false
+    }
+  ],
+  "approvals": {
+    "userFirst": {
+      "count": 0
+    },
+    "yibaoFinal": {
+      "waitingOn": "怡宝",
+      "count": 1,
+      "title": "E 待终审未出结论",
+      "waitingSince": "2026-12-07T17:06:05.376Z"
+    }
+  },
+  "log": [
+    {
+      "at": "2026-12-08T07:44:38.512Z",
+      "kind": "portal",
+      "text": "门户·I 初审打回：进入「已退回」"
+    },
+    {
+      "at": "2026-12-08T05:39:08.064Z",
+      "kind": "portal",
+      "text": "门户·I 初审打回：进入「已提交」"
+    },
+    {
+      "at": "2026-12-08T05:39:08.064Z",
+      "kind": "portal",
+      "text": "门户·I 初审打回：进入「待初审」"
+    },
+    {
+      "at": "2026-12-08T01:28:07.168Z",
+      "kind": "portal",
+      "text": "门户·G 生产中：进入「生产中」"
+    },
+    {
+      "at": "2026-12-07T21:17:06.272Z",
+      "kind": "portal",
+      "text": "门户·F 处理中：进入「处理中」"
+    },
+    {
+      "at": "2026-12-07T17:06:05.376Z",
+      "kind": "portal",
+      "text": "门户·E 待终审未出结论：进入「待终审」"
+    },
+    {
+      "at": "2026-12-07T12:55:04.480Z",
+      "kind": "portal",
+      "text": "门户·B 首轮修改中·第 2 轮本周完成：进入「已完成」"
+    },
+    {
+      "at": "2026-12-07T12:55:04.480Z",
+      "kind": "portal",
+      "text": "门户·F 处理中：进入「已提交」"
+    },
+    {
+      "at": "2026-12-07T12:55:04.480Z",
+      "kind": "portal",
+      "text": "门户·F 处理中：进入「待初审」"
+    },
+    {
+      "at": "2026-12-07T12:55:04.480Z",
+      "kind": "portal",
+      "text": "门户·G 生产中：进入「已提交」"
+    },
+    {
+      "at": "2026-12-07T08:44:03.584Z",
+      "kind": "portal",
+      "text": "门户·E 待终审未出结论：进入「已提交」"
+    },
+    {
+      "at": "2026-12-07T04:33:02.688Z",
+      "kind": "portal",
+      "text": "门户·B 首轮修改中·第 2 轮本周完成：进入「待终审」"
+    },
+    {
+      "at": "2026-12-07T04:33:02.688Z",
+      "kind": "portal",
+      "text": "门户·D 终审退回：进入「已退回」"
+    },
+    {
+      "at": "2026-12-07T00:22:01.792Z",
+      "kind": "portal",
+      "text": "门户·A 一次通过·本周完成：进入「已完成」"
+    },
+    {
+      "at": "2026-12-07T00:22:01.792Z",
+      "kind": "portal",
+      "text": "门户·D 终审退回：进入「待终审」"
+    },
+    {
+      "at": "2026-12-06T20:11:00.896Z",
+      "kind": "portal",
+      "text": "门户·D 终审退回：进入「已提交」"
+    },
+    {
+      "at": "2026-12-06T20:11:00.896Z",
+      "kind": "portal",
+      "text": "门户·H 首轮修改中（在产）：进入「修改中」"
+    },
+    {
+      "at": "2026-12-06T11:00:00.000Z",
+      "kind": "portal",
+      "text": "门户·A 一次通过·本周完成：进入「待终审」"
+    },
+    {
+      "at": "2026-12-06T06:00:00.000Z",
+      "kind": "portal",
+      "text": "门户·H 首轮修改中（在产）：进入「待终审」"
+    },
+    {
+      "at": "2026-12-05T20:00:00.000Z",
+      "kind": "portal",
+      "text": "门户·H 首轮修改中（在产）：进入「已提交」"
+    }
+  ],
+  "northStar": {
+    "schema": "north-star/v1",
+    "week": {
+      "start": "2026-12-06T16:00:00.000Z",
+      "timezone": "Asia/Shanghai",
+      "weekStartsOn": "monday"
+    },
+    "doneThisWeek": 2,
+    "firstPassRate": {
+      "rate": 0.4,
+      "passed": 2,
+      "failed": 3,
+      "decided": 5
+    },
+    "inProduction": 3,
+    "basis": "portal_tasks.status_log：本周＝北京时间周一 00:00 起进入「已完成」的单数；一次通过率＝第一次离开「待终审」进「已完成」÷（进「已完成」＋进「修改中」/「已退回」），全部历史；在产＝处理中＋生产中＋修改中"
+  },
+  "sources": {
+    "portal": {
+      "status": "ok",
+      "message": "门户数据库 9 单（未结 4）",
+      "at": "2026-12-08T09:50:09.037Z"
+    },
+    "executors": {
+      "status": "ok",
+      "message": "执行方状态 6/6（stale 0）",
+      "at": "2026-12-08T09:50:08.965Z",
+      "missing": [],
+      "invalid": []
+    }
+  },
+  "portal": {
+    "inbox": {
+      "counts": {
+        "待初审": 0,
+        "待终审": 1,
+        "超时告警": 2,
+        "待代审标记": 1,
+        "投递失败": 0
+      },
+      "total": 4
+    },
+    "tasks": [
+      {
+        "id": "00000000-0000-4000-8000-000000000008",
+        "topic": "H 首轮修改中（在产）",
+        "format": "文稿",
+        "status": "修改中",
+        "enteredAt": "2026-12-06T20:11:00.896Z",
+        "slaHours": 4,
+        "slaPending": true,
+        "overdue": true,
+        "reviewRound": null
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "topic": "E 待终审未出结论",
+        "format": "文稿",
+        "status": "待终审",
+        "enteredAt": "2026-12-07T17:06:05.376Z",
+        "slaHours": 4,
+        "slaPending": true,
+        "overdue": true,
+        "reviewRound": null
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000006",
+        "topic": "F 处理中",
+        "format": "文稿",
+        "status": "处理中",
+        "enteredAt": "2026-12-07T21:17:06.272Z",
+        "slaHours": 24,
+        "slaPending": false,
+        "overdue": false,
+        "reviewRound": null
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "topic": "G 生产中",
+        "format": "文稿",
+        "status": "生产中",
+        "enteredAt": "2026-12-08T01:28:07.168Z",
+        "slaHours": 48,
+        "slaPending": false,
+        "overdue": false,
+        "reviewRound": null
+      }
+    ],
+    "timing": {
+      "basis": "portal_tasks.status_log（进入时间 at＋离开时间 left_at＋停留秒数 stay_seconds）",
+      "byStatus": {
+        "已提交": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 9,
+            "totalMinutes": 4686,
+            "avgMinutes": 521,
+            "maxMinutes": 1500,
+            "overSla": 7
+          },
+          "open": {
+            "count": 0,
+            "overdue": 0
+          }
+        },
+        "待初审": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 2,
+            "totalMinutes": 628,
+            "avgMinutes": 314,
+            "maxMinutes": 502,
+            "overSla": 1
+          },
+          "open": {
+            "count": 0,
+            "overdue": 0
+          }
+        },
+        "处理中": {
+          "slaHours": 24,
+          "slaPending": false,
+          "closed": {
+            "count": 0,
+            "totalMinutes": 0,
+            "avgMinutes": null,
+            "maxMinutes": null,
+            "overSla": 0
+          },
+          "open": {
+            "count": 1,
+            "overdue": 0
+          }
+        },
+        "样稿待确认": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 0,
+            "totalMinutes": 0,
+            "avgMinutes": null,
+            "maxMinutes": null,
+            "overSla": 0
+          },
+          "open": {
+            "count": 0,
+            "overdue": 0
+          }
+        },
+        "生产中": {
+          "slaHours": 48,
+          "slaPending": false,
+          "closed": {
+            "count": 0,
+            "totalMinutes": 0,
+            "avgMinutes": null,
+            "maxMinutes": null,
+            "overSla": 0
+          },
+          "open": {
+            "count": 1,
+            "overdue": 0
+          }
+        },
+        "待终审": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 6,
+            "totalMinutes": 3066,
+            "avgMinutes": 511,
+            "maxMinutes": 851,
+            "overSla": 5
+          },
+          "open": {
+            "count": 1,
+            "overdue": 1
+          }
+        },
+        "修改中": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 1,
+            "totalMinutes": 3153,
+            "avgMinutes": 3153,
+            "maxMinutes": 3153,
+            "overSla": 1
+          },
+          "open": {
+            "count": 1,
+            "overdue": 1
+          }
+        }
+      }
+    }
+  },
+  "executors": [
+    {
+      "executor": "devin",
+      "state": "working",
+      "current_task": "识别管线开发：上传音视频 → 自动转写 → 生成图文草稿（门户素材线）",
+      "updated_at": "2026-12-08T17:46:35+08:00",
+      "detail_url": null,
+      "stale": false
+    },
+    {
+      "executor": "codex",
+      "state": "idle",
+      "current_task": null,
+      "updated_at": "2026-12-08T17:46:35+08:00",
+      "detail_url": null,
+      "stale": false
+    },
+    {
+      "executor": "grok",
+      "state": "working",
+      "current_task": "格林黄金样集《青蛙王子》引擎选型：ViMax 试跑＋镜 6 样帧 A/B 对比（R740 自领单）",
+      "updated_at": "2026-12-08T17:46:35+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-08-task-grimm-sampleframe-ab-r740.md",
+      "stale": false
+    },
+    {
+      "executor": "serena",
+      "state": "idle",
+      "current_task": null,
+      "updated_at": "2026-12-08T17:46:35+08:00",
+      "detail_url": null,
+      "stale": false
+    },
+    {
+      "executor": "modal",
+      "state": "idle",
+      "current_task": null,
+      "updated_at": "2026-12-08T17:46:35+08:00",
+      "detail_url": null,
+      "stale": false
+    },
+    {
+      "executor": "pax",
+      "state": "idle",
+      "current_task": null,
+      "updated_at": "2026-12-08T17:46:35+08:00",
+      "detail_url": null,
+      "stale": false
+    }
+  ]
+}
