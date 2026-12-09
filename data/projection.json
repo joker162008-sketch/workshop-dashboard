@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T08:25:50.840Z",
+  "generatedAt": "2026-12-09T08:51:01.919Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -78,17 +78,15 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 4 单（未结 3）",
-      "at": "2026-12-09T08:25:50.840Z"
+      "at": "2026-12-09T08:51:01.919Z"
     },
     "executors": {
       "status": "ok",
-      "message": "执行方状态 2/6（stale 0）；缺文件 devin/codex/serena/modal",
-      "at": "2026-12-09T08:25:55.276Z",
+      "message": "执行方状态 4/6（stale 1）；缺文件 devin/codex",
+      "at": "2026-12-09T08:51:02.493Z",
       "missing": [
         "devin",
-        "codex",
-        "serena",
-        "modal"
+        "codex"
       ],
       "invalid": []
     }
@@ -253,10 +251,26 @@
   "executors": [
     {
       "executor": "grok",
-      "state": "working",
-      "current_task": "第二段接线（63fe33c）第3件：按 Q3 协议写执行方状态文件 grok.json（进行中）；转写客户端定名+配置、f24 样稿排字+OCR 排队中。旧单：《青蛙王子》镜6样帧A/B 已回传待评分（015e769）；ViMax 停在阶段0 等用户答复（3ad56bf）；Codex CLI 已装、登录因 OpenAI 403 地区封锁卡住，用户已暂停（PR #16 开着未合）；kpl-1 令牌等用户自存",
-      "updated_at": "2026-12-09T16:19:19+08:00",
+      "state": "blocked",
+      "current_task": "等用户评分 f24（整图 OCR 未零不符，待定口径）；另在等：转写客户端 r740-transcriber 5 项、《青蛙王子》镜6 评分与 4 问、ViMax 阶段1 决策、Codex 登录与 kpl-1 令牌（用户暂停）",
+      "updated_at": "2026-12-09T16:44:52+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/phase2-wiring-dispatch-2026-12-09.md",
+      "stale": false
+    },
+    {
+      "executor": "serena",
+      "state": "idle",
+      "current_task": "无在途任务记录",
+      "updated_at": "2026-12-09T16:42:59+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/WORKSHOP-LEDGER.md",
+      "stale": false
+    },
+    {
+      "executor": "modal",
+      "state": "idle",
+      "current_task": "小孔雀首片已交付（2026-12-05）；当前无在途任务",
+      "updated_at": "2026-12-09T16:28:00+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs",
       "stale": false
     },
     {
@@ -265,7 +279,7 @@
       "current_task": "第二批审合收尾：gongfang-site #25 实跑补跑进行中（静态三门已全过）；第二段新单：状态文件本件交付中，大屏 v2 外部验收与 f24 排字交叉核验待前置到位后开工",
       "updated_at": "2026-12-09T16:18:19+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs/reviews",
-      "stale": false
+      "stale": true
     }
   ]
 }
