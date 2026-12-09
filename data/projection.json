@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T10:29:27.736Z",
+  "generatedAt": "2026-12-09T10:34:35.307Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -90,12 +90,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 4 单（未结 2）",
-      "at": "2026-12-09T10:29:27.736Z"
+      "at": "2026-12-09T10:34:35.307Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 5/6（stale 4）；缺文件 devin",
-      "at": "2026-12-09T10:29:27.968Z",
+      "at": "2026-12-09T10:34:37.434Z",
       "missing": [
         "devin"
       ],
@@ -260,8 +260,8 @@
     {
       "executor": "grok",
       "state": "blocked",
-      "current_task": "等用户：f24 全套生产——7 张净图出图方案待定（kpl-1 无 GPU，本地出图难与锚点一致）；转写客户端 r740-transcriber 5 项；Codex 登录与 kpl-1 令牌用户暂停；ViMax 用户暂停；《青蛙王子》镜6 A、B 待评分",
-      "updated_at": "2026-12-09T18:22:16+08:00",
+      "current_task": "等外部：f24 全套 7 张净图已改派 Devin（用户 18:25 选 B），净图到 final-src/ 后 Grok 排字/OCR/组装；等用户：转写客户端 r740-transcriber 5 项；Codex 登录与 kpl-1 令牌用户暂停；ViMax 用户暂停；《青蛙王子》镜6 A、B 待评分",
+      "updated_at": "2026-12-09T18:27:00+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/phase2-wiring-dispatch-2026-12-09.md",
       "stale": false
     },
