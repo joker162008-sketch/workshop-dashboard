@@ -28,6 +28,10 @@
     {
       "date": "2026-12-08",
       "mark": "active"
+    },
+    {
+      "date": "2026-12-09",
+      "mark": "active"
     }
   ],
   "coordinator": {
@@ -40,6 +44,21 @@
     "inProduction": 1
   },
   "events": [
+    {
+      "at": "2026-12-09T00:29:50Z",
+      "detail": "18f2a26",
+      "title": "f24ad50d: deliver 3 handwashing card samples (PNG) + manifest.md"
+    },
+    {
+      "at": "2026-12-09T00:27:58Z",
+      "detail": "43c5de9",
+      "title": "f24ad50d: Devin claim receipt (CLAIM-devin-f24.md)"
+    },
+    {
+      "at": "2026-12-08T22:28:26Z",
+      "detail": "ae21d7b",
+      "title": "审合分担单：Codex 线 4 PR＋Pax 线 5 PR（用户 06:24 亲令，死线 12-10 23:21 不变）"
+    },
     {
       "at": "2026-12-08T15:27:18Z",
       "detail": "185dcc8",
@@ -84,24 +103,9 @@
       "at": "2026-12-08T00:03:01Z",
       "detail": "8005069",
       "title": "Merge PR #8: PR-1 交接文件校验器（只告警）"
-    },
-    {
-      "at": "2026-12-07T22:55:37Z",
-      "detail": "23b6c9a",
-      "title": "task: ViMax trial on R740 (candidate C, stage 0 only, no keys/no paid API)"
-    },
-    {
-      "at": "2026-12-07T11:30:33Z",
-      "detail": "067b7b8",
-      "title": "ledger: backfill 2026-12-05..07 (SanZiJing rounds, VoxCPM2 done, portal PR #10/#11/#12, v4 B/C, duplicate PR cleanup)"
-    },
-    {
-      "at": "2026-12-07T10:56:11Z",
-      "detail": "c65d388",
-      "title": "feat: notify dashboard when the main queue changes (#9)"
     }
   ],
-  "generatedAt": "2026-12-08T19:05:37.168Z",
+  "generatedAt": "2026-12-09T04:06:47.646Z",
   "inputs": [
     {
       "active": true,
@@ -116,6 +120,21 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-09T00:29:50Z",
+      "kind": "commit",
+      "text": "f24ad50d: deliver 3 handwashing card samples (PNG) + manifest.md"
+    },
+    {
+      "at": "2026-12-09T00:27:58Z",
+      "kind": "commit",
+      "text": "f24ad50d: Devin claim receipt (CLAIM-devin-f24.md)"
+    },
+    {
+      "at": "2026-12-08T22:28:26Z",
+      "kind": "commit",
+      "text": "审合分担单：Codex 线 4 PR＋Pax 线 5 PR（用户 06:24 亲令，死线 12-10 23:21 不变）"
+    },
     {
       "at": "2026-12-08T15:27:18Z",
       "kind": "commit",
@@ -177,21 +196,6 @@
       "text": "feat: notify dashboard when the main queue changes (#9)"
     },
     {
-      "at": "2026-12-07T00:50:01Z",
-      "kind": "commit",
-      "text": "check_handoffs: don't treat ./x.md as hostname; skip footnote definitions"
-    },
-    {
-      "at": "2026-12-07T00:47:34Z",
-      "kind": "commit",
-      "text": "check_handoffs: check bare ./ ../ refs, reference-style link defs, R3 separator width and blank-line splits"
-    },
-    {
-      "at": "2026-12-07T00:44:10Z",
-      "kind": "commit",
-      "text": "check_handoffs: clarify R3 append-only message"
-    },
-    {
       "at": "2026-12-05T23:20:56.253Z",
       "kind": "portal",
       "text": "上传的音频：smoke-test-tone.mp3 → 待初审"
@@ -215,12 +219,12 @@
   "schemaVersion": 1,
   "sources": {
     "ai-cluster": {
-      "at": "2026-12-08T19:05:37.168Z",
+      "at": "2026-12-09T04:06:47.646Z",
       "message": "队列 1 个文件，提交 15 条，台账已读",
       "status": "ok"
     },
     "portal": {
-      "at": "2026-12-08T19:05:37.168Z",
+      "at": "2026-12-09T04:06:47.646Z",
       "message": "列表失败 HTTP 401",
       "status": "error"
     }
