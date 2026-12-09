@@ -1,233 +1,271 @@
 {
-  "agents": [
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T08:25:50.840Z",
+  "generator": "gongfang-portal",
+  "notice": "自动生成，勿手改",
+  "counts": {
+    "inProduction": 2,
+    "awaitingFirstReview": 1,
+    "awaitingFinalReview": 0,
+    "submitted": 0,
+    "awaitingSample": 0,
+    "open": 3,
+    "overdue": 3,
+    "done": 0,
+    "returned": 1
+  },
+  "inputs": [
     {
-      "chips": [
-        "results-sz-seg1-4-concat-2026-12-05"
-      ],
-      "id": "grok",
-      "status": "done",
-      "task": "handoffs/r740-sz-seg14-concat-2026-12-05.md"
+      "id": "portal-orders",
+      "count": 3,
+      "active": true
+    },
+    {
+      "id": "yibao-uploads",
+      "count": 2,
+      "active": true
     }
   ],
   "approvals": {
     "userFirst": {
+      "waitingOn": "用户",
       "count": 1,
       "title": "上传的音频：smoke-test-tone.mp3",
-      "waitingOn": "用户",
       "waitingSince": "2026-12-05T23:20:56.253Z"
     },
     "yibaoFinal": {
       "count": 0
     }
   },
-  "calendar": [
-    {
-      "date": "2026-12-07",
-      "mark": "active"
-    },
-    {
-      "date": "2026-12-08",
-      "mark": "active"
-    },
-    {
-      "date": "2026-12-09",
-      "mark": "active"
-    }
-  ],
-  "coordinator": {
-    "line": "最近完成 handoffs/r740-sz-seg14-concat-2026-12-05.md",
-    "status": "done"
-  },
-  "counts": {
-    "awaitingFinalReview": 0,
-    "awaitingFirstReview": 1,
-    "inProduction": 1
-  },
-  "events": [
-    {
-      "at": "2026-12-09T00:29:50Z",
-      "detail": "18f2a26",
-      "title": "f24ad50d: deliver 3 handwashing card samples (PNG) + manifest.md"
-    },
-    {
-      "at": "2026-12-09T00:27:58Z",
-      "detail": "43c5de9",
-      "title": "f24ad50d: Devin claim receipt (CLAIM-devin-f24.md)"
-    },
-    {
-      "at": "2026-12-08T22:28:26Z",
-      "detail": "ae21d7b",
-      "title": "审合分担单：Codex 线 4 PR＋Pax 线 5 PR（用户 06:24 亲令，死线 12-10 23:21 不变）"
-    },
-    {
-      "at": "2026-12-08T15:27:18Z",
-      "detail": "185dcc8",
-      "title": "f24 reassign Grok v2 + Codex CLI resident task book on R740 (wake test failed, issue #11)"
-    },
-    {
-      "at": "2026-12-08T15:12:13Z",
-      "detail": "767995a",
-      "title": "URGENT: Grok two tasks unclaimed 23-24h, claim receipt required (dispatch v2)"
-    },
-    {
-      "at": "2026-12-08T15:05:03Z",
-      "detail": "0032662",
-      "title": "URGENT expedite: task f24ad50d Codex samples overdue, claim receipt required"
-    },
-    {
-      "at": "2026-12-08T10:12:16Z",
-      "detail": "39e132b",
-      "title": "three parallel lines (user 2026-12-08): Codex render-pipeline speedup + dashboard realtime (reassigned from Grok) + line partition"
-    },
-    {
-      "at": "2026-12-08T10:08:39Z",
-      "detail": "24ef3c7",
-      "title": "task f24ad50d: reassign sample production Grok->Codex (user order, Grok out of quota today) + ledger record"
-    },
-    {
-      "at": "2026-12-08T10:07:40Z",
-      "detail": "593049d",
-      "title": "task f24ad50d: Grok sample task book + materials plan (handwashing cards, sample gate)"
-    },
-    {
-      "at": "2026-12-08T10:06:30Z",
-      "detail": "9b0c894",
-      "title": "handoff: task f24ad50d attachment 数字人.jpg as base64 (sha256 f85d9a1c)"
-    },
-    {
-      "at": "2026-12-08T00:05:09Z",
-      "detail": "307498f",
-      "title": "派单：格林黄金样集镜6样帧A/B对比（R740/Grok自领）"
-    },
-    {
-      "at": "2026-12-08T00:03:01Z",
-      "detail": "8005069",
-      "title": "Merge PR #8: PR-1 交接文件校验器（只告警）"
-    }
-  ],
-  "generatedAt": "2026-12-09T04:06:47.646Z",
-  "inputs": [
-    {
-      "active": true,
-      "count": 1,
-      "hint": "上传的音频：smoke-test-tone.mp3",
-      "id": "portal-orders"
-    },
-    {
-      "active": true,
-      "count": 1,
-      "id": "yibao-uploads"
-    }
-  ],
   "log": [
     {
-      "at": "2026-12-09T00:29:50Z",
-      "kind": "commit",
-      "text": "f24ad50d: deliver 3 handwashing card samples (PNG) + manifest.md"
+      "at": "2026-12-08T07:48:40.160Z",
+      "kind": "portal",
+      "text": "门户·用这个人物卡通化，做一期教小朋友洗手的宣传课件：进入「处理中」"
     },
     {
-      "at": "2026-12-09T00:27:58Z",
-      "kind": "commit",
-      "text": "f24ad50d: Devin claim receipt (CLAIM-devin-f24.md)"
+      "at": "2026-12-08T07:45:59.534Z",
+      "kind": "portal",
+      "text": "门户·用这个人物卡通化，做一期教小朋友洗手的宣传课件：进入「已提交」"
     },
     {
-      "at": "2026-12-08T22:28:26Z",
-      "kind": "commit",
-      "text": "审合分担单：Codex 线 4 PR＋Pax 线 5 PR（用户 06:24 亲令，死线 12-10 23:21 不变）"
-    },
-    {
-      "at": "2026-12-08T15:27:18Z",
-      "kind": "commit",
-      "text": "f24 reassign Grok v2 + Codex CLI resident task book on R740 (wake test failed, issue #11)"
-    },
-    {
-      "at": "2026-12-08T15:12:13Z",
-      "kind": "commit",
-      "text": "URGENT: Grok two tasks unclaimed 23-24h, claim receipt required (dispatch v2)"
-    },
-    {
-      "at": "2026-12-08T15:05:03Z",
-      "kind": "commit",
-      "text": "URGENT expedite: task f24ad50d Codex samples overdue, claim receipt required"
-    },
-    {
-      "at": "2026-12-08T10:12:16Z",
-      "kind": "commit",
-      "text": "three parallel lines (user 2026-12-08): Codex render-pipeline speedup + dashboard realtime (reassigned from Grok) + line partition"
-    },
-    {
-      "at": "2026-12-08T10:08:39Z",
-      "kind": "commit",
-      "text": "task f24ad50d: reassign sample production Grok->Codex (user order, Grok out of quota today) + ledger record"
-    },
-    {
-      "at": "2026-12-08T10:07:40Z",
-      "kind": "commit",
-      "text": "task f24ad50d: Grok sample task book + materials plan (handwashing cards, sample gate)"
-    },
-    {
-      "at": "2026-12-08T10:06:30Z",
-      "kind": "commit",
-      "text": "handoff: task f24ad50d attachment 数字人.jpg as base64 (sha256 f85d9a1c)"
-    },
-    {
-      "at": "2026-12-08T00:05:09Z",
-      "kind": "commit",
-      "text": "派单：格林黄金样集镜6样帧A/B对比（R740/Grok自领）"
-    },
-    {
-      "at": "2026-12-08T00:03:01Z",
-      "kind": "commit",
-      "text": "Merge PR #8: PR-1 交接文件校验器（只告警）"
-    },
-    {
-      "at": "2026-12-07T22:55:37Z",
-      "kind": "commit",
-      "text": "task: ViMax trial on R740 (candidate C, stage 0 only, no keys/no paid API)"
-    },
-    {
-      "at": "2026-12-07T11:30:33Z",
-      "kind": "commit",
-      "text": "ledger: backfill 2026-12-05..07 (SanZiJing rounds, VoxCPM2 done, portal PR #10/#11/#12, v4 B/C, duplicate PR cleanup)"
-    },
-    {
-      "at": "2026-12-07T10:56:11Z",
-      "kind": "commit",
-      "text": "feat: notify dashboard when the main queue changes (#9)"
+      "at": "2026-12-08T07:45:59.534Z",
+      "kind": "portal",
+      "text": "门户·用这个人物卡通化，做一期教小朋友洗手的宣传课件：进入「待初审」"
     },
     {
       "at": "2026-12-05T23:20:56.253Z",
       "kind": "portal",
-      "text": "上传的音频：smoke-test-tone.mp3 → 待初审"
+      "text": "门户·上传的音频：smoke-test-tone.mp3：进入「待初审」"
     },
     {
-      "at": "2026-12-05T09:21:12.614+00:00",
+      "at": "2026-12-05T09:21:12.614Z",
       "kind": "portal",
-      "text": "千字文 → 生产中"
+      "text": "门户·千字文：进入「生产中」"
     },
     {
-      "at": "2026-12-05T03:16:12.315441+00:00",
+      "at": "2026-12-05T03:16:12.315Z",
       "kind": "portal",
-      "text": "上传的音频：smoke-test-tone.mp3 → 已提交"
+      "text": "门户·上传的音频：smoke-test-tone.mp3：进入「已提交」"
     },
     {
-      "at": "2026-12-04T10:38:49.607+00:00",
+      "at": "2026-12-04T10:38:49.607Z",
       "kind": "portal",
-      "text": "幼儿园消防培训 → 已退回"
+      "text": "门户·幼儿园消防培训：进入「已退回」"
     }
   ],
-  "schemaVersion": 1,
   "sources": {
-    "ai-cluster": {
-      "at": "2026-12-09T04:06:47.646Z",
-      "message": "队列 1 个文件，提交 15 条，台账已读",
-      "status": "ok"
-    },
     "portal": {
-      "at": "2026-12-09T04:06:47.646Z",
-      "message": "列表失败 HTTP 401",
-      "status": "error"
+      "status": "ok",
+      "message": "门户数据库 4 单（未结 3）",
+      "at": "2026-12-09T08:25:50.840Z"
+    },
+    "executors": {
+      "status": "ok",
+      "message": "执行方状态 2/6（stale 0）；缺文件 devin/codex/serena/modal",
+      "at": "2026-12-09T08:25:55.276Z",
+      "missing": [
+        "devin",
+        "codex",
+        "serena",
+        "modal"
+      ],
+      "invalid": []
     }
   },
-  "weekStart": "2026-12-09"
+  "portal": {
+    "inbox": {
+      "counts": {
+        "待初审": 1,
+        "待终审": 0,
+        "超时告警": 3,
+        "待代审标记": 0,
+        "投递失败": 0
+      },
+      "total": 4
+    },
+    "tasks": [
+      {
+        "id": "32ab6325-afc7-4c43-8b6e-8b6270d7a4be",
+        "topic": "千字文",
+        "format": "视频",
+        "status": "生产中",
+        "enteredAt": "2026-12-05T09:21:12.614Z",
+        "slaHours": 48,
+        "slaPending": false,
+        "overdue": true,
+        "reviewRound": null
+      },
+      {
+        "id": "2fdf7590-4b87-48f1-b32b-f5ef5f227ee1",
+        "topic": "上传的音频：smoke-test-tone.mp3",
+        "format": "素材",
+        "status": "待初审",
+        "enteredAt": "2026-12-05T23:20:56.253Z",
+        "slaHours": 4,
+        "slaPending": true,
+        "overdue": true,
+        "reviewRound": null
+      },
+      {
+        "id": "f24ad50d-9f9d-47d9-b848-aa59fc227eee",
+        "topic": "用这个人物卡通化，做一期教小朋友洗手的宣传课件",
+        "format": "图卡",
+        "status": "处理中",
+        "enteredAt": "2026-12-08T07:48:40.160Z",
+        "slaHours": 24,
+        "slaPending": false,
+        "overdue": true,
+        "reviewRound": null
+      }
+    ],
+    "timing": {
+      "basis": "portal_tasks.status_log（进入时间 at＋离开时间 left_at＋停留秒数 stay_seconds）",
+      "byStatus": {
+        "已提交": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 2,
+            "totalMinutes": 1205,
+            "avgMinutes": 603,
+            "maxMinutes": 1205,
+            "overSla": 1
+          },
+          "open": {
+            "count": 0,
+            "overdue": 0
+          }
+        },
+        "待初审": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 1,
+            "totalMinutes": 3,
+            "avgMinutes": 3,
+            "maxMinutes": 3,
+            "overSla": 0
+          },
+          "open": {
+            "count": 1,
+            "overdue": 1
+          }
+        },
+        "处理中": {
+          "slaHours": 24,
+          "slaPending": false,
+          "closed": {
+            "count": 0,
+            "totalMinutes": 0,
+            "avgMinutes": null,
+            "maxMinutes": null,
+            "overSla": 0
+          },
+          "open": {
+            "count": 1,
+            "overdue": 1
+          }
+        },
+        "样稿待确认": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 0,
+            "totalMinutes": 0,
+            "avgMinutes": null,
+            "maxMinutes": null,
+            "overSla": 0
+          },
+          "open": {
+            "count": 0,
+            "overdue": 0
+          }
+        },
+        "生产中": {
+          "slaHours": 48,
+          "slaPending": false,
+          "closed": {
+            "count": 0,
+            "totalMinutes": 0,
+            "avgMinutes": null,
+            "maxMinutes": null,
+            "overSla": 0
+          },
+          "open": {
+            "count": 1,
+            "overdue": 1
+          }
+        },
+        "待终审": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 0,
+            "totalMinutes": 0,
+            "avgMinutes": null,
+            "maxMinutes": null,
+            "overSla": 0
+          },
+          "open": {
+            "count": 0,
+            "overdue": 0
+          }
+        },
+        "修改中": {
+          "slaHours": 4,
+          "slaPending": true,
+          "closed": {
+            "count": 0,
+            "totalMinutes": 0,
+            "avgMinutes": null,
+            "maxMinutes": null,
+            "overSla": 0
+          },
+          "open": {
+            "count": 0,
+            "overdue": 0
+          }
+        }
+      }
+    }
+  },
+  "executors": [
+    {
+      "executor": "grok",
+      "state": "working",
+      "current_task": "第二段接线（63fe33c）第3件：按 Q3 协议写执行方状态文件 grok.json（进行中）；转写客户端定名+配置、f24 样稿排字+OCR 排队中。旧单：《青蛙王子》镜6样帧A/B 已回传待评分（015e769）；ViMax 停在阶段0 等用户答复（3ad56bf）；Codex CLI 已装、登录因 OpenAI 403 地区封锁卡住，用户已暂停（PR #16 开着未合）；kpl-1 令牌等用户自存",
+      "updated_at": "2026-12-09T16:19:19+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/phase2-wiring-dispatch-2026-12-09.md",
+      "stale": false
+    },
+    {
+      "executor": "pax",
+      "state": "working",
+      "current_task": "第二批审合收尾：gongfang-site #25 实跑补跑进行中（静态三门已全过）；第二段新单：状态文件本件交付中，大屏 v2 外部验收与 f24 排字交叉核验待前置到位后开工",
+      "updated_at": "2026-12-09T16:18:19+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs/reviews",
+      "stale": false
+    }
+  ]
 }
