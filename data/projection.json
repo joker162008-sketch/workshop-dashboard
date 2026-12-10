@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T04:19:14.685Z",
+  "generatedAt": "2026-12-10T04:24:25.138Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -100,12 +100,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 4 单（未结 2）",
-      "at": "2026-12-10T04:19:14.685Z"
+      "at": "2026-12-10T04:24:25.138Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 5）",
-      "at": "2026-12-10T04:19:16.145Z",
+      "at": "2026-12-10T04:24:48.797Z",
       "missing": [],
       "invalid": []
     }
@@ -131,8 +131,8 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 6898,
-        "stayText": "4 天 18 小时",
+        "stayMinutes": 6903,
+        "stayText": "4 天 19 小时",
         "slaHours": 48,
         "slaPending": false,
         "overdue": true,
@@ -146,8 +146,8 @@
         "format": "图卡",
         "status": "待终审",
         "enteredAt": "2026-12-09T20:52:17.676Z",
-        "stayMinutes": 446,
-        "stayText": "7 小时 26 分钟",
+        "stayMinutes": 452,
+        "stayText": "7 小时 32 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": true,
@@ -276,9 +276,9 @@
     {
       "executor": "devin",
       "state": "idle",
-      "current_task": "终审页分项评分卡死已修好上线：没列评分项的轮次（如 f24）不再要求分项评分，填结论＋逐卡批注即可提交；列了评分项的轮次逐项显示输入框；终审图片点开放大此前已上线；我这边空闲，等总管验收",
-      "updated_at": "2026-12-10T12:40:00+08:00",
-      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-review-score-items.md",
+      "current_task": "大屏已撤下「事件链」和「实时执行日志」两块（后台数据照留），门户卡改成直接显示门户正常、在产几件、数据更新时间；「在跑需求」主区照常；我这边空闲，等总管验收",
+      "updated_at": "2026-12-10T12:30:00+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-dashboard-requirements-view.md",
       "stale": false
     },
     {
