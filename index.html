@@ -62,11 +62,11 @@
         margin: 0 auto;
         padding: 8px 14px 6px;
         display: grid;
-        grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+        grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
         gap: 6px;
         overflow: hidden;
       }
-      .top, .hero, .board, .dock, .foot, .stage, .stage-in, .cards, .left, .counts, .count { min-width: 0; }
+      .top, .hero, .reqs, .board, .dock, .foot, .stage, .stage-in, .cards, .left, .counts, .count { min-width: 0; }
       .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
       .brand, .live, .ghost, .phases {
         background: rgba(255, 255, 255, 0.92);
@@ -110,6 +110,40 @@
       #c-prod:not(.is-missing) { color: #2563eb; }
       #c-first:not(.is-missing) { color: #c2410c; }
       #c-final:not(.is-missing) { color: #15803d; }
+      .reqs {
+        min-height: 0; max-height: 46dvh; display: flex; flex-direction: column;
+        background: rgba(255, 255, 255, 0.97);
+        border: 2px solid #ddd6fe; border-radius: 26px;
+        box-shadow: var(--shadow);
+        padding: 10px 16px 8px;
+      }
+      .reqs-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 4px; }
+      .reqs-h h2 { margin: 0; font-size: clamp(18px, 1.5vw, 24px); font-weight: 900; color: var(--violet); }
+      .reqs-h small { margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
+      .reqs-when { font-size: 14px; font-weight: 800; color: #3f3a4d; }
+      .reqs-list { min-height: 0; overflow: auto; scrollbar-width: thin; }
+      .reqs-list .miss { margin: 10px 4px; font-size: 15px; color: var(--muted); }
+      .req, .req-head {
+        display: grid; align-items: center; gap: 10px;
+        grid-template-columns: minmax(0, 2.2fr) minmax(170px, 1.2fr) minmax(0, 2fr) minmax(0, 1fr) minmax(96px, 0.7fr);
+        padding: 8px 8px; border-top: 1px solid var(--line); border-radius: 12px;
+      }
+      .req-head { padding: 0 8px 2px; border-top: 0; font-size: 12px; font-weight: 700; color: var(--faint); }
+      .req-head span:last-child, .req .wait { text-align: right; }
+      .req .topic { font-weight: 900; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .req .fmt { display: inline-block; margin-top: 2px; font-size: 11px; border-radius: 999px; padding: 0 7px; background: #f3e8ff; color: #6d28d9; }
+      .req .step-t { font-size: 13px; font-weight: 800; color: #3f3a4d; }
+      .req .steps { display: flex; gap: 3px; margin-top: 4px; }
+      .req .steps i { flex: 1; height: 6px; border-radius: 3px; background: #ece8f3; }
+      .req .steps i.on { background: #8b5cf6; }
+      .req .say { font-size: 15px; font-weight: 800; color: #2f2a3d; }
+      .req .who { font-size: 13px; color: var(--muted); }
+      .req .wait { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: #3f3a4d; }
+      .req.red { background: #fff5f5; border-top-color: #fde2e2; }
+      .req.red .say, .req.red .wait { color: #b42318; }
+      .req.red .steps i.on { background: #ef4444; }
+      .stage .acard .role { display: none; }
+      .acard .name { font-size: 13px; }
       .board { min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 10px; }
       .left {
         min-height: 0; overflow: auto;
@@ -315,6 +349,8 @@
         .halo { width: 72px; height: 72px; }
         .face { width: 52px; height: 52px; }
         .acard { padding: 3px 8px; }
+        .reqs { padding: 6px 12px 6px; }
+        .req { padding: 5px 8px; }
         .cards { gap: 4px; padding-bottom: 6px; }
         .day { min-height: 26px; }
         .panel, .mini { padding: 5px 8px; }
@@ -344,6 +380,10 @@
         .count { text-align: left; min-width: 0; }
         .count b { font-size: 18px; }
         .board, .dock, .stage-in { grid-template-columns: 1fr; overflow: visible; }
+        .req { grid-template-columns: 1fr auto; gap: 2px 10px; }
+        .req > div:first-child, .req .c-step, .req .say { grid-column: 1 / -1; }
+        .req-head { display: none; }
+        .reqs, .reqs-list { max-height: none; overflow: visible; }
         .stage { height: auto; overflow: visible; }
         .cards { height: auto; max-height: none; overflow: visible; }
         .orb { display: none; }
@@ -403,6 +443,14 @@
         </div>
       </div>
 
+      <section class="reqs" id="reqs" aria-label="在跑需求">
+        <div class="reqs-h">
+          <h2>在跑需求<small>每条需求走到哪一步 · 全程 4 步：收到需求 → 制作 → 等确认 → 完成</small></h2>
+          <span class="reqs-when" id="reqs-when">数据更新时间待接入</span>
+        </div>
+        <div class="reqs-list" id="reqs-list"><p class="miss">在跑需求待接入</p></div>
+      </section>
+
       <div class="board">
         <aside class="left" aria-label="输入与智能体">
           <p class="kicker">输入</p>
@@ -436,7 +484,7 @@
           <button type="button" class="gate final" data-jump="appr-yibao"><b>怡宝终审</b><small id="gate-yibao">待接入</small></button>
         </aside>
 
-        <section class="stage" id="stage" aria-label="总协调与智能体">
+        <section class="stage" id="stage" aria-label="执行方（次区）">
           <svg class="wires" id="wires" aria-hidden="true"></svg>
           <div class="stage-in">
             <div class="hub">
@@ -571,6 +619,126 @@
     <script>
       (function () {
         "use strict";
+        // requirements:begin
+        var REQ = (function () {
+          var TOTAL = 4;
+          var STEPS = {
+            "已提交": { step: 1, label: "等接单" },
+            "待领单": { step: 1, label: "等接单" },
+            "待初审": { step: 1, label: "等确认需求" },
+            "生产中": { step: 2, label: "制作中" },
+            "修改中": { step: 2, label: "修改中" },
+            "样稿待确认": { step: 3, label: "等挑样稿" },
+            "待终审": { step: 3, label: "等最后确认" },
+            "已完成": { step: 4, label: "已完成" }
+          };
+          var NAMES = { devin: "Devin", grok: "Grok", r740: "Grok", codex: "Codex", serena: "Serena", modal: "Modal", pax: "Pax" };
+          function text(v) { return typeof v === "string" && v.trim() ? v.trim() : null; }
+          function join(a, b) { return /[\x21-\x7e]$/.test(a) || /^[\x21-\x7e]/.test(b) ? a + " " + b : a + b; }
+          function maker(task) {
+            var claim = task.claim && typeof task.claim === "object" ? task.claim : null;
+            var list = claim && Array.isArray(claim.claimed) ? claim.claimed : [];
+            var names = [];
+            list.forEach(function (id) {
+              var key = text(id);
+              if (!key) return;
+              var name = NAMES[key.toLowerCase()] || key;
+              if (names.indexOf(name) < 0) names.push(name);
+            });
+            return names.length ? names.join("、") : "执行方";
+          }
+          function holderOf(task) {
+            switch (text(task.status)) {
+              case "已提交": case "待领单": return "等执行方接单";
+              case "待初审": return "等用户确认";
+              case "样稿待确认": case "待终审": return "等怡宝确认";
+              case "生产中": return join(maker(task), "在做");
+              default: return "";
+            }
+          }
+          function doing(task) {
+            var status = text(task.status);
+            switch (status) {
+              case "已提交": case "待领单": return { say: "等执行方接单", on: "执行方接单" };
+              case "待初审": return { say: "等用户确认需求", on: "用户确认需求" };
+              case "生产中": return { say: "制作中，" + join(maker(task), "在做"), on: join(maker(task), "制作") };
+              case "修改中": return { say: "修改中", on: "修改" };
+              case "样稿待确认": return { say: "等怡宝挑样稿", on: "怡宝挑样稿" };
+              case "待终审": return { say: "等怡宝最后确认", on: "怡宝最后确认" };
+              case "已完成": return { say: "已完成", on: "" };
+              default: return status ? { say: status, on: "「" + status + "」" } : { say: "状态待接入", on: "" };
+            }
+          }
+          function minutesText(min) {
+            if (typeof min !== "number" || !isFinite(min) || min < 0) return null;
+            min = Math.floor(min);
+            if (min < 1) return "不到 1 分钟";
+            if (min < 60) return min + " 分钟";
+            var h = Math.floor(min / 60), m = min % 60;
+            if (h < 24) return h + " 小时" + (m ? " " + m + " 分钟" : "");
+            var d = Math.floor(h / 24), hh = h % 24;
+            return d + " 天" + (hh ? " " + hh + " 小时" : "");
+          }
+          function stayMinutes(task, now) {
+            if (typeof task.stayMinutes === "number" && isFinite(task.stayMinutes)) return task.stayMinutes;
+            var t = Date.parse(task.enteredAt);
+            return isFinite(t) ? Math.max(0, (now.getTime() - t) / 60000) : null;
+          }
+          function row(task, now) {
+            var status = text(task.status);
+            var step = status && STEPS[status] ? STEPS[status] : null;
+            var red = task.red === true || task.overdue === true;
+            var mins = stayMinutes(task, now);
+            var wait = text(task.stayText) || minutesText(mins);
+            var act = doing(task);
+            var say = act.say;
+            if (red) say = "卡住了" + (wait ? "，已等 " + wait : "") + (act.on ? "，卡在" + (/^[\x21-\x7e]/.test(act.on) ? " " : "") + act.on : "");
+            return {
+              topic: text(task.topic) || "（未写需求名）",
+              format: text(task.format) || "",
+              step: step ? step.step : null,
+              total: TOTAL,
+              stepLabel: step ? step.label : (status || "状态待接入"),
+              known: !!step,
+              holder: holderOf(task),
+              say: say,
+              wait: wait || "",
+              red: red,
+              minutes: mins
+            };
+          }
+          function rows(raw, now) {
+            var portal = raw && raw.portal && typeof raw.portal === "object" ? raw.portal : null;
+            if (!portal || !Array.isArray(portal.tasks)) return { rows: null, unknown: [] };
+            var out = [];
+            var unknown = [];
+            portal.tasks.forEach(function (task, index) {
+              if (!task || typeof task !== "object") return;
+              var r = row(task, now);
+              r.index = index;
+              if (!r.known && text(task.status) && unknown.indexOf(text(task.status)) < 0) unknown.push(text(task.status));
+              out.push(r);
+            });
+            out.sort(function (a, b) {
+              if (a.red !== b.red) return a.red ? -1 : 1;
+              var am = a.minutes == null ? -1 : a.minutes, bm = b.minutes == null ? -1 : b.minutes;
+              return (bm - am) || (a.index - b.index);
+            });
+            return { rows: out, unknown: unknown };
+          }
+          function updatedText(iso, now) {
+            var t = Date.parse(iso);
+            if (!isFinite(t)) return null;
+            var tz = "Asia/Singapore";
+            var hm = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(t));
+            var day = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" });
+            var then = day.format(new Date(t));
+            if (then === day.format(now)) return "数据更新于 " + hm;
+            return "数据更新于 " + (+then.slice(5, 7)) + " 月 " + (+then.slice(8, 10)) + " 日 " + hm;
+          }
+          return { STEPS: STEPS, TOTAL: TOTAL, rows: rows, row: row, updatedText: updatedText, minutesText: minutesText };
+        })();
+        // requirements:end
         var MISSING = "待接入";
         var VIEW = new URLSearchParams(location.search).get("view") || "";
         var REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -927,7 +1095,47 @@
           requestAnimationFrame(frame);
         }
 
+        function renderReqs() {
+          var now = new Date();
+          var when = state.raw ? REQ.updatedText(state.raw.generatedAt, now) : null;
+          document.getElementById("reqs-when").textContent = when || "数据更新时间待接入";
+          var box = document.getElementById("reqs-list");
+          var res = REQ.rows(state.raw, now);
+          box.replaceChildren();
+          if (!res.rows) {
+            box.appendChild(el("p", "miss", sourceDown("portal") ? "门户暂时没连上，稍后自动刷新" : "在跑需求待接入"));
+            return;
+          }
+          if (!res.rows.length) {
+            box.appendChild(el("p", "miss", "现在没有在跑的需求"));
+            return;
+          }
+          var head = el("div", "req-head");
+          ["需求", "做到哪一步", "现在怎样", "在谁手上", "已等"].forEach(function (t) { head.appendChild(el("span", null, t)); });
+          box.appendChild(head);
+          res.rows.forEach(function (r) {
+            var line = el("div", "req" + (r.red ? " red" : ""));
+            var c1 = el("div");
+            var topic = el("div", "topic", r.topic);
+            topic.title = r.topic;
+            c1.appendChild(topic);
+            if (r.format) c1.appendChild(el("span", "fmt", r.format));
+            var c2 = el("div", "c-step");
+            c2.appendChild(el("div", "step-t", r.step ? ("第 " + r.step + " 步/共 " + r.total + " 步 · " + r.stepLabel) : r.stepLabel));
+            var bar = el("div", "steps");
+            for (var i = 1; i <= r.total; i++) bar.appendChild(el("i", r.step && i <= r.step ? "on" : null));
+            c2.appendChild(bar);
+            line.appendChild(c1);
+            line.appendChild(c2);
+            line.appendChild(el("div", "say", r.say));
+            line.appendChild(el("div", "who", r.holder));
+            line.appendChild(el("div", "wait", r.wait));
+            box.appendChild(line);
+          });
+        }
+
         function apply(animateCounts) {
+          renderReqs();
           var raw = state.raw;
           var counts = raw && raw.counts && typeof raw.counts === "object" && !Array.isArray(raw.counts) ? raw.counts : null;
           var countMiss = counts ? MISSING : miss("portal");
@@ -983,12 +1191,6 @@
                 else task.removeAttribute("title");
               }
               chips.replaceChildren();
-              if (Array.isArray(rec.chips)) {
-                rec.chips.forEach(function (chip) {
-                  if (!str(chip)) return;
-                  chips.appendChild(el("span", "chip", str(chip)));
-                });
-              }
               if (rec.fromExecutor) {
                 var updated = formatWhen(rec.updatedAt, false);
                 if (updated) {
@@ -997,15 +1199,7 @@
                   chips.appendChild(timeChip);
                 }
                 if (rec.stale) {
-                  chips.appendChild(el("span", "chip stale", "超30分"));
-                }
-                var detailUrl = str(rec.detailUrl);
-                if (detailUrl && /^https:\/\//i.test(detailUrl)) {
-                  var link = el("a", "chip", "详情");
-                  link.href = detailUrl;
-                  link.target = "_blank";
-                  link.rel = "noopener noreferrer";
-                  chips.appendChild(link);
+                  chips.appendChild(el("span", "chip stale", "超 30 分钟没更新"));
                 }
               }
             }
