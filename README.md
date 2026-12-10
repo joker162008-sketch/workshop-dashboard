@@ -17,7 +17,7 @@ GitHub Pages 静态站（`derex.cn.mt`）。页面只有 `index.html`，动效�
 形状见 [`data/projection.schema.json`](data/projection.schema.json)，`schemaVersion` 只认 1 或 2：
 
 - **v1**：下文「字段对照」里的全部字段，本仓投影脚本产出的就是 v1。v1 不得带 `executors`、`northStar`。
-- **v2**：v1 全部字段，外加两个可选段（门户 gongfang-site #17 的常驻工作者写入）。`executors[]` 是执行方自报状态，字段为 `executor`、`state`（working/idle/blocked/offline）、`current_task`（working、blocked 时必填）、`updated_at`（带时区）、`detail_url`（https 或 null）、`stale`；同时带 `sources.executors`，含 `missing`、`invalid`。`northStar` 字段为 `schema`（`north-star/v1`）、`week.start`、`doneThisWeek`、`firstPassRate`（`rate` 0–1，`passed`/`failed`/`decided`）、`inProduction`、`basis`。算不出时整段缺省。页面目前不展示这两段，v2 投影其余字段照 v1 显示。
+- **v2**：v1 全部字段，外加两个可选段（门户 gongfang-site #17 的常驻工作者写入）。`executors[]` 是执行方自报状态，字段为 `executor`、`state`（working/idle/blocked/offline）、`current_task`（working、blocked 时必填）、`updated_at`（带时区）、`detail_url`（https 或 null）、`stale`；同时带 `sources.executors`，含 `missing`、`invalid`。`northStar` 字段为 `schema`（`north-star/v1`）、`week.start`、`doneThisWeek`、`firstPassRate`（`rate` 0–1，`passed`/`failed`/`decided`）、`inProduction`、`basis`。算不出时整段缺省。智能体卡片优先读取 `executors`（展示状态、当前任务、更新时间与超时标记），缺省时回落到 v1 的 `agents`；`northStar` 目前暂不展示。
 
 校验：`node scripts/validate-projection.mjs [文件…]`（缺省校验 `data/projection.json`）。全部通过退出 0，有不符退出 1，读不到文件退出 2。样例放在 `scripts/fixtures/`：`projection.v1.json` 是 v1 实投影；`projection.v2.json` 与 `projection.v2-executors-missing.json` 用 #17 自测脚本的同一组造数实跑得到，后者是状态目录缺失的情形。工作流 `.github/workflows/check.yml` 在 PR 上跑单测和校验。
 

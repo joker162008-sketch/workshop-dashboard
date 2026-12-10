@@ -213,6 +213,9 @@
         background: color-mix(in srgb, var(--c) 12%, white);
         color: #3f3a4d;
       }
+      .chip.stale { background: #fff8eb; color: #9a6700; }
+      a.chip { text-decoration: none; color: var(--violet); }
+      a.chip:hover { text-decoration: underline; }
       .orb {
         display: none; position: static; z-index: 1;
         width: 68px; height: 68px; border-radius: 50%;
@@ -661,20 +664,47 @@
           var raw = value.trim();
           var table = {
             running: "running", run: "running", "在跑": "running", "运行中": "running", "已启用": "running",
+            working: "working", "在做": "working",
             done: "done", "已完成": "done", "完成": "done",
             waiting: "waiting", "等待": "waiting", "等待中": "waiting",
             blocked: "blocked", "卡住": "blocked", "阻塞": "blocked",
-            idle: "idle", "空闲": "idle"
+            idle: "idle", "空闲": "idle",
+            offline: "offline", "离线": "offline"
           };
           var key = table[raw] || table[raw.toLowerCase()] || null;
           if (key === "running") return { label: "在跑", kind: "run", tick: "on" };
+          if (key === "working") return { label: "在做", kind: "run", tick: "on" };
           if (key === "done") return { label: "已完成", kind: "run", tick: "on" };
           if (key === "waiting") return { label: "等待", kind: "wait", tick: "wait" };
           if (key === "blocked") return { label: "卡住", kind: "block", tick: "block" };
           if (key === "idle") return { label: "空闲", kind: "miss", tick: "" };
+          if (key === "offline") return { label: "离线", kind: "miss", tick: "" };
           return { label: raw, kind: "miss", tick: "" };
         }
+        function executorRecord(id) {
+          var list = state.raw && Array.isArray(state.raw.executors) ? state.raw.executors : null;
+          if (!list) return null;
+          for (var i = 0; i < list.length; i++) {
+            var item = list[i];
+            if (!item || typeof item !== "object") continue;
+            var name = str(item.executor);
+            if (name && name.toLowerCase() === id) {
+              return {
+                id: id,
+                status: item.state,
+                task: item.current_task,
+                updatedAt: item.updated_at,
+                detailUrl: item.detail_url,
+                stale: item.stale === true,
+                fromExecutor: true
+              };
+            }
+          }
+          return null;
+        }
         function agentRecord(id) {
+          var ex = executorRecord(id);
+          if (ex) return ex;
           var list = state.raw && Array.isArray(state.raw.agents) ? state.raw.agents : null;
           if (!list) return null;
           for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === id) return list[i];
@@ -923,7 +953,7 @@
             row.classList.toggle("is-active", rec.active === true);
           });
 
-          var agentsKnown = raw && Array.isArray(raw.agents);
+          var agentsKnown = raw && (Array.isArray(raw.agents) || Array.isArray(raw.executors));
           var agentMiss = agentsKnown ? MISSING : miss("ai-cluster");
           cards().forEach(function (card) {
             var id = card.getAttribute("data-agent");
@@ -936,20 +966,47 @@
               pill.textContent = agentMiss;
               pill.classList.add("miss");
               setSlot(task, null, agentMiss);
+              task.removeAttribute("title");
               chips.replaceChildren();
             } else {
               var view = statusView(rec.status);
               if (!view) { pill.textContent = MISSING; pill.classList.add("miss"); }
               else { pill.textContent = view.label; pill.classList.add(view.kind); }
               var taskText = str(rec.task);
-              setSlot(task, taskText);
-              if (taskText) task.title = taskText;
+              if (!taskText && rec.fromExecutor && (rec.status === "idle" || rec.status === "offline")) {
+                task.textContent = rec.status === "offline" ? "当前离线" : "无在途任务";
+                task.classList.add("is-missing");
+                task.removeAttribute("title");
+              } else {
+                setSlot(task, taskText);
+                if (taskText) task.title = taskText;
+                else task.removeAttribute("title");
+              }
               chips.replaceChildren();
               if (Array.isArray(rec.chips)) {
                 rec.chips.forEach(function (chip) {
                   if (!str(chip)) return;
                   chips.appendChild(el("span", "chip", str(chip)));
                 });
+              }
+              if (rec.fromExecutor) {
+                var updated = formatWhen(rec.updatedAt, false);
+                if (updated) {
+                  var timeChip = el("span", "chip", "更新 " + updated);
+                  if (str(rec.updatedAt)) timeChip.title = str(rec.updatedAt);
+                  chips.appendChild(timeChip);
+                }
+                if (rec.stale) {
+                  chips.appendChild(el("span", "chip stale", "超30分"));
+                }
+                var detailUrl = str(rec.detailUrl);
+                if (detailUrl && /^https:\/\//i.test(detailUrl)) {
+                  var link = el("a", "chip", "详情");
+                  link.href = detailUrl;
+                  link.target = "_blank";
+                  link.rel = "noopener noreferrer";
+                  chips.appendChild(link);
+                }
               }
             }
             syncTick(id);
@@ -1003,6 +1060,7 @@
           var notes = [];
           var portalSrc = sourceOf("portal");
           var clusterSrc = sourceOf("ai-cluster");
+          var execSrc = sourceOf("executors");
           if (portalSrc && portalSrc.status === "error") {
             warns.push("门户失败");
             if (str(portalSrc.message)) notes.push("门户：" + str(portalSrc.message));
@@ -1010,6 +1068,10 @@
           if (clusterSrc && clusterSrc.status === "error") {
             warns.push("共享仓失败");
             if (str(clusterSrc.message)) notes.push("共享仓：" + str(clusterSrc.message));
+          }
+          if (execSrc && execSrc.status === "error") {
+            warns.push("执行方状态失败");
+            if (str(execSrc.message)) notes.push("执行方：" + str(execSrc.message));
           }
           var projLine = document.getElementById("proj-line");
           if (warns.length) projLine.textContent = projLine.textContent + " · " + warns.join(" · ");
