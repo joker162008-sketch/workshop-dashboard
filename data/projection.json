@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T10:19:25.371Z",
-  "heartbeatAt": "2026-12-10T10:46:03.825Z",
+  "generatedAt": "2026-12-10T11:00:57.263Z",
+  "heartbeatAt": "2026-12-10T11:01:01.022Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -135,12 +135,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 5 单（未结 2）",
-      "at": "2026-12-10T10:19:25.371Z"
+      "at": "2026-12-10T11:00:57.263Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 5）",
-      "at": "2026-12-10T10:19:27.389Z",
+      "at": "2026-12-10T11:01:00.405Z",
       "missing": [],
       "invalid": []
     }
@@ -166,8 +166,8 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 7258,
-        "stayText": "5 天 0 小时",
+        "stayMinutes": 7299,
+        "stayText": "5 天 1 小时",
         "slaHours": 48,
         "slaPending": false,
         "overdue": true,
@@ -181,8 +181,8 @@
         "format": "图卡",
         "status": "处理中",
         "enteredAt": "2026-12-10T09:20:21.847Z",
-        "stayMinutes": 59,
-        "stayText": "59 分钟",
+        "stayMinutes": 100,
+        "stayText": "1 小时 40 分钟",
         "slaHours": 24,
         "slaPending": false,
         "overdue": false,
@@ -318,9 +318,9 @@
     {
       "executor": "devin",
       "state": "idle",
-      "current_task": "已完成排字工具＋OCR 校验工具入仓（gongfang-site 4c10d35，简体字形面守卫＋不符数=0 硬交付门，f24 自测排字重跑 1 张与 OCR 9/9 全零不符）",
-      "updated_at": "2026-12-10T18:26:00+08:00",
-      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/delivery-card-tools-2026-12-10.md",
+      "current_task": "已修复段 2 返修开轮三点缺陷（近期退回窗口＋总管排除清单含 4ae328d7 跳过留痕、返修轮合法继承第 1 轮初审守卫、单任务失败隔离），全量测试绿并推 main；三段自动化含送审自动登记已就绪，等总管验收",
+      "updated_at": "2026-12-10T18:40:00+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-portal-worker-automation.md",
       "stale": false
     },
     {
