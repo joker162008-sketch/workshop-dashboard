@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T03:41:56.793Z",
+  "generatedAt": "2026-12-10T04:03:54.808Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -100,12 +100,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 4 单（未结 2）",
-      "at": "2026-12-10T03:41:56.793Z"
+      "at": "2026-12-10T04:03:54.808Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 5）",
-      "at": "2026-12-10T03:41:56.762Z",
+      "at": "2026-12-10T04:03:54.632Z",
       "missing": [],
       "invalid": []
     }
@@ -131,7 +131,7 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 6860,
+        "stayMinutes": 6882,
         "stayText": "4 天 18 小时",
         "slaHours": 48,
         "slaPending": false,
@@ -146,8 +146,8 @@
         "format": "图卡",
         "status": "待终审",
         "enteredAt": "2026-12-09T20:52:17.676Z",
-        "stayMinutes": 409,
-        "stayText": "6 小时 49 分钟",
+        "stayMinutes": 431,
+        "stayText": "7 小时 11 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": true,
@@ -276,9 +276,9 @@
     {
       "executor": "devin",
       "state": "idle",
-      "current_task": "终审取图双修已交付：gongfang-site 4357b0a 推 main；①decodeAssetSegment 去掉含 / 条件，平文件名单段取图修复；②PUT asset 503 根因为 f24 进「待终审」后触发器 portal_protect_review 锁定改图（错误被兜成 503），现回 409/无清单 404；pytest 88、JS 286/0、新增上传集成测试；待部署后总管线上复验",
-      "updated_at": "2026-12-10T11:40:00+08:00",
-      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-review-asset-fixes.md",
+      "current_task": "大屏「在跑需求」进度板已做完上线：每条需求现在做到第几步、在谁手上、等了多久一眼能看到，卡住的标红；终审页图片点开放大也已做完；我这边空闲，等总管验收",
+      "updated_at": "2026-12-10T12:12:00+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-dashboard-requirements-view.md",
       "stale": false
     },
     {
