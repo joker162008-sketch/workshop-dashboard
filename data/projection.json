@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T11:00:57.263Z",
-  "heartbeatAt": "2026-12-10T11:06:14.568Z",
+  "generatedAt": "2026-12-10T11:15:55.702Z",
+  "heartbeatAt": "2026-12-10T11:16:00.040Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -135,12 +135,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 5 单（未结 2）",
-      "at": "2026-12-10T11:00:57.263Z"
+      "at": "2026-12-10T11:15:55.702Z"
     },
     "executors": {
       "status": "ok",
-      "message": "执行方状态 6/6（stale 5）",
-      "at": "2026-12-10T11:01:00.405Z",
+      "message": "执行方状态 6/6（stale 6）",
+      "at": "2026-12-10T11:15:58.699Z",
       "missing": [],
       "invalid": []
     }
@@ -166,7 +166,7 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 7299,
+        "stayMinutes": 7314,
         "stayText": "5 天 1 小时",
         "slaHours": 48,
         "slaPending": false,
@@ -181,8 +181,8 @@
         "format": "图卡",
         "status": "处理中",
         "enteredAt": "2026-12-10T09:20:21.847Z",
-        "stayMinutes": 100,
-        "stayText": "1 小时 40 分钟",
+        "stayMinutes": 115,
+        "stayText": "1 小时 55 分钟",
         "slaHours": 24,
         "slaPending": false,
         "overdue": false,
@@ -321,7 +321,7 @@
       "current_task": "已修复段 2 返修开轮三点缺陷（近期退回窗口＋总管排除清单含 4ae328d7 跳过留痕、返修轮合法继承第 1 轮初审守卫、单任务失败隔离），全量测试绿并推 main；三段自动化含送审自动登记已就绪，等总管验收",
       "updated_at": "2026-12-10T18:40:00+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-portal-worker-automation.md",
-      "stale": false
+      "stale": true
     },
     {
       "executor": "codex",
