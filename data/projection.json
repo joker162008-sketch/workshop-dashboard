@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T09:16:47.817Z",
-  "heartbeatAt": "2026-12-10T09:16:50.189Z",
+  "generatedAt": "2026-12-10T09:21:56.839Z",
+  "heartbeatAt": "2026-12-10T09:21:58.244Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
-    "inProduction": 1,
+    "inProduction": 2,
     "awaitingFirstReview": 0,
     "awaitingFinalReview": 0,
     "submitted": 0,
     "awaitingSample": 0,
-    "open": 1,
+    "open": 2,
     "overdue": 1,
-    "awaitingClaim": 0,
+    "awaitingClaim": 2,
     "claimOverdue": 0,
     "done": 0,
     "returned": 3
@@ -20,7 +20,7 @@
   "inputs": [
     {
       "id": "portal-orders",
-      "count": 1,
+      "count": 2,
       "active": false
     },
     {
@@ -38,6 +38,21 @@
     }
   },
   "log": [
+    {
+      "at": "2026-12-10T09:20:21.847Z",
+      "kind": "portal",
+      "text": "门户·大雪节气：进入「处理中」"
+    },
+    {
+      "at": "2026-12-10T09:19:44.526Z",
+      "kind": "portal",
+      "text": "门户·大雪节气：进入「已提交」"
+    },
+    {
+      "at": "2026-12-10T09:19:44.526Z",
+      "kind": "portal",
+      "text": "门户·大雪节气：进入「待初审」"
+    },
     {
       "at": "2026-12-10T09:08:07.719Z",
       "kind": "portal",
@@ -113,19 +128,19 @@
       "failed": 1,
       "decided": 1
     },
-    "inProduction": 1,
+    "inProduction": 2,
     "basis": "portal_tasks.status_log：本周＝北京时间周一 00:00 起进入「已完成」的单数；一次通过率＝第一次离开「待终审」进「已完成」÷（进「已完成」＋进「修改中」/「已退回」），全部历史；在产＝处理中＋生产中＋修改中"
   },
   "sources": {
     "portal": {
       "status": "ok",
-      "message": "门户数据库 4 单（未结 1）",
-      "at": "2026-12-10T09:16:47.817Z"
+      "message": "门户数据库 5 单（未结 2）",
+      "at": "2026-12-10T09:21:56.839Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 5）",
-      "at": "2026-12-10T09:16:49.209Z",
+      "at": "2026-12-10T09:21:56.953Z",
       "missing": [],
       "invalid": []
     }
@@ -151,19 +166,41 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 7195,
-        "stayText": "4 天 23 小时",
+        "stayMinutes": 7200,
+        "stayText": "5 天 0 小时",
         "slaHours": 48,
         "slaPending": false,
         "overdue": true,
         "red": true,
         "reviewRound": null,
         "claim": null
+      },
+      {
+        "id": "cfdb65f7-e1c6-4edc-ae17-7b90e81dbaf7",
+        "topic": "大雪节气",
+        "format": "图卡",
+        "status": "处理中",
+        "enteredAt": "2026-12-10T09:20:21.847Z",
+        "stayMinutes": 1,
+        "stayText": "1 分钟",
+        "slaHours": 24,
+        "slaPending": false,
+        "overdue": false,
+        "red": false,
+        "reviewRound": null,
+        "claim": {
+          "waiting": [
+            "codex",
+            "grok"
+          ],
+          "claimed": [],
+          "overdue": false
+        }
       }
     ],
     "queue": {
       "claimTimeoutSeconds": 600,
-      "waiting": 0,
+      "waiting": 2,
       "overdue": 0
     },
     "timing": {
@@ -173,9 +210,9 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 2,
+            "count": 3,
             "totalMinutes": 1205,
-            "avgMinutes": 603,
+            "avgMinutes": 402,
             "maxMinutes": 1205,
             "overSla": 1
           },
@@ -188,9 +225,9 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 2,
-            "totalMinutes": 4957,
-            "avgMinutes": 2479,
+            "count": 3,
+            "totalMinutes": 4958,
+            "avgMinutes": 1653,
             "maxMinutes": 4954,
             "overSla": 1
           },
@@ -210,7 +247,7 @@
             "overSla": 1
           },
           "open": {
-            "count": 0,
+            "count": 1,
             "overdue": 0
           }
         },
