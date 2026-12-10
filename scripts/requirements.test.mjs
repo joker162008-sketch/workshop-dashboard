@@ -95,3 +95,20 @@ test('现行投影：每条在跑需求的上屏文字不含提交号、PR 号�
     if (r.known) assert.doesNotMatch(shown, RAW_WORDS, shown);
   }
 });
+
+test('门户卡：有 portal 段显示正常、在产几件、数据更新时间；读失败写卡住；没有 portal 段才待接入', async () => {
+  const raw = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'projection.json'), 'utf8'));
+  const card = REQ.portalCard(raw, NOW);
+  assert.equal(card.status, '正常');
+  assert.match(card.task, /^门户正常，在产 \d+ 件$/);
+  assert.match(card.when, /^数据更新于 /);
+  const down = REQ.portalCard({ ...raw, sources: { portal: { status: 'error', at: '2026-12-10T03:30:00Z' } } }, NOW);
+  assert.equal(down.status, '卡住');
+  assert.equal(down.when, '数据更新于 11:30');
+  assert.equal(REQ.portalCard({ counts: { inProduction: 1 } }, NOW), null);
+  assert.equal(REQ.portalCard({ portal: {}, generatedAt: '2026-12-10T03:41:00Z' }, NOW).task, '门户正常');
+});
+
+test('页面撤下事件链与实时执行日志（投影数据照留）', () => {
+  assert.doesNotMatch(html, /事件链|实时执行日志|id="events"|id="log"/);
+});

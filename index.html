@@ -260,7 +260,8 @@
       .orb b { font-size: 13px; }
       .orb small { display: block; font-size: 11px; }
       .orb.is-live { background: #22c55e; color: #fff; box-shadow: 0 10px 28px rgba(34, 197, 94, 0.32); }
-      .dock { display: grid; grid-template-columns: 228px minmax(0, 1fr) 236px minmax(0, 1.15fr); gap: 10px; min-height: 0; }
+      .dock { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 10px; min-height: 0; }
+      .dock .stack { grid-template-columns: 1fr 1fr; }
       body.phase-build .dock { display: none; }
       .panel, .mini {
         background: rgba(255, 255, 255, 0.96);
@@ -281,24 +282,12 @@
       .day .adot { width: 6px; height: 6px; border-radius: 50%; background: #7c3aed; display: block; }
       .cal-note { margin: 6px 0 0; font-size: 11px; color: var(--muted); min-height: 1em; }
       .scroller { max-height: 64px; overflow: auto; }
-      .event { padding: 4px 0; border-top: 1px dashed var(--line); }
-      .event:first-child { border-top: 0; }
-      .event b { display: block; font-size: 13px; }
-      .event span, .empty, .miss { color: var(--muted); font-size: 12px; }
+      .empty, .miss { color: var(--muted); font-size: 12px; }
       .stack { display: grid; gap: 8px; align-content: stretch; }
       .mini header { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
       .mini.user { box-shadow: var(--shadow), inset 0 2px 0 #f5b83d; }
       .mini.final { box-shadow: var(--shadow), inset 0 2px 0 #22c55e; }
       .mini p { margin: 3px 0 0; font-size: 12.5px; }
-      .log { background: #1d1a2e; color: #ece9f5; }
-      .log h2 { color: #fff; }
-      .log .hint { color: #b7b3c9; }
-      .log-line { font-family: var(--mono); font-size: 11.5px; padding: 3px 0 3px 8px; border-left: 2px solid #5b5672; }
-      .log-line.commit { border-left-color: #c4b5fd; }
-      .log-line.portal { border-left-color: #93c5fd; }
-      .log-line.handoff { border-left-color: #86efac; }
-      .log-line .when { color: #b7b3c9; margin-right: 6px; }
-      .log .empty, .log .miss { color: #c9c4d8; }
       .foot { margin: 0; font-size: 11px; color: var(--faint); padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .foot code { font-family: var(--mono); font-size: 11px; }
       .report[hidden] { display: none !important; }
@@ -365,8 +354,6 @@
       }
       @media (max-width: 1100px) {
         .board { grid-template-columns: 220px minmax(0, 1fr); }
-        .dock { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
-        .dock .stack { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
         .stage-in { grid-template-columns: minmax(96px, 128px) minmax(0, 1fr); }
         .orb { display: none; }
         .count b { font-size: 20px; }
@@ -570,11 +557,6 @@
           <div class="days" id="days"></div>
           <p class="cal-note" id="cal-note">勾选待接入</p>
         </article>
-        <article class="panel">
-          <h2>事件链</h2>
-          <p class="hint">门户、仓与回交里发生的事</p>
-          <div class="scroller" id="events"><p class="miss">待接入</p></div>
-        </article>
         <div class="stack">
           <article class="mini user" id="appr-user">
             <header><h3>用户初审</h3></header>
@@ -585,11 +567,6 @@
             <div id="appr-yibao-body"><p class="miss">待接入</p></div>
           </article>
         </div>
-        <article class="panel log">
-          <h2>实时执行日志</h2>
-          <p class="hint">仓提交 · 门户状态 · 回交登记</p>
-          <div class="scroller" id="log"><p class="miss">待接入</p></div>
-        </article>
       </section>
       <p class="foot">数据位 <code>data/projection.json</code> · 缺失的数字与状态显示「待接入」 · 时间按新加坡时区</p>
     </div>
@@ -736,7 +713,19 @@
             if (then === day.format(now)) return "数据更新于 " + hm;
             return "数据更新于 " + (+then.slice(5, 7)) + " 月 " + (+then.slice(8, 10)) + " 日 " + hm;
           }
-          return { STEPS: STEPS, TOTAL: TOTAL, rows: rows, row: row, updatedText: updatedText, minutesText: minutesText };
+          function portalCard(raw, now) {
+            var portal = raw && raw.portal && typeof raw.portal === "object" && !Array.isArray(raw.portal) ? raw.portal : null;
+            if (!portal) return null;
+            var src = raw.sources && raw.sources.portal && typeof raw.sources.portal === "object" ? raw.sources.portal : null;
+            var down = !!(src && src.status === "error");
+            var n = raw.counts && typeof raw.counts.inProduction === "number" && isFinite(raw.counts.inProduction) ? raw.counts.inProduction : null;
+            return {
+              status: down ? "卡住" : "正常",
+              task: down ? "门户这次没连上，显示的是上一次读到的数据" : "门户正常" + (n != null ? "，在产 " + n + " 件" : ""),
+              when: updatedText((src && src.at) || raw.generatedAt, now)
+            };
+          }
+          return { portalCard: portalCard, STEPS: STEPS, TOTAL: TOTAL, rows: rows, row: row, updatedText: updatedText, minutesText: minutesText };
         })();
         // requirements:end
         var MISSING = "待接入";
@@ -746,7 +735,6 @@
         var INPUT_HINTS = { "portal-orders": "收单", "yibao-uploads": "素材", radar: "选题" };
         var WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"];
         var PHASE_LINE = { build: "工位逐个点亮", run: "看谁在跑、等谁批", tune: "本周收束" };
-        var KIND = { commit: "仓提交", portal: "门户状态", handoff: "回交登记" };
         var state = { raw: null, load: "missing" };
         function sourceOf(id) {
           var sources = state.raw && state.raw.sources;
@@ -837,6 +825,7 @@
             waiting: "waiting", "等待": "waiting", "等待中": "waiting",
             blocked: "blocked", "卡住": "blocked", "阻塞": "blocked",
             idle: "idle", "空闲": "idle",
+            "正常": "normal",
             offline: "offline", "离线": "offline"
           };
           var key = table[raw] || table[raw.toLowerCase()] || null;
@@ -845,6 +834,7 @@
           if (key === "done") return { label: "已完成", kind: "run", tick: "on" };
           if (key === "waiting") return { label: "等待", kind: "wait", tick: "wait" };
           if (key === "blocked") return { label: "卡住", kind: "block", tick: "block" };
+          if (key === "normal") return { label: "正常", kind: "run", tick: "on" };
           if (key === "idle") return { label: "空闲", kind: "miss", tick: "" };
           if (key === "offline") return { label: "离线", kind: "miss", tick: "" };
           return { label: raw, kind: "miss", tick: "" };
@@ -871,6 +861,10 @@
           return null;
         }
         function agentRecord(id) {
+          if (id === "portal") {
+            var pc = REQ.portalCard(state.raw, new Date());
+            if (pc) return { id: id, status: pc.status, task: pc.task, when: pc.when, fromPortal: true };
+          }
           var ex = executorRecord(id);
           if (ex) return ex;
           var list = state.raw && Array.isArray(state.raw.agents) ? state.raw.agents : null;
@@ -994,54 +988,6 @@
           gate.textContent = bits.join(" · ") || MISSING;
         }
 
-        function fillEvents() {
-          var box = document.getElementById("events");
-          box.replaceChildren();
-          var list = state.raw && state.raw.events;
-          if (!Array.isArray(list)) { box.appendChild(el("p", "miss", miss("ai-cluster"))); return; }
-          var used = 0;
-          list.forEach(function (item) {
-            if (!item) return;
-            var title = str(item.title);
-            var detail = str(item.detail);
-            if (!title && !detail) return;
-            var row = el("div", "event");
-            var when = formatWhen(item.at, false);
-            if (when) row.appendChild(el("span", "", when));
-            if (title) row.appendChild(el("b", "", title));
-            if (detail) row.appendChild(el("span", "", detail));
-            box.appendChild(row);
-            used++;
-          });
-          if (!list.length) box.appendChild(el("p", "empty", "暂无事件"));
-          else if (!used) box.appendChild(el("p", "miss", MISSING));
-        }
-
-        function fillLog() {
-          var box = document.getElementById("log");
-          box.replaceChildren();
-          var list = state.raw && state.raw.log;
-          if (!Array.isArray(list)) {
-            var failed = sourceDown("portal") || sourceDown("ai-cluster");
-            box.appendChild(el("p", "miss", failed ? "读取失败" : MISSING));
-            return;
-          }
-          var used = 0;
-          list.forEach(function (item) {
-            if (!item || !str(item.text)) return;
-            var kind = str(item.kind);
-            var known = kind && KIND[kind] ? kind : "";
-            var row = el("div", "log-line" + (known ? " " + known : ""));
-            var when = formatWhen(item.at, false);
-            if (when) row.appendChild(el("span", "when", when));
-            if (kind) row.appendChild(el("span", "when", KIND[kind] || kind));
-            row.appendChild(document.createTextNode(str(item.text)));
-            box.appendChild(row);
-            used++;
-          });
-          if (!list.length) box.appendChild(el("p", "empty", "暂无回执"));
-          else if (!used) box.appendChild(el("p", "miss", MISSING));
-        }
 
         function fillReportAgents() {
           var wrap = document.getElementById("report-agents");
@@ -1191,6 +1137,7 @@
                 else task.removeAttribute("title");
               }
               chips.replaceChildren();
+              if (rec.fromPortal && rec.when) chips.appendChild(el("span", "chip", rec.when));
               if (rec.fromExecutor) {
                 var updated = formatWhen(rec.updatedAt, false);
                 if (updated) {
@@ -1212,8 +1159,6 @@
           document.getElementById("halo").classList.toggle("hot", !!(coordView && coordView.tick === "on"));
 
           renderWeek();
-          fillEvents();
-          fillLog();
           var approvals = raw && raw.approvals && typeof raw.approvals === "object" && !Array.isArray(raw.approvals) ? raw.approvals : null;
           var approvalMiss = approvals ? MISSING : miss("portal");
           fillApproval(document.getElementById("appr-user-body"), document.getElementById("gate-user"), approvals ? approvals.userFirst || null : null, approvalMiss);

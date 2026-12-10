@@ -10,7 +10,7 @@ GitHub Pages 静态站（`derex.cn.mt`）。页面只有 `index.html`，动效�
 
 - 文件不存在、JSON 无效、字段缺失、值为 `null`、类型不符：该处显示 **待接入**。
 - 投影由 GitHub Actions 写入。某个源这次没读到时，保留文件里该源上一次的字段，不写 0 冒充，并在 `sources` 记下 `ok` / `error`。两个 secret 都没配时，工作流不提交 `projection.json`。
-- 显式空数组是真实空态：事件链写「暂无事件」，日志写「暂无回执」，周历写「本周无登记勾选」。
+- 显式空数组是真实空态：周历写「本周无登记勾选」。
 - `0` 是合法数字，会照实显示。
 - 智能体名单、专属色、输入源名称是静态配置，写在 `index.html` 里。
 
@@ -30,6 +30,8 @@ GitHub Pages 静态站（`derex.cn.mt`）。页面只有 `index.html`，动效�
 - 数据只读 `portal.tasks[]`；缺这一段显示「在跑需求待接入」，空数组显示「现在没有在跑的需求」。
 - 门户环节到步骤的映射表写在 `index.html` 的 `requirements:begin` 块（`STEPS`），表外环节照原词显示，不吞掉。
 - 主区文字只许大白话：不出现提交号、PR 号、内部任务号、开关名、接口路径、门户环节原词。
+- 事件链与实时执行日志不上屏；投影里的 `events`、`log` 照常生成保留，供排障。
+- 门户卡直接读投影：有 `portal` 段就显示「正常」「门户正常，在产 N 件」（`counts.inProduction`）和「数据更新于 HH:MM」（`sources.portal.at`，缺省用 `generatedAt`）；`sources.portal.status` 为 `error` 时显示「卡住」；没有 `portal` 段才显示待接入。
 - 执行方卡片是次区，只显示名字、状态、一句任务、更新时间（超 30 分钟没更新会标出）。
 
 ## 静态配置（不是投影）
@@ -62,10 +64,8 @@ GitHub Pages 静态站（`derex.cn.mt`）。页面只有 `index.html`，动效�
 | 智能体在做什么 | `agents[].task` |
 | 万物生一句现状 | `coordinator.line`；`coordinator.status` 只控制节点是否加强光 |
 | 周历勾选 | `calendar[]` 的 `date` + `mark`（`done` 打勾，`active` 圆点） |
-| 事件链 | `events[].at` / `title` / `detail` |
 | 用户初审卡 | `approvals.userFirst`（`waitingOn`、`title`、`waitingSince`、`count`、`detail`） |
 | 怡宝终审卡 | `approvals.yibaoFinal`（同上） |
-| 实时执行日志 | `log[].at` / `kind` / `text`（`commit` 仓提交、`portal` 门户状态、`handoff` 回交登记） |
 | 周报有效交付 | `weeklyReport.effectiveDeliveries` |
 | 周报一次通过率 | `weeklyReport.firstPassRate`（0–1；超出区间则原样显示、不加百分号） |
 | 周次 | `weeklyReport.weekId` |
