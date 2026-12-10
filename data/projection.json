@@ -1,32 +1,32 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T08:00:07.939Z",
-  "heartbeatAt": "2026-12-10T09:06:28.121Z",
+  "generatedAt": "2026-12-10T09:11:34.895Z",
+  "heartbeatAt": "2026-12-10T09:11:35.708Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
     "inProduction": 1,
     "awaitingFirstReview": 0,
-    "awaitingFinalReview": 1,
+    "awaitingFinalReview": 0,
     "submitted": 0,
     "awaitingSample": 0,
-    "open": 2,
-    "overdue": 2,
+    "open": 1,
+    "overdue": 1,
     "awaitingClaim": 0,
     "claimOverdue": 0,
     "done": 0,
-    "returned": 2
+    "returned": 3
   },
   "inputs": [
     {
       "id": "portal-orders",
-      "count": 2,
+      "count": 1,
       "active": false
     },
     {
       "id": "yibao-uploads",
-      "count": 1,
-      "active": true
+      "count": 0,
+      "active": false
     }
   ],
   "approvals": {
@@ -34,13 +34,15 @@
       "count": 0
     },
     "yibaoFinal": {
-      "waitingOn": "怡宝",
-      "count": 1,
-      "title": "用这个人物卡通化，做一期教小朋友洗手的宣传课件",
-      "waitingSince": "2026-12-09T20:52:17.676Z"
+      "count": 0
     }
   },
   "log": [
+    {
+      "at": "2026-12-10T09:08:07.719Z",
+      "kind": "portal",
+      "text": "门户·用这个人物卡通化，做一期教小朋友洗手的宣传课件：进入「已退回」"
+    },
     {
       "at": "2026-12-09T20:52:17.676Z",
       "kind": "portal",
@@ -97,16 +99,33 @@
       "text": "门户·幼儿园消防培训：进入「已退回」"
     }
   ],
+  "northStar": {
+    "schema": "north-star/v1",
+    "week": {
+      "start": "2026-12-06T16:00:00.000Z",
+      "timezone": "Asia/Shanghai",
+      "weekStartsOn": "monday"
+    },
+    "doneThisWeek": 0,
+    "firstPassRate": {
+      "rate": 0,
+      "passed": 0,
+      "failed": 1,
+      "decided": 1
+    },
+    "inProduction": 1,
+    "basis": "portal_tasks.status_log：本周＝北京时间周一 00:00 起进入「已完成」的单数；一次通过率＝第一次离开「待终审」进「已完成」÷（进「已完成」＋进「修改中」/「已退回」），全部历史；在产＝处理中＋生产中＋修改中"
+  },
   "sources": {
     "portal": {
       "status": "ok",
-      "message": "门户数据库 4 单（未结 2）",
-      "at": "2026-12-10T08:00:07.939Z"
+      "message": "门户数据库 4 单（未结 1）",
+      "at": "2026-12-10T09:11:34.895Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-10T08:00:08.102Z",
+      "at": "2026-12-10T09:11:34.781Z",
       "missing": [],
       "invalid": []
     }
@@ -115,15 +134,15 @@
     "inbox": {
       "counts": {
         "待初审": 0,
-        "待终审": 1,
-        "超时告警": 2,
-        "待代审标记": 1,
+        "待终审": 0,
+        "超时告警": 1,
+        "待代审标记": 0,
         "投递失败": 0,
         "领单超时": 0,
         "转写超时": 0,
         "转写失败": 0
       },
-      "total": 4
+      "total": 1
     },
     "tasks": [
       {
@@ -132,28 +151,13 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 7118,
-        "stayText": "4 天 22 小时",
+        "stayMinutes": 7190,
+        "stayText": "4 天 23 小时",
         "slaHours": 48,
         "slaPending": false,
         "overdue": true,
         "red": true,
         "reviewRound": null,
-        "claim": null
-      },
-      {
-        "id": "f24ad50d-9f9d-47d9-b848-aa59fc227eee",
-        "topic": "用这个人物卡通化，做一期教小朋友洗手的宣传课件",
-        "format": "图卡",
-        "status": "待终审",
-        "enteredAt": "2026-12-09T20:52:17.676Z",
-        "stayMinutes": 667,
-        "stayText": "11 小时 7 分钟",
-        "slaHours": 4,
-        "slaPending": true,
-        "overdue": true,
-        "red": true,
-        "reviewRound": 1,
         "claim": null
       }
     ],
@@ -244,15 +248,15 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 0,
-            "totalMinutes": 0,
-            "avgMinutes": null,
-            "maxMinutes": null,
-            "overSla": 0
+            "count": 1,
+            "totalMinutes": 736,
+            "avgMinutes": 736,
+            "maxMinutes": 736,
+            "overSla": 1
           },
           "open": {
-            "count": 1,
-            "overdue": 1
+            "count": 0,
+            "overdue": 0
           }
         },
         "修改中": {
