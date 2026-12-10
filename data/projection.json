@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T12:50:53.493Z",
-  "heartbeatAt": "2026-12-10T13:01:25.250Z",
+  "generatedAt": "2026-12-10T13:06:03.501Z",
+  "heartbeatAt": "2026-12-10T13:06:07.365Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -135,12 +135,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 5 单（未结 2）",
-      "at": "2026-12-10T12:50:53.493Z"
+      "at": "2026-12-10T13:06:03.501Z"
     },
     "executors": {
       "status": "ok",
-      "message": "执行方状态 6/6（stale 5）",
-      "at": "2026-12-10T12:50:57.109Z",
+      "message": "执行方状态 6/6（stale 6）",
+      "at": "2026-12-10T13:06:06.594Z",
       "missing": [],
       "invalid": []
     }
@@ -166,7 +166,7 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 7409,
+        "stayMinutes": 7424,
         "stayText": "5 天 3 小时",
         "slaHours": 48,
         "slaPending": false,
@@ -181,8 +181,8 @@
         "format": "图卡",
         "status": "处理中",
         "enteredAt": "2026-12-10T09:20:21.847Z",
-        "stayMinutes": 210,
-        "stayText": "3 小时 30 分钟",
+        "stayMinutes": 225,
+        "stayText": "3 小时 45 分钟",
         "slaHours": 24,
         "slaPending": false,
         "overdue": false,
@@ -321,7 +321,7 @@
       "current_task": "门户标准领单接口（pack-claim/v1）已交付并推 main（d3e80da）：领单 API 单有效领单互斥、30 分钟租约与心跳续租、过期自动回池并在台账留痕、交付回执校验与接入契约文档（docs/pack-claim-contract.md），全测绿（test:js 318/318、pytest 95/95）；当前空闲",
       "updated_at": "2026-12-10T20:32:00+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/delivery-pack-claim-api-2026-12-10.md",
-      "stale": false
+      "stale": true
     },
     {
       "executor": "codex",
