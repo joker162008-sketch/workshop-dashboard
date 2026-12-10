@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T21:16:03.835Z",
+  "generatedAt": "2026-12-10T01:01:10.207Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -10,7 +10,7 @@
     "submitted": 0,
     "awaitingSample": 0,
     "open": 2,
-    "overdue": 1,
+    "overdue": 2,
     "done": 0,
     "returned": 2
   },
@@ -98,12 +98,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 4 单（未结 2）",
-      "at": "2026-12-09T21:16:03.835Z"
+      "at": "2026-12-10T01:01:10.207Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-09T21:16:06.893Z",
+      "at": "2026-12-10T01:01:12.939Z",
       "missing": [],
       "invalid": []
     }
@@ -113,11 +113,11 @@
       "counts": {
         "待初审": 0,
         "待终审": 1,
-        "超时告警": 1,
-        "待代审标记": 0,
+        "超时告警": 2,
+        "待代审标记": 1,
         "投递失败": 0
       },
-      "total": 2
+      "total": 4
     },
     "tasks": [
       {
@@ -139,7 +139,7 @@
         "enteredAt": "2026-12-09T20:52:17.676Z",
         "slaHours": 4,
         "slaPending": true,
-        "overdue": false,
+        "overdue": true,
         "reviewRound": 1
       }
     ],
@@ -233,7 +233,7 @@
           },
           "open": {
             "count": 1,
-            "overdue": 0
+            "overdue": 1
           }
         },
         "修改中": {
