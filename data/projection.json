@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T07:33:12.596Z",
-  "heartbeatAt": "2026-12-10T07:54:59.812Z",
+  "generatedAt": "2026-12-10T08:00:07.939Z",
+  "heartbeatAt": "2026-12-10T08:00:09.143Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -101,12 +101,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 4 单（未结 2）",
-      "at": "2026-12-10T07:33:12.596Z"
+      "at": "2026-12-10T08:00:07.939Z"
     },
     "executors": {
       "status": "ok",
-      "message": "执行方状态 6/6（stale 5）",
-      "at": "2026-12-10T07:33:12.684Z",
+      "message": "执行方状态 6/6（stale 6）",
+      "at": "2026-12-10T08:00:08.102Z",
       "missing": [],
       "invalid": []
     }
@@ -132,7 +132,7 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 7091,
+        "stayMinutes": 7118,
         "stayText": "4 天 22 小时",
         "slaHours": 48,
         "slaPending": false,
@@ -147,8 +147,8 @@
         "format": "图卡",
         "status": "待终审",
         "enteredAt": "2026-12-09T20:52:17.676Z",
-        "stayMinutes": 640,
-        "stayText": "10 小时 40 分钟",
+        "stayMinutes": 667,
+        "stayText": "11 小时 7 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": true,
@@ -280,7 +280,7 @@
       "current_task": "大屏投影加了心跳：工作者每轮都写 heartbeatAt，大屏和看门狗改看心跳判新鲜，不再按内容时间误判停更；两仓已推 main，等总管重启工作者、改看门狗后验收",
       "updated_at": "2026-12-10T15:30:00+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-projection-heartbeat.md",
-      "stale": false
+      "stale": true
     },
     {
       "executor": "codex",
