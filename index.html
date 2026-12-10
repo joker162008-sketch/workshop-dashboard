@@ -713,6 +713,11 @@
             if (then === day.format(now)) return "数据更新于 " + hm;
             return "数据更新于 " + (+then.slice(5, 7)) + " 月 " + (+then.slice(8, 10)) + " 日 " + hm;
           }
+          function freshAt(raw) {
+            if (!raw) return null;
+            if (isFinite(Date.parse(raw.heartbeatAt))) return raw.heartbeatAt;
+            return isFinite(Date.parse(raw.generatedAt)) ? raw.generatedAt : null;
+          }
           function portalCard(raw, now) {
             var portal = raw && raw.portal && typeof raw.portal === "object" && !Array.isArray(raw.portal) ? raw.portal : null;
             if (!portal) return null;
@@ -722,10 +727,10 @@
             return {
               status: down ? "卡住" : "正常",
               task: down ? "门户这次没连上，显示的是上一次读到的数据" : "门户正常" + (n != null ? "，在产 " + n + " 件" : ""),
-              when: updatedText((src && src.at) || raw.generatedAt, now)
+              when: updatedText((down && src && src.at) || freshAt(raw) || (src && src.at), now)
             };
           }
-          return { portalCard: portalCard, STEPS: STEPS, TOTAL: TOTAL, rows: rows, row: row, updatedText: updatedText, minutesText: minutesText };
+          return { portalCard: portalCard, freshAt: freshAt, STEPS: STEPS, TOTAL: TOTAL, rows: rows, row: row, updatedText: updatedText, minutesText: minutesText };
         })();
         // requirements:end
         var MISSING = "待接入";
@@ -1043,7 +1048,7 @@
 
         function renderReqs() {
           var now = new Date();
-          var when = state.raw ? REQ.updatedText(state.raw.generatedAt, now) : null;
+          var when = state.raw ? REQ.updatedText(REQ.freshAt(state.raw), now) : null;
           document.getElementById("reqs-when").textContent = when || "数据更新时间待接入";
           var box = document.getElementById("reqs-list");
           var res = REQ.rows(state.raw, now);
@@ -1177,13 +1182,14 @@
           note.textContent = noteText || "";
           fillReportAgents();
 
-          var when = raw ? formatWhen(raw.generatedAt, true) : null;
+          var when = raw ? formatWhen(REQ.freshAt(raw), true) : null;
+          var contentWhen = raw && raw.heartbeatAt != null ? formatWhen(raw.generatedAt, false) : null;
           var live = document.getElementById("live-pill");
           var orb = document.getElementById("orb");
           if (when) {
             live.classList.add("is-live");
             document.getElementById("live-label").textContent = "LIVE";
-            document.getElementById("proj-line").textContent = "投影 " + when;
+            document.getElementById("proj-line").textContent = "投影 " + when + (contentWhen ? " · 内容更新于 " + contentWhen : "");
             orb.classList.add("is-live");
             document.getElementById("orb-label").textContent = "LIVE";
           } else {

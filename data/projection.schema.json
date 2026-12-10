@@ -19,7 +19,12 @@
       "enum": [1, 2]
     },
     "generatedAt": {
-      "description": "投影生成时间，ISO 8601。能解析时顶栏红点为 LIVE，并显示新加坡时间。缺失则 LIVE 位显示「待接入」，其他已给字段仍照常显示。",
+      "description": "投影内容最近一次变化的时间，ISO 8601。页面只作「内容更新于」展示，不用来判新鲜度；内容不变时门户工作者不改它。仅当缺 heartbeatAt（旧投影）时，页面才退回用它判 LIVE。",
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "heartbeatAt": {
+      "description": "心跳：门户工作者最近一次巡检写入本文件的 UTC 时间，ISO 8601。每轮巡检都写（约 5 分钟一次），无论内容变不变；不参与内容比较去重。页面与看门狗的新鲜度（LIVE、数据更新于、投影未更新）都读它，超 10 分钟未更新才算投影停更。",
       "type": ["string", "null"],
       "format": "date-time"
     },

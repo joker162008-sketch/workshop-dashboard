@@ -112,3 +112,16 @@ test('门户卡：有 portal 段显示正常、在产几件、数据更新时间
 test('页面撤下事件链与实时执行日志（投影数据照留）', () => {
   assert.doesNotMatch(html, /事件链|实时执行日志|id="events"|id="log"/);
 });
+
+test('新鲜度只读 heartbeatAt：内容 57 分钟没变但心跳新鲜，数据更新于显示心跳时间；generatedAt 只作内容更新于', () => {
+  const raw = { schemaVersion: 2, generatedAt: '2026-12-10T02:48:00Z', heartbeatAt: '2026-12-10T03:44:00Z', portal: {}, counts: { inProduction: 1 }, sources: { portal: { status: 'ok', at: '2026-12-10T02:48:00Z' } } };
+  assert.equal(REQ.freshAt(raw), '2026-12-10T03:44:00Z');
+  assert.equal(REQ.updatedText(REQ.freshAt(raw), NOW), '数据更新于 11:44');
+  assert.equal(REQ.portalCard(raw, NOW).when, '数据更新于 11:44', '门户卡也按心跳，不按 sources.portal.at / generatedAt');
+  assert.equal(REQ.freshAt({ generatedAt: '2026-12-10T02:48:00Z' }), '2026-12-10T02:48:00Z', '旧投影无心跳才退回 generatedAt');
+  assert.equal(REQ.freshAt({ generatedAt: 'x', heartbeatAt: 'y' }), null);
+  assert.equal(REQ.freshAt(null), null);
+  const down = REQ.portalCard({ ...raw, sources: { portal: { status: 'error', at: '2026-12-10T03:30:00Z' } } }, NOW);
+  assert.equal(down.when, '数据更新于 11:30', '门户没连上时仍显示上次读到门户的时间');
+  assert.doesNotMatch(html.replace(/\/\/ requirements:begin[\s\S]*?\/\/ requirements:end/, ''), /formatWhen\(raw\.generatedAt, true\)|updatedText\(state\.raw\.generatedAt/, '顶栏与主区不再按 generatedAt 判新鲜度');
+});
