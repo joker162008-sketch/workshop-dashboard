@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T10:03:25.199Z",
-  "heartbeatAt": "2026-12-10T10:13:48.878Z",
+  "generatedAt": "2026-12-10T10:19:25.371Z",
+  "heartbeatAt": "2026-12-10T10:19:27.811Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -135,12 +135,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 5 单（未结 2）",
-      "at": "2026-12-10T10:03:25.199Z"
+      "at": "2026-12-10T10:19:25.371Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 5）",
-      "at": "2026-12-10T10:03:25.540Z",
+      "at": "2026-12-10T10:19:27.389Z",
       "missing": [],
       "invalid": []
     }
@@ -166,7 +166,7 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 7242,
+        "stayMinutes": 7258,
         "stayText": "5 天 0 小时",
         "slaHours": 48,
         "slaPending": false,
@@ -181,8 +181,8 @@
         "format": "图卡",
         "status": "处理中",
         "enteredAt": "2026-12-10T09:20:21.847Z",
-        "stayMinutes": 43,
-        "stayText": "43 分钟",
+        "stayMinutes": 59,
+        "stayText": "59 分钟",
         "slaHours": 24,
         "slaPending": false,
         "overdue": false,
@@ -318,9 +318,9 @@
     {
       "executor": "devin",
       "state": "idle",
-      "current_task": "大雪节气图卡（cfdb65f7）已完成改派领单、3份对标速扫与4张无字水彩样稿（K01三版＋K02一版）并回仓，等选版定风后继续排字与全套生产；我这边空闲待命",
-      "updated_at": "2026-12-10T17:56:00+08:00",
-      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs/task-cfdb65f7",
+      "current_task": "已完成排字工具＋OCR 校验工具入仓（gongfang-site 4c10d35，简体字形面守卫＋不符数=0 硬交付门，f24 自测排字重跑 1 张与 OCR 9/9 全零不符）",
+      "updated_at": "2026-12-10T18:26:00+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/delivery-card-tools-2026-12-10.md",
       "stale": false
     },
     {
