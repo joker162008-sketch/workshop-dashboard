@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T09:11:34.895Z",
-  "heartbeatAt": "2026-12-10T09:11:35.708Z",
+  "generatedAt": "2026-12-10T09:16:47.817Z",
+  "heartbeatAt": "2026-12-10T09:16:50.189Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -120,12 +120,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 4 单（未结 1）",
-      "at": "2026-12-10T09:11:34.895Z"
+      "at": "2026-12-10T09:16:47.817Z"
     },
     "executors": {
       "status": "ok",
-      "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-10T09:11:34.781Z",
+      "message": "执行方状态 6/6（stale 5）",
+      "at": "2026-12-10T09:16:49.209Z",
       "missing": [],
       "invalid": []
     }
@@ -151,7 +151,7 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 7190,
+        "stayMinutes": 7195,
         "stayText": "4 天 23 小时",
         "slaHours": 48,
         "slaPending": false,
@@ -281,10 +281,10 @@
     {
       "executor": "devin",
       "state": "idle",
-      "current_task": "大屏投影加了心跳：工作者每轮都写 heartbeatAt，大屏和看门狗改看心跳判新鲜，不再按内容时间误判停更；两仓已推 main，等总管重启工作者、改看门狗后验收",
-      "updated_at": "2026-12-10T15:30:00+08:00",
-      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-projection-heartbeat.md",
-      "stale": true
+      "current_task": "终审页提交后状态已修好上线：交上反馈后表单锁定、按钮显示「已提交」，只留已保存回执；同一轮再提交会明确提示「本轮已提交过反馈」，不再报找不到页面；我这边空闲，等总管验收",
+      "updated_at": "2026-12-10T17:40:00+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-review-submit-lock.md",
+      "stale": false
     },
     {
       "executor": "codex",
