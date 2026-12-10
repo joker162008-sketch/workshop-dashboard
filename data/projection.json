@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T03:14:39.552Z",
+  "generatedAt": "2026-12-10T03:21:08.382Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -100,12 +100,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 4 单（未结 2）",
-      "at": "2026-12-10T03:14:39.552Z"
+      "at": "2026-12-10T03:21:08.382Z"
     },
     "executors": {
       "status": "ok",
-      "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-10T03:14:39.424Z",
+      "message": "执行方状态 6/6（stale 5）",
+      "at": "2026-12-10T03:21:08.757Z",
       "missing": [],
       "invalid": []
     }
@@ -131,7 +131,7 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 6833,
+        "stayMinutes": 6839,
         "stayText": "4 天 17 小时",
         "slaHours": 48,
         "slaPending": false,
@@ -146,8 +146,8 @@
         "format": "图卡",
         "status": "待终审",
         "enteredAt": "2026-12-09T20:52:17.676Z",
-        "stayMinutes": 382,
-        "stayText": "6 小时 22 分钟",
+        "stayMinutes": 388,
+        "stayText": "6 小时 28 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": true,
@@ -275,11 +275,11 @@
   "executors": [
     {
       "executor": "devin",
-      "state": "offline",
-      "current_task": "种子文件由助手代建（收编 PR #10），等 Devin 本人回写真实状态",
-      "updated_at": "2026-12-09T20:45:00+08:00",
-      "detail_url": null,
-      "stale": true
+      "state": "idle",
+      "current_task": "门户重部署升 v2 已交付：gongfang-site ac9c47d 上线（release-meta 200），投影 schemaVersion=2（northStar 按设计缺省：尚无终审结论单）；带令牌复验归总管",
+      "updated_at": "2026-12-10T11:16:00+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-portal-redeploy-v2.md",
+      "stale": false
     },
     {
       "executor": "codex",
