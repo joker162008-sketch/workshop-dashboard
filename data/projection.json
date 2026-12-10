@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T09:32:17.939Z",
-  "heartbeatAt": "2026-12-10T09:58:18.480Z",
+  "generatedAt": "2026-12-10T10:03:25.199Z",
+  "heartbeatAt": "2026-12-10T10:03:26.251Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -135,12 +135,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 5 单（未结 2）",
-      "at": "2026-12-10T09:32:17.939Z"
+      "at": "2026-12-10T10:03:25.199Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 5）",
-      "at": "2026-12-10T09:32:18.417Z",
+      "at": "2026-12-10T10:03:25.540Z",
       "missing": [],
       "invalid": []
     }
@@ -166,7 +166,7 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 7211,
+        "stayMinutes": 7242,
         "stayText": "5 天 0 小时",
         "slaHours": 48,
         "slaPending": false,
@@ -181,8 +181,8 @@
         "format": "图卡",
         "status": "处理中",
         "enteredAt": "2026-12-10T09:20:21.847Z",
-        "stayMinutes": 11,
-        "stayText": "11 分钟",
+        "stayMinutes": 43,
+        "stayText": "43 分钟",
         "slaHours": 24,
         "slaPending": false,
         "overdue": false,
@@ -318,9 +318,9 @@
     {
       "executor": "devin",
       "state": "idle",
-      "current_task": "终审页提交后状态已修好上线：交上反馈后表单锁定、按钮显示「已提交」，只留已保存回执；同一轮再提交会明确提示「本轮已提交过反馈」，不再报找不到页面；我这边空闲，等总管验收",
-      "updated_at": "2026-12-10T17:40:00+08:00",
-      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-review-submit-lock.md",
+      "current_task": "大雪节气图卡（cfdb65f7）已完成改派领单、3份对标速扫与4张无字水彩样稿（K01三版＋K02一版）并回仓，等选版定风后继续排字与全套生产；我这边空闲待命",
+      "updated_at": "2026-12-10T17:56:00+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs/task-cfdb65f7",
       "stale": false
     },
     {
