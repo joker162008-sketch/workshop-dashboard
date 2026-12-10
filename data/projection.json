@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-09T21:16:03.835Z",
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T03:21:08.382Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -10,7 +10,9 @@
     "submitted": 0,
     "awaitingSample": 0,
     "open": 2,
-    "overdue": 1,
+    "overdue": 2,
+    "awaitingClaim": 0,
+    "claimOverdue": 0,
     "done": 0,
     "returned": 2
   },
@@ -98,12 +100,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 4 单（未结 2）",
-      "at": "2026-12-09T21:16:03.835Z"
+      "at": "2026-12-10T03:21:08.382Z"
     },
     "executors": {
       "status": "ok",
-      "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-09T21:16:06.893Z",
+      "message": "执行方状态 6/6（stale 5）",
+      "at": "2026-12-10T03:21:08.757Z",
       "missing": [],
       "invalid": []
     }
@@ -113,11 +115,14 @@
       "counts": {
         "待初审": 0,
         "待终审": 1,
-        "超时告警": 1,
-        "待代审标记": 0,
-        "投递失败": 0
+        "超时告警": 2,
+        "待代审标记": 1,
+        "投递失败": 0,
+        "领单超时": 0,
+        "转写超时": 0,
+        "转写失败": 0
       },
-      "total": 2
+      "total": 4
     },
     "tasks": [
       {
@@ -126,10 +131,14 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
+        "stayMinutes": 6839,
+        "stayText": "4 天 17 小时",
         "slaHours": 48,
         "slaPending": false,
         "overdue": true,
-        "reviewRound": null
+        "red": true,
+        "reviewRound": null,
+        "claim": null
       },
       {
         "id": "f24ad50d-9f9d-47d9-b848-aa59fc227eee",
@@ -137,12 +146,21 @@
         "format": "图卡",
         "status": "待终审",
         "enteredAt": "2026-12-09T20:52:17.676Z",
+        "stayMinutes": 388,
+        "stayText": "6 小时 28 分钟",
         "slaHours": 4,
         "slaPending": true,
-        "overdue": false,
-        "reviewRound": 1
+        "overdue": true,
+        "red": true,
+        "reviewRound": 1,
+        "claim": null
       }
     ],
+    "queue": {
+      "claimTimeoutSeconds": 600,
+      "waiting": 0,
+      "overdue": 0
+    },
     "timing": {
       "basis": "portal_tasks.status_log（进入时间 at＋离开时间 left_at＋停留秒数 stay_seconds）",
       "byStatus": {
@@ -233,7 +251,7 @@
           },
           "open": {
             "count": 1,
-            "overdue": 0
+            "overdue": 1
           }
         },
         "修改中": {
@@ -257,11 +275,11 @@
   "executors": [
     {
       "executor": "devin",
-      "state": "offline",
-      "current_task": "种子文件由助手代建（收编 PR #10），等 Devin 本人回写真实状态",
-      "updated_at": "2026-12-09T20:45:00+08:00",
-      "detail_url": null,
-      "stale": true
+      "state": "idle",
+      "current_task": "门户重部署升 v2 已交付：gongfang-site ac9c47d 上线（release-meta 200），投影 schemaVersion=2（northStar 按设计缺省：尚无终审结论单）；带令牌复验归总管",
+      "updated_at": "2026-12-10T11:16:00+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-portal-redeploy-v2.md",
+      "stale": false
     },
     {
       "executor": "codex",
