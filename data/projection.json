@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T03:31:20.520Z",
+  "generatedAt": "2026-12-10T03:41:56.793Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -100,12 +100,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 4 单（未结 2）",
-      "at": "2026-12-10T03:31:20.520Z"
+      "at": "2026-12-10T03:41:56.793Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 5）",
-      "at": "2026-12-10T03:31:20.871Z",
+      "at": "2026-12-10T03:41:56.762Z",
       "missing": [],
       "invalid": []
     }
@@ -131,7 +131,7 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 6850,
+        "stayMinutes": 6860,
         "stayText": "4 天 18 小时",
         "slaHours": 48,
         "slaPending": false,
@@ -146,8 +146,8 @@
         "format": "图卡",
         "status": "待终审",
         "enteredAt": "2026-12-09T20:52:17.676Z",
-        "stayMinutes": 399,
-        "stayText": "6 小时 39 分钟",
+        "stayMinutes": 409,
+        "stayText": "6 小时 49 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": true,
@@ -276,9 +276,9 @@
     {
       "executor": "devin",
       "state": "idle",
-      "current_task": "门户素材 sha256 字段已交付：gongfang-site a114d80 推 main；media/sign 必带 sha256 并签入校验头，转写列表/领单响应带 job.sha256（老素材 null，需 REQUIRE_SHA256=0）；pytest 88、JS 280/0、selftest 18 项通过；待重部署后线上复验",
-      "updated_at": "2026-12-10T11:27:00+08:00",
-      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-portal-media-sha256.md",
+      "current_task": "终审取图双修已交付：gongfang-site 4357b0a 推 main；①decodeAssetSegment 去掉含 / 条件，平文件名单段取图修复；②PUT asset 503 根因为 f24 进「待终审」后触发器 portal_protect_review 锁定改图（错误被兜成 503），现回 409/无清单 404；pytest 88、JS 286/0、新增上传集成测试；待部署后总管线上复验",
+      "updated_at": "2026-12-10T11:40:00+08:00",
+      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/2026-12-10-result-review-asset-fixes.md",
       "stale": false
     },
     {
