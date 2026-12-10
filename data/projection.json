@@ -103,7 +103,7 @@
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-10T01:01:12.939Z",
+      "at": "2026-12-10T01:01:12.337Z",
       "missing": [],
       "invalid": []
     }
