@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T00:21:04.455Z",
-  "heartbeatAt": "2026-12-11T00:21:08.149Z",
+  "generatedAt": "2026-12-11T00:26:21.019Z",
+  "heartbeatAt": "2026-12-11T00:26:24.705Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -12,8 +12,8 @@
     "awaitingSample": 0,
     "open": 2,
     "overdue": 1,
-    "awaitingClaim": 2,
-    "claimOverdue": 1,
+    "awaitingClaim": 0,
+    "claimOverdue": 0,
     "done": 0,
     "returned": 3
   },
@@ -38,6 +38,11 @@
     }
   },
   "log": [
+    {
+      "at": "2026-12-11T00:26:16.853Z",
+      "kind": "portal",
+      "text": "门户·大雪节气：进入「生产中」"
+    },
     {
       "at": "2026-12-10T09:20:21.847Z",
       "kind": "portal",
@@ -135,12 +140,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 5 单（未结 2）",
-      "at": "2026-12-11T00:21:04.455Z"
+      "at": "2026-12-11T00:26:21.019Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-11T00:21:07.343Z",
+      "at": "2026-12-11T00:26:23.577Z",
       "missing": [],
       "invalid": []
     }
@@ -153,11 +158,11 @@
         "超时告警": 1,
         "待代审标记": 0,
         "投递失败": 0,
-        "领单超时": 1,
+        "领单超时": 0,
         "转写超时": 0,
         "转写失败": 0
       },
-      "total": 2
+      "total": 1
     },
     "tasks": [
       {
@@ -166,8 +171,8 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 8099,
-        "stayText": "5 天 14 小时",
+        "stayMinutes": 8105,
+        "stayText": "5 天 15 小时",
         "slaHours": 48,
         "slaPending": false,
         "overdue": true,
@@ -179,29 +184,28 @@
         "id": "cfdb65f7-e1c6-4edc-ae17-7b90e81dbaf7",
         "topic": "大雪节气",
         "format": "图卡",
-        "status": "处理中",
-        "enteredAt": "2026-12-10T09:20:21.847Z",
-        "stayMinutes": 900,
-        "stayText": "15 小时 0 分钟",
-        "slaHours": 24,
+        "status": "生产中",
+        "enteredAt": "2026-12-11T00:26:16.853Z",
+        "stayMinutes": 0,
+        "stayText": "0 分钟",
+        "slaHours": 48,
         "slaPending": false,
         "overdue": false,
-        "red": true,
+        "red": false,
         "reviewRound": null,
         "claim": {
-          "waiting": [
-            "codex",
+          "waiting": [],
+          "claimed": [
             "grok"
           ],
-          "claimed": [],
-          "overdue": true
+          "overdue": false
         }
       }
     ],
     "queue": {
       "claimTimeoutSeconds": 600,
-      "waiting": 2,
-      "overdue": 1
+      "waiting": 0,
+      "overdue": 0
     },
     "timing": {
       "basis": "portal_tasks.status_log（进入时间 at＋离开时间 left_at＋停留秒数 stay_seconds）",
@@ -240,14 +244,14 @@
           "slaHours": 24,
           "slaPending": false,
           "closed": {
-            "count": 1,
-            "totalMinutes": 1503,
-            "avgMinutes": 1503,
+            "count": 2,
+            "totalMinutes": 2409,
+            "avgMinutes": 1205,
             "maxMinutes": 1503,
             "overSla": 1
           },
           "open": {
-            "count": 1,
+            "count": 0,
             "overdue": 0
           }
         },
@@ -277,7 +281,7 @@
             "overSla": 0
           },
           "open": {
-            "count": 1,
+            "count": 2,
             "overdue": 1
           }
         },
