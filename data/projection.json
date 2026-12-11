@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T11:16:00.271Z",
-  "heartbeatAt": "2026-12-11T15:04:22.891Z",
+  "generatedAt": "2026-12-11T15:15:58.455Z",
+  "heartbeatAt": "2026-12-11T15:16:03.821Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -11,7 +11,7 @@
     "submitted": 0,
     "awaitingSample": 1,
     "open": 1,
-    "overdue": 0,
+    "overdue": 1,
     "awaitingClaim": 0,
     "claimOverdue": 0,
     "done": 2,
@@ -160,12 +160,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 7 单（未结 1）",
-      "at": "2026-12-11T11:16:00.271Z"
+      "at": "2026-12-11T15:15:58.455Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-11T11:16:04.602Z",
+      "at": "2026-12-11T15:16:02.289Z",
       "missing": [],
       "invalid": []
     }
@@ -175,14 +175,14 @@
       "counts": {
         "待初审": 0,
         "待终审": 0,
-        "超时告警": 0,
+        "超时告警": 1,
         "待代审标记": 0,
         "投递失败": 0,
         "领单超时": 0,
         "转写超时": 0,
         "转写失败": 0
       },
-      "total": 0
+      "total": 1
     },
     "tasks": [
       {
@@ -191,12 +191,12 @@
         "format": "图卡",
         "status": "样稿待确认",
         "enteredAt": "2026-12-11T11:06:28.234Z",
-        "stayMinutes": 9,
-        "stayText": "9 分钟",
+        "stayMinutes": 249,
+        "stayText": "4 小时 9 分钟",
         "slaHours": 4,
         "slaPending": true,
-        "overdue": false,
-        "red": false,
+        "overdue": true,
+        "red": true,
         "reviewRound": null,
         "claim": {
           "waiting": [],
@@ -272,7 +272,7 @@
           },
           "open": {
             "count": 1,
-            "overdue": 0
+            "overdue": 1
           }
         },
         "生产中": {
