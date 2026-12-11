@@ -1,32 +1,9 @@
 {
-  "schemaVersion": 2,
-  "generatedAt": "2026-12-11T15:15:58.455Z",
-  "heartbeatAt": "2026-12-11T15:37:45.791Z",
-  "generator": "gongfang-portal",
-  "notice": "自动生成，勿手改",
-  "counts": {
-    "inProduction": 0,
-    "awaitingFirstReview": 0,
-    "awaitingFinalReview": 0,
-    "submitted": 0,
-    "awaitingSample": 1,
-    "open": 1,
-    "overdue": 1,
-    "awaitingClaim": 0,
-    "claimOverdue": 0,
-    "done": 2,
-    "returned": 4
-  },
-  "inputs": [
+  "agents": [
     {
-      "id": "portal-orders",
-      "count": 1,
-      "active": false
-    },
-    {
-      "id": "yibao-uploads",
-      "count": 1,
-      "active": true
+      "id": "grok",
+      "status": "waiting",
+      "task": "handoffs/r740-image-pass-2026-12-11.md"
     }
   ],
   "approvals": {
@@ -37,7 +14,180 @@
       "count": 0
     }
   },
+  "calendar": [
+    {
+      "date": "2026-12-11",
+      "mark": "active"
+    }
+  ],
+  "coordinator": {
+    "line": "待领 handoffs/r740-image-pass-2026-12-11.md",
+    "status": "waiting"
+  },
+  "counts": {
+    "awaitingClaim": 0,
+    "awaitingFinalReview": 0,
+    "awaitingFirstReview": 0,
+    "awaitingSample": 1,
+    "claimOverdue": 0,
+    "done": 2,
+    "inProduction": 0,
+    "open": 1,
+    "overdue": 1,
+    "returned": 4,
+    "submitted": 0
+  },
+  "events": [
+    {
+      "at": "2026-12-11T15:31:09Z",
+      "detail": "24dc6a0",
+      "title": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T15:16:33Z",
+      "detail": "e1bb165",
+      "title": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T15:16:04Z",
+      "detail": "1bcb7e7",
+      "title": "门户投影自动更新 2026-12-11T15:16:04.575Z"
+    },
+    {
+      "at": "2026-12-11T15:01:00Z",
+      "detail": "49cd24d",
+      "title": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T14:45:57Z",
+      "detail": "65d4939",
+      "title": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T14:31:03Z",
+      "detail": "c63a5f2",
+      "title": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T14:16:03Z",
+      "detail": "cf455c1",
+      "title": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T14:01:30Z",
+      "detail": "27c7dde",
+      "title": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T13:46:33Z",
+      "detail": "b01a43a",
+      "title": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T13:31:22Z",
+      "detail": "b1d57fe",
+      "title": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T13:16:23Z",
+      "detail": "531e3d4",
+      "title": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T13:01:54Z",
+      "detail": "2f7b22f",
+      "title": "bus: board update"
+    }
+  ],
+  "generatedAt": "2026-12-11T15:39:35.875Z",
+  "inputs": [
+    {
+      "active": false,
+      "count": 1,
+      "id": "portal-orders"
+    },
+    {
+      "active": true,
+      "count": 1,
+      "id": "yibao-uploads"
+    }
+  ],
   "log": [
+    {
+      "at": "2026-12-11T15:31:09Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T15:16:33Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T15:16:04Z",
+      "kind": "commit",
+      "text": "门户投影自动更新 2026-12-11T15:16:04.575Z"
+    },
+    {
+      "at": "2026-12-11T15:01:00Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T14:45:57Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T14:31:03Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T14:16:03Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T14:01:30Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T13:46:33Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T13:31:22Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T13:16:23Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T13:01:54Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T12:46:27Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T12:31:29Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
+    {
+      "at": "2026-12-11T12:16:32Z",
+      "kind": "commit",
+      "text": "bus: board update"
+    },
     {
       "at": "2026-12-11T11:06:28.234Z",
       "kind": "portal",
@@ -62,315 +212,20 @@
       "at": "2026-12-11T08:09:10.768Z",
       "kind": "portal",
       "text": "门户·大雪节气：进入「已完成」"
-    },
-    {
-      "at": "2026-12-11T07:40:39.954Z",
-      "kind": "portal",
-      "text": "门户·按群计数：进入「样稿待确认」"
-    },
-    {
-      "at": "2026-12-11T07:15:40.333Z",
-      "kind": "portal",
-      "text": "门户·按群计数：进入「已提交」"
-    },
-    {
-      "at": "2026-12-11T07:15:40.333Z",
-      "kind": "portal",
-      "text": "门户·按群计数：进入「待初审」"
-    },
-    {
-      "at": "2026-12-11T07:15:40.333Z",
-      "kind": "portal",
-      "text": "门户·按群计数：进入「处理中」"
-    },
-    {
-      "at": "2026-12-11T07:06:53.221Z",
-      "kind": "portal",
-      "text": "门户·大雪节气：进入「待终审」"
-    },
-    {
-      "at": "2026-12-11T07:06:52.175Z",
-      "kind": "portal",
-      "text": "门户·大雪节气：进入「修改中」"
-    },
-    {
-      "at": "2026-12-11T07:05:54.165Z",
-      "kind": "portal",
-      "text": "门户·防拐骗安全教育：进入「已完成」"
-    },
-    {
-      "at": "2026-12-11T06:58:37.813Z",
-      "kind": "portal",
-      "text": "门户·防拐骗安全教育：进入「待终审」"
-    },
-    {
-      "at": "2026-12-11T06:58:36.331Z",
-      "kind": "portal",
-      "text": "门户·防拐骗安全教育：进入「修改中」"
-    },
-    {
-      "at": "2026-12-11T06:58:28.046Z",
-      "kind": "portal",
-      "text": "门户·大雪节气：进入「待终审」"
-    },
-    {
-      "at": "2026-12-11T06:58:26.644Z",
-      "kind": "portal",
-      "text": "门户·大雪节气：进入「修改中」"
-    },
-    {
-      "at": "2026-12-11T06:50:01.463Z",
-      "kind": "portal",
-      "text": "门户·大雪节气：进入「已退回」"
-    },
-    {
-      "at": "2026-12-11T06:47:37.765Z",
-      "kind": "portal",
-      "text": "门户·防拐骗安全教育：进入「已退回」"
-    },
-    {
-      "at": "2026-12-11T06:40:48.509Z",
-      "kind": "portal",
-      "text": "门户·防拐骗安全教育：进入「待终审」"
-    },
-    {
-      "at": "2026-12-11T06:40:47.513Z",
-      "kind": "portal",
-      "text": "门户·防拐骗安全教育：进入「修改中」"
     }
   ],
-  "northStar": {
-    "schema": "north-star/v1",
-    "week": {
-      "start": "2026-12-06T16:00:00.000Z",
-      "timezone": "Asia/Shanghai",
-      "weekStartsOn": "monday"
-    },
-    "doneThisWeek": 2,
-    "firstPassRate": {
-      "rate": 0,
-      "passed": 0,
-      "failed": 3,
-      "decided": 3
-    },
-    "inProduction": 0,
-    "basis": "portal_tasks.status_log：本周＝北京时间周一 00:00 起进入「已完成」的单数；一次通过率＝第一次离开「待终审」进「已完成」÷（进「已完成」＋进「修改中」/「已退回」），全部历史；在产＝处理中＋生产中＋修改中"
-  },
+  "schemaVersion": 1,
   "sources": {
+    "ai-cluster": {
+      "at": "2026-12-11T15:39:35.875Z",
+      "message": "队列 2 个文件，提交 15 条，台账已读",
+      "status": "ok"
+    },
     "portal": {
-      "status": "ok",
-      "message": "门户数据库 7 单（未结 1）",
-      "at": "2026-12-11T15:15:58.455Z"
-    },
-    "executors": {
-      "status": "ok",
-      "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-11T15:16:02.289Z",
-      "missing": [],
-      "invalid": []
+      "at": "2026-12-11T15:39:35.875Z",
+      "message": "列表失败 HTTP 401",
+      "status": "error"
     }
   },
-  "portal": {
-    "inbox": {
-      "counts": {
-        "待初审": 0,
-        "待终审": 0,
-        "超时告警": 1,
-        "待代审标记": 0,
-        "投递失败": 0,
-        "领单超时": 0,
-        "转写超时": 0,
-        "转写失败": 0
-      },
-      "total": 1
-    },
-    "tasks": [
-      {
-        "id": "875a8025-d050-48e2-9373-e117defa0945",
-        "topic": "按群计数",
-        "format": "图卡",
-        "status": "样稿待确认",
-        "enteredAt": "2026-12-11T11:06:28.234Z",
-        "stayMinutes": 249,
-        "stayText": "4 小时 9 分钟",
-        "slaHours": 4,
-        "slaPending": true,
-        "overdue": true,
-        "red": true,
-        "reviewRound": null,
-        "claim": {
-          "waiting": [],
-          "claimed": [
-            "grok"
-          ],
-          "overdue": false
-        }
-      }
-    ],
-    "queue": {
-      "claimTimeoutSeconds": 600,
-      "waiting": 0,
-      "overdue": 0
-    },
-    "timing": {
-      "basis": "portal_tasks.status_log（进入时间 at＋离开时间 left_at＋停留秒数 stay_seconds）",
-      "byStatus": {
-        "已提交": {
-          "slaHours": 4,
-          "slaPending": true,
-          "closed": {
-            "count": 5,
-            "totalMinutes": 1205,
-            "avgMinutes": 241,
-            "maxMinutes": 1205,
-            "overSla": 1
-          },
-          "open": {
-            "count": 0,
-            "overdue": 0
-          }
-        },
-        "待初审": {
-          "slaHours": 4,
-          "slaPending": true,
-          "closed": {
-            "count": 5,
-            "totalMinutes": 4959,
-            "avgMinutes": 992,
-            "maxMinutes": 4954,
-            "overSla": 1
-          },
-          "open": {
-            "count": 0,
-            "overdue": 0
-          }
-        },
-        "处理中": {
-          "slaHours": 24,
-          "slaPending": false,
-          "closed": {
-            "count": 4,
-            "totalMinutes": 2439,
-            "avgMinutes": 610,
-            "maxMinutes": 1503,
-            "overSla": 1
-          },
-          "open": {
-            "count": 0,
-            "overdue": 0
-          }
-        },
-        "样稿待确认": {
-          "slaHours": 4,
-          "slaPending": true,
-          "closed": {
-            "count": 4,
-            "totalMinutes": 177,
-            "avgMinutes": 44,
-            "maxMinutes": 114,
-            "overSla": 0
-          },
-          "open": {
-            "count": 1,
-            "overdue": 1
-          }
-        },
-        "生产中": {
-          "slaHours": 48,
-          "slaPending": false,
-          "closed": {
-            "count": 4,
-            "totalMinutes": 9567,
-            "avgMinutes": 2392,
-            "maxMinutes": 8462,
-            "overSla": 1
-          },
-          "open": {
-            "count": 0,
-            "overdue": 0
-          }
-        },
-        "待终审": {
-          "slaHours": 4,
-          "slaPending": true,
-          "closed": {
-            "count": 10,
-            "totalMinutes": 1119,
-            "avgMinutes": 112,
-            "maxMinutes": 736,
-            "overSla": 1
-          },
-          "open": {
-            "count": 0,
-            "overdue": 0
-          }
-        },
-        "修改中": {
-          "slaHours": 4,
-          "slaPending": true,
-          "closed": {
-            "count": 9,
-            "totalMinutes": 38,
-            "avgMinutes": 4,
-            "maxMinutes": 25,
-            "overSla": 0
-          },
-          "open": {
-            "count": 0,
-            "overdue": 0
-          }
-        }
-      }
-    }
-  },
-  "executors": [
-    {
-      "executor": "devin",
-      "state": "working",
-      "current_task": "大雪K02补步在跑",
-      "updated_at": "2026-12-11T14:22:34.243438+08:00",
-      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/delivery-pack-claim-api-2026-12-10.md",
-      "stale": true
-    },
-    {
-      "executor": "codex",
-      "state": "idle",
-      "current_task": "防拐骗/大雪送终审与门禁已交付，空闲",
-      "updated_at": "2026-12-11T14:22:34.243438+08:00",
-      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/user-e2e-checklist-2026-12-10.md",
-      "stale": true
-    },
-    {
-      "executor": "grok",
-      "state": "idle",
-      "current_task": "r740令牌自领单待下次测，空闲",
-      "updated_at": "2026-12-11T14:22:34.243438+08:00",
-      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/phase2-wiring-dispatch-2026-12-09.md",
-      "stale": true
-    },
-    {
-      "executor": "serena",
-      "state": "idle",
-      "current_task": "空闲",
-      "updated_at": "2026-12-11T14:22:34.243438+08:00",
-      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/WORKSHOP-LEDGER.md",
-      "stale": true
-    },
-    {
-      "executor": "modal",
-      "state": "idle",
-      "current_task": "空闲",
-      "updated_at": "2026-12-11T14:22:34.243438+08:00",
-      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs",
-      "stale": true
-    },
-    {
-      "executor": "pax",
-      "state": "idle",
-      "current_task": "空闲",
-      "updated_at": "2026-12-11T14:22:34.243438+08:00",
-      "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs/reviews",
-      "stale": true
-    }
-  ]
+  "weekStart": "2026-12-11"
 }
