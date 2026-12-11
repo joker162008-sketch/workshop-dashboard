@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T01:21:12.348Z",
-  "heartbeatAt": "2026-12-11T01:21:15.876Z",
+  "generatedAt": "2026-12-11T01:26:28.859Z",
+  "heartbeatAt": "2026-12-11T01:26:33.093Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
-    "inProduction": 2,
+    "inProduction": 3,
     "awaitingFirstReview": 0,
     "awaitingFinalReview": 0,
     "submitted": 0,
-    "awaitingSample": 1,
+    "awaitingSample": 0,
     "open": 3,
     "overdue": 1,
     "awaitingClaim": 0,
@@ -38,6 +38,11 @@
     }
   },
   "log": [
+    {
+      "at": "2026-12-11T01:23:46.896Z",
+      "kind": "portal",
+      "text": "门户·防拐骗安全教育：进入「生产中」"
+    },
     {
       "at": "2026-12-11T01:20:38.867Z",
       "kind": "portal",
@@ -132,11 +137,6 @@
       "at": "2026-12-05T03:16:12.315Z",
       "kind": "portal",
       "text": "门户·上传的音频：smoke-test-tone.mp3：进入「已提交」"
-    },
-    {
-      "at": "2026-12-04T10:38:49.607Z",
-      "kind": "portal",
-      "text": "门户·幼儿园消防培训：进入「已退回」"
     }
   ],
   "northStar": {
@@ -153,19 +153,19 @@
       "failed": 1,
       "decided": 1
     },
-    "inProduction": 2,
+    "inProduction": 3,
     "basis": "portal_tasks.status_log：本周＝北京时间周一 00:00 起进入「已完成」的单数；一次通过率＝第一次离开「待终审」进「已完成」÷（进「已完成」＋进「修改中」/「已退回」），全部历史；在产＝处理中＋生产中＋修改中"
   },
   "sources": {
     "portal": {
       "status": "ok",
       "message": "门户数据库 6 单（未结 3）",
-      "at": "2026-12-11T01:21:12.348Z"
+      "at": "2026-12-11T01:26:28.859Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-11T01:21:15.064Z",
+      "at": "2026-12-11T01:26:32.043Z",
       "missing": [],
       "invalid": []
     }
@@ -191,8 +191,8 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 8159,
-        "stayText": "5 天 15 小时",
+        "stayMinutes": 8165,
+        "stayText": "5 天 16 小时",
         "slaHours": 48,
         "slaPending": false,
         "overdue": true,
@@ -206,8 +206,8 @@
         "format": "图卡",
         "status": "生产中",
         "enteredAt": "2026-12-11T00:26:16.853Z",
-        "stayMinutes": 54,
-        "stayText": "54 分钟",
+        "stayMinutes": 60,
+        "stayText": "1 小时 0 分钟",
         "slaHours": 48,
         "slaPending": false,
         "overdue": false,
@@ -225,12 +225,12 @@
         "id": "19dc5bac-3fb8-49e5-8cad-a19a48e74d34",
         "topic": "防拐骗安全教育",
         "format": "图卡",
-        "status": "样稿待确认",
-        "enteredAt": "2026-12-11T01:20:38.867Z",
-        "stayMinutes": 0,
-        "stayText": "0 分钟",
-        "slaHours": 4,
-        "slaPending": true,
+        "status": "生产中",
+        "enteredAt": "2026-12-11T01:23:46.896Z",
+        "stayMinutes": 2,
+        "stayText": "2 分钟",
+        "slaHours": 48,
+        "slaPending": false,
         "overdue": false,
         "red": false,
         "reviewRound": null,
@@ -300,14 +300,14 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 1,
-            "totalMinutes": 6,
-            "avgMinutes": 6,
+            "count": 2,
+            "totalMinutes": 9,
+            "avgMinutes": 5,
             "maxMinutes": 6,
             "overSla": 0
           },
           "open": {
-            "count": 1,
+            "count": 0,
             "overdue": 0
           }
         },
@@ -322,7 +322,7 @@
             "overSla": 0
           },
           "open": {
-            "count": 2,
+            "count": 3,
             "overdue": 1
           }
         },
