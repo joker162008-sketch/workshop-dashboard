@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T23:21:10.557Z",
-  "heartbeatAt": "2026-12-11T00:16:12.016Z",
+  "generatedAt": "2026-12-11T00:21:04.455Z",
+  "heartbeatAt": "2026-12-11T00:21:08.149Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -12,7 +12,7 @@
     "awaitingSample": 0,
     "open": 2,
     "overdue": 1,
-    "awaitingClaim": 1,
+    "awaitingClaim": 2,
     "claimOverdue": 1,
     "done": 0,
     "returned": 3
@@ -135,12 +135,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 5 单（未结 2）",
-      "at": "2026-12-10T23:21:10.557Z"
+      "at": "2026-12-11T00:21:04.455Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-10T23:21:14.807Z",
+      "at": "2026-12-11T00:21:07.343Z",
       "missing": [],
       "invalid": []
     }
@@ -166,8 +166,8 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 8039,
-        "stayText": "5 天 13 小时",
+        "stayMinutes": 8099,
+        "stayText": "5 天 14 小时",
         "slaHours": 48,
         "slaPending": false,
         "overdue": true,
@@ -181,8 +181,8 @@
         "format": "图卡",
         "status": "处理中",
         "enteredAt": "2026-12-10T09:20:21.847Z",
-        "stayMinutes": 840,
-        "stayText": "14 小时 0 分钟",
+        "stayMinutes": 900,
+        "stayText": "15 小时 0 分钟",
         "slaHours": 24,
         "slaPending": false,
         "overdue": false,
@@ -190,18 +190,17 @@
         "reviewRound": null,
         "claim": {
           "waiting": [
-            "codex"
-          ],
-          "claimed": [
+            "codex",
             "grok"
           ],
+          "claimed": [],
           "overdue": true
         }
       }
     ],
     "queue": {
       "claimTimeoutSeconds": 600,
-      "waiting": 1,
+      "waiting": 2,
       "overdue": 1
     },
     "timing": {
