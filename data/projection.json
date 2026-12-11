@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T07:31:09.778Z",
-  "heartbeatAt": "2026-12-11T07:31:15.586Z",
+  "generatedAt": "2026-12-11T07:36:45.441Z",
+  "heartbeatAt": "2026-12-11T07:36:50.190Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -12,8 +12,8 @@
     "awaitingSample": 0,
     "open": 2,
     "overdue": 0,
-    "awaitingClaim": 2,
-    "claimOverdue": 2,
+    "awaitingClaim": 1,
+    "claimOverdue": 1,
     "done": 1,
     "returned": 4
   },
@@ -163,12 +163,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 7 单（未结 2）",
-      "at": "2026-12-11T07:31:09.778Z"
+      "at": "2026-12-11T07:36:45.441Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-11T07:31:13.376Z",
+      "at": "2026-12-11T07:36:48.763Z",
       "missing": [],
       "invalid": []
     }
@@ -181,11 +181,11 @@
         "超时告警": 0,
         "待代审标记": 0,
         "投递失败": 0,
-        "领单超时": 2,
+        "领单超时": 1,
         "转写超时": 0,
         "转写失败": 0
       },
-      "total": 3
+      "total": 2
     },
     "tasks": [
       {
@@ -194,8 +194,8 @@
         "format": "图卡",
         "status": "待终审",
         "enteredAt": "2026-12-11T07:06:53.221Z",
-        "stayMinutes": 24,
-        "stayText": "24 分钟",
+        "stayMinutes": 29,
+        "stayText": "29 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": false,
@@ -215,8 +215,8 @@
         "format": "图卡",
         "status": "处理中",
         "enteredAt": "2026-12-11T07:15:40.333Z",
-        "stayMinutes": 15,
-        "stayText": "15 分钟",
+        "stayMinutes": 21,
+        "stayText": "21 分钟",
         "slaHours": 24,
         "slaPending": false,
         "overdue": false,
@@ -224,18 +224,19 @@
         "reviewRound": null,
         "claim": {
           "waiting": [
-            "codex",
+            "codex"
+          ],
+          "claimed": [
             "grok"
           ],
-          "claimed": [],
           "overdue": true
         }
       }
     ],
     "queue": {
       "claimTimeoutSeconds": 600,
-      "waiting": 2,
-      "overdue": 2
+      "waiting": 1,
+      "overdue": 1
     },
     "timing": {
       "basis": "portal_tasks.status_log（进入时间 at＋离开时间 left_at＋停留秒数 stay_seconds）",
