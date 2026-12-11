@@ -1169,7 +1169,12 @@
           fillApproval(document.getElementById("appr-user-body"), document.getElementById("gate-user"), approvals ? approvals.userFirst || null : null, approvalMiss);
           fillApproval(document.getElementById("appr-yibao-body"), document.getElementById("gate-yibao"), approvals ? approvals.yibaoFinal || null : null, approvalMiss);
 
-          var report = raw && raw.weeklyReport && typeof raw.weeklyReport === "object" ? raw.weeklyReport : null;
+          var report = raw && raw.weeklyReport && typeof raw.weeklyReport === "object" ? raw.weeklyReport
+            : (raw && raw.northStar && typeof raw.northStar === "object" ? {
+                effectiveDeliveries: raw.northStar.doneThisWeek,
+                firstPassRate: raw.northStar.firstPassRate && raw.northStar.firstPassRate.rate,
+                weekId: null, note: null
+              } : null);
           setSlot(document.getElementById("report-n"), report ? formatCount(report.effectiveDeliveries) : null);
           var rate = report ? formatRate(report.firstPassRate) : null;
           document.getElementById("report-rate").textContent = rate ? ("一次通过率 " + rate) : ("一次通过率 " + MISSING);
