@@ -1,26 +1,26 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T04:29:14.389Z",
-  "heartbeatAt": "2026-12-11T06:18:37.055Z",
+  "generatedAt": "2026-12-11T06:23:44.737Z",
+  "heartbeatAt": "2026-12-11T06:23:49.599Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
-    "inProduction": 1,
+    "inProduction": 0,
     "awaitingFirstReview": 0,
     "awaitingFinalReview": 2,
     "submitted": 0,
     "awaitingSample": 0,
-    "open": 3,
-    "overdue": 1,
+    "open": 2,
+    "overdue": 0,
     "awaitingClaim": 0,
     "claimOverdue": 0,
     "done": 0,
-    "returned": 3
+    "returned": 4
   },
   "inputs": [
     {
       "id": "portal-orders",
-      "count": 3,
+      "count": 2,
       "active": false
     },
     {
@@ -42,6 +42,11 @@
     }
   },
   "log": [
+    {
+      "at": "2026-12-11T06:23:03.645Z",
+      "kind": "portal",
+      "text": "门户·千字文：进入「已退回」"
+    },
     {
       "at": "2026-12-11T04:27:45.788Z",
       "kind": "portal",
@@ -136,11 +141,6 @@
       "at": "2026-12-09T08:57:36.212Z",
       "kind": "portal",
       "text": "门户·用这个人物卡通化，做一期教小朋友洗手的宣传课件：进入「生产中」"
-    },
-    {
-      "at": "2026-12-09T08:51:16.750Z",
-      "kind": "portal",
-      "text": "门户·用这个人物卡通化，做一期教小朋友洗手的宣传课件：进入「样稿待确认」"
     }
   ],
   "northStar": {
@@ -157,19 +157,19 @@
       "failed": 2,
       "decided": 2
     },
-    "inProduction": 1,
+    "inProduction": 0,
     "basis": "portal_tasks.status_log：本周＝北京时间周一 00:00 起进入「已完成」的单数；一次通过率＝第一次离开「待终审」进「已完成」÷（进「已完成」＋进「修改中」/「已退回」），全部历史；在产＝处理中＋生产中＋修改中"
   },
   "sources": {
     "portal": {
       "status": "ok",
-      "message": "门户数据库 6 单（未结 3）",
-      "at": "2026-12-11T04:29:14.389Z"
+      "message": "门户数据库 6 单（未结 2）",
+      "at": "2026-12-11T06:23:44.737Z"
     },
     "executors": {
       "status": "ok",
-      "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-11T04:29:17.921Z",
+      "message": "执行方状态 6/6（stale 0）",
+      "at": "2026-12-11T06:23:47.730Z",
       "missing": [],
       "invalid": []
     }
@@ -179,39 +179,24 @@
       "counts": {
         "待初审": 0,
         "待终审": 2,
-        "超时告警": 1,
+        "超时告警": 0,
         "待代审标记": 0,
         "投递失败": 0,
         "领单超时": 0,
         "转写超时": 0,
         "转写失败": 0
       },
-      "total": 3
+      "total": 2
     },
     "tasks": [
-      {
-        "id": "32ab6325-afc7-4c43-8b6e-8b6270d7a4be",
-        "topic": "千字文",
-        "format": "视频",
-        "status": "生产中",
-        "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 8348,
-        "stayText": "5 天 19 小时",
-        "slaHours": 48,
-        "slaPending": false,
-        "overdue": true,
-        "red": true,
-        "reviewRound": null,
-        "claim": null
-      },
       {
         "id": "cfdb65f7-e1c6-4edc-ae17-7b90e81dbaf7",
         "topic": "大雪节气",
         "format": "图卡",
         "status": "待终审",
         "enteredAt": "2026-12-11T04:10:27.995Z",
-        "stayMinutes": 18,
-        "stayText": "18 分钟",
+        "stayMinutes": 133,
+        "stayText": "2 小时 13 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": false,
@@ -231,8 +216,8 @@
         "format": "图卡",
         "status": "待终审",
         "enteredAt": "2026-12-11T04:27:45.788Z",
-        "stayMinutes": 1,
-        "stayText": "1 分钟",
+        "stayMinutes": 115,
+        "stayText": "1 小时 55 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": false,
@@ -319,15 +304,15 @@
           "slaHours": 48,
           "slaPending": false,
           "closed": {
-            "count": 3,
-            "totalMinutes": 1105,
-            "avgMinutes": 368,
-            "maxMinutes": 715,
-            "overSla": 0
+            "count": 4,
+            "totalMinutes": 9567,
+            "avgMinutes": 2392,
+            "maxMinutes": 8462,
+            "overSla": 1
           },
           "open": {
-            "count": 1,
-            "overdue": 1
+            "count": 0,
+            "overdue": 0
           }
         },
         "待终审": {
@@ -366,51 +351,51 @@
   "executors": [
     {
       "executor": "devin",
-      "state": "idle",
-      "current_task": "门户标准领单接口（pack-claim/v1）已交付并推 main（d3e80da）：领单 API 单有效领单互斥、30 分钟租约与心跳续租、过期自动回池并在台账留痕、交付回执校验与接入契约文档（docs/pack-claim-contract.md），全测绿（test:js 318/318、pytest 95/95）；当前空闲",
-      "updated_at": "2026-12-10T20:32:00+08:00",
+      "state": "working",
+      "current_task": "大雪K02补步在跑",
+      "updated_at": "2026-12-11T14:22:34.243438+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/delivery-pack-claim-api-2026-12-10.md",
-      "stale": true
+      "stale": false
     },
     {
       "executor": "codex",
-      "state": "blocked",
-      "current_task": "12 月 10 日 E2E 验收草稿已回仓。门户 #20/#21 的独立全量复跑等可装依赖环境，工坊 #53 等可读的失败日志或独立复跑。",
-      "updated_at": "2026-12-09T09:06:34Z",
+      "state": "idle",
+      "current_task": "防拐骗/大雪送终审与门禁已交付，空闲",
+      "updated_at": "2026-12-11T14:22:34.243438+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/user-e2e-checklist-2026-12-10.md",
-      "stale": true
+      "stale": false
     },
     {
       "executor": "grok",
-      "state": "blocked",
-      "current_task": "等用户：转写客户端 r740-transcriber 5 项；Codex 登录与 kpl-1 令牌用户暂停；ViMax 用户暂停；《青蛙王子》镜6 A、B 待评分；f24 全套 9 张已交付（final/ c176159），等总管门户登记与怡宝终审",
-      "updated_at": "2026-12-10T04:32:49+08:00",
+      "state": "idle",
+      "current_task": "r740令牌自领单待下次测，空闲",
+      "updated_at": "2026-12-11T14:22:34.243438+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/phase2-wiring-dispatch-2026-12-09.md",
-      "stale": true
+      "stale": false
     },
     {
       "executor": "serena",
       "state": "idle",
-      "current_task": "无在途任务记录",
-      "updated_at": "2026-12-09T16:42:59+08:00",
+      "current_task": "空闲",
+      "updated_at": "2026-12-11T14:22:34.243438+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/WORKSHOP-LEDGER.md",
-      "stale": true
+      "stale": false
     },
     {
       "executor": "modal",
       "state": "idle",
-      "current_task": "小孔雀首片已交付（2026-12-05）；当前无在途任务",
-      "updated_at": "2026-12-09T16:28:00+08:00",
+      "current_task": "空闲",
+      "updated_at": "2026-12-11T14:22:34.243438+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs",
-      "stale": true
+      "stale": false
     },
     {
       "executor": "pax",
-      "state": "working",
-      "current_task": "第二批审合收尾：gongfang-site #25 实跑补跑进行中（静态三门已全过）；第二段新单：状态文件本件交付中，大屏 v2 外部验收与 f24 排字交叉核验待前置到位后开工",
-      "updated_at": "2026-12-09T16:18:19+08:00",
+      "state": "idle",
+      "current_task": "空闲",
+      "updated_at": "2026-12-11T14:22:34.243438+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs/reviews",
-      "stale": true
+      "stale": false
     }
   ]
 }
