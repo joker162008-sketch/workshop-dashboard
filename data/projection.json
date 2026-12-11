@@ -1,32 +1,32 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T06:34:23.468Z",
-  "heartbeatAt": "2026-12-11T06:39:43.995Z",
+  "generatedAt": "2026-12-11T06:44:54.364Z",
+  "heartbeatAt": "2026-12-11T06:44:58.684Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
     "inProduction": 0,
     "awaitingFirstReview": 0,
-    "awaitingFinalReview": 1,
+    "awaitingFinalReview": 2,
     "submitted": 0,
     "awaitingSample": 0,
-    "open": 1,
+    "open": 2,
     "overdue": 0,
     "awaitingClaim": 0,
     "claimOverdue": 0,
     "done": 0,
-    "returned": 5
+    "returned": 4
   },
   "inputs": [
     {
       "id": "portal-orders",
-      "count": 1,
+      "count": 2,
       "active": false
     },
     {
       "id": "yibao-uploads",
-      "count": 0,
-      "active": false
+      "count": 1,
+      "active": true
     }
   ],
   "approvals": {
@@ -35,12 +35,23 @@
     },
     "yibaoFinal": {
       "waitingOn": "怡宝",
-      "count": 1,
+      "count": 2,
       "title": "大雪节气",
-      "waitingSince": "2026-12-11T06:27:51.060Z"
+      "waitingSince": "2026-12-11T06:27:51.060Z",
+      "detail": "大雪节气、防拐骗安全教育"
     }
   },
   "log": [
+    {
+      "at": "2026-12-11T06:40:48.509Z",
+      "kind": "portal",
+      "text": "门户·防拐骗安全教育：进入「待终审」"
+    },
+    {
+      "at": "2026-12-11T06:40:47.513Z",
+      "kind": "portal",
+      "text": "门户·防拐骗安全教育：进入「修改中」"
+    },
     {
       "at": "2026-12-11T06:29:35.258Z",
       "kind": "portal",
@@ -130,16 +141,6 @@
       "at": "2026-12-10T09:19:44.526Z",
       "kind": "portal",
       "text": "门户·大雪节气：进入「已提交」"
-    },
-    {
-      "at": "2026-12-10T09:19:44.526Z",
-      "kind": "portal",
-      "text": "门户·大雪节气：进入「待初审」"
-    },
-    {
-      "at": "2026-12-10T09:08:07.719Z",
-      "kind": "portal",
-      "text": "门户·用这个人物卡通化，做一期教小朋友洗手的宣传课件：进入「已退回」"
     }
   ],
   "northStar": {
@@ -162,13 +163,13 @@
   "sources": {
     "portal": {
       "status": "ok",
-      "message": "门户数据库 6 单（未结 1）",
-      "at": "2026-12-11T06:34:23.468Z"
+      "message": "门户数据库 6 单（未结 2）",
+      "at": "2026-12-11T06:44:54.364Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 0）",
-      "at": "2026-12-11T06:34:24.103Z",
+      "at": "2026-12-11T06:44:57.694Z",
       "missing": [],
       "invalid": []
     }
@@ -177,7 +178,7 @@
     "inbox": {
       "counts": {
         "待初审": 0,
-        "待终审": 1,
+        "待终审": 2,
         "超时告警": 0,
         "待代审标记": 0,
         "投递失败": 0,
@@ -185,7 +186,7 @@
         "转写超时": 0,
         "转写失败": 0
       },
-      "total": 1
+      "total": 2
     },
     "tasks": [
       {
@@ -194,13 +195,34 @@
         "format": "图卡",
         "status": "待终审",
         "enteredAt": "2026-12-11T06:27:51.060Z",
-        "stayMinutes": 6,
-        "stayText": "6 分钟",
+        "stayMinutes": 17,
+        "stayText": "17 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": false,
         "red": false,
         "reviewRound": 1,
+        "claim": {
+          "waiting": [],
+          "claimed": [
+            "grok"
+          ],
+          "overdue": false
+        }
+      },
+      {
+        "id": "19dc5bac-3fb8-49e5-8cad-a19a48e74d34",
+        "topic": "防拐骗安全教育",
+        "format": "图卡",
+        "status": "待终审",
+        "enteredAt": "2026-12-11T06:40:48.509Z",
+        "stayMinutes": 4,
+        "stayText": "4 分钟",
+        "slaHours": 4,
+        "slaPending": true,
+        "overdue": false,
+        "red": false,
+        "reviewRound": 2,
         "claim": {
           "waiting": [],
           "claimed": [
@@ -304,7 +326,7 @@
             "overSla": 1
           },
           "open": {
-            "count": 1,
+            "count": 2,
             "overdue": 0
           }
         },
@@ -312,7 +334,7 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 3,
+            "count": 4,
             "totalMinutes": 0,
             "avgMinutes": 0,
             "maxMinutes": 0,
