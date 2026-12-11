@@ -1,26 +1,26 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T07:42:35.982Z",
-  "heartbeatAt": "2026-12-11T08:08:48.572Z",
+  "generatedAt": "2026-12-11T08:13:46.869Z",
+  "heartbeatAt": "2026-12-11T08:13:51.907Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
     "inProduction": 0,
     "awaitingFirstReview": 0,
-    "awaitingFinalReview": 1,
+    "awaitingFinalReview": 0,
     "submitted": 0,
     "awaitingSample": 1,
-    "open": 2,
+    "open": 1,
     "overdue": 0,
     "awaitingClaim": 0,
     "claimOverdue": 0,
-    "done": 1,
+    "done": 2,
     "returned": 4
   },
   "inputs": [
     {
       "id": "portal-orders",
-      "count": 2,
+      "count": 1,
       "active": false
     },
     {
@@ -34,13 +34,15 @@
       "count": 0
     },
     "yibaoFinal": {
-      "waitingOn": "怡宝",
-      "count": 1,
-      "title": "大雪节气",
-      "waitingSince": "2026-12-11T07:06:53.221Z"
+      "count": 0
     }
   },
   "log": [
+    {
+      "at": "2026-12-11T08:09:10.768Z",
+      "kind": "portal",
+      "text": "门户·大雪节气：进入「已完成」"
+    },
     {
       "at": "2026-12-11T07:40:39.954Z",
       "kind": "portal",
@@ -135,11 +137,6 @@
       "at": "2026-12-11T06:23:03.645Z",
       "kind": "portal",
       "text": "门户·千字文：进入「已退回」"
-    },
-    {
-      "at": "2026-12-11T04:27:45.788Z",
-      "kind": "portal",
-      "text": "门户·防拐骗安全教育：进入「待终审」"
     }
   ],
   "northStar": {
@@ -149,7 +146,7 @@
       "timezone": "Asia/Shanghai",
       "weekStartsOn": "monday"
     },
-    "doneThisWeek": 1,
+    "doneThisWeek": 2,
     "firstPassRate": {
       "rate": 0,
       "passed": 0,
@@ -162,13 +159,13 @@
   "sources": {
     "portal": {
       "status": "ok",
-      "message": "门户数据库 7 单（未结 2）",
-      "at": "2026-12-11T07:42:35.982Z"
+      "message": "门户数据库 7 单（未结 1）",
+      "at": "2026-12-11T08:13:46.869Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-11T07:42:39.003Z",
+      "at": "2026-12-11T08:13:50.825Z",
       "missing": [],
       "invalid": []
     }
@@ -177,7 +174,7 @@
     "inbox": {
       "counts": {
         "待初审": 0,
-        "待终审": 1,
+        "待终审": 0,
         "超时告警": 0,
         "待代审标记": 0,
         "投递失败": 0,
@@ -185,38 +182,17 @@
         "转写超时": 0,
         "转写失败": 0
       },
-      "total": 1
+      "total": 0
     },
     "tasks": [
-      {
-        "id": "cfdb65f7-e1c6-4edc-ae17-7b90e81dbaf7",
-        "topic": "大雪节气",
-        "format": "图卡",
-        "status": "待终审",
-        "enteredAt": "2026-12-11T07:06:53.221Z",
-        "stayMinutes": 35,
-        "stayText": "35 分钟",
-        "slaHours": 4,
-        "slaPending": true,
-        "overdue": false,
-        "red": false,
-        "reviewRound": 2,
-        "claim": {
-          "waiting": [],
-          "claimed": [
-            "grok"
-          ],
-          "overdue": false
-        }
-      },
       {
         "id": "875a8025-d050-48e2-9373-e117defa0945",
         "topic": "按群计数",
         "format": "图卡",
         "status": "样稿待确认",
         "enteredAt": "2026-12-11T07:40:39.954Z",
-        "stayMinutes": 1,
-        "stayText": "1 分钟",
+        "stayMinutes": 33,
+        "stayText": "33 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": false,
@@ -318,14 +294,14 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 9,
-            "totalMinutes": 1057,
-            "avgMinutes": 117,
+            "count": 10,
+            "totalMinutes": 1119,
+            "avgMinutes": 112,
             "maxMinutes": 736,
             "overSla": 1
           },
           "open": {
-            "count": 1,
+            "count": 0,
             "overdue": 0
           }
         },
