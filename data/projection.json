@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T01:15:56.336Z",
-  "heartbeatAt": "2026-12-11T01:15:59.578Z",
+  "generatedAt": "2026-12-11T01:21:12.348Z",
+  "heartbeatAt": "2026-12-11T01:21:15.876Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
-    "inProduction": 3,
+    "inProduction": 2,
     "awaitingFirstReview": 0,
     "awaitingFinalReview": 0,
     "submitted": 0,
-    "awaitingSample": 0,
+    "awaitingSample": 1,
     "open": 3,
     "overdue": 1,
-    "awaitingClaim": 2,
+    "awaitingClaim": 0,
     "claimOverdue": 0,
     "done": 0,
     "returned": 3
@@ -38,6 +38,11 @@
     }
   },
   "log": [
+    {
+      "at": "2026-12-11T01:20:38.867Z",
+      "kind": "portal",
+      "text": "门户·防拐骗安全教育：进入「样稿待确认」"
+    },
     {
       "at": "2026-12-11T01:15:35.600Z",
       "kind": "portal",
@@ -148,19 +153,19 @@
       "failed": 1,
       "decided": 1
     },
-    "inProduction": 3,
+    "inProduction": 2,
     "basis": "portal_tasks.status_log：本周＝北京时间周一 00:00 起进入「已完成」的单数；一次通过率＝第一次离开「待终审」进「已完成」÷（进「已完成」＋进「修改中」/「已退回」），全部历史；在产＝处理中＋生产中＋修改中"
   },
   "sources": {
     "portal": {
       "status": "ok",
       "message": "门户数据库 6 单（未结 3）",
-      "at": "2026-12-11T01:15:56.336Z"
+      "at": "2026-12-11T01:21:12.348Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-11T01:15:58.577Z",
+      "at": "2026-12-11T01:21:15.064Z",
       "missing": [],
       "invalid": []
     }
@@ -186,7 +191,7 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 8154,
+        "stayMinutes": 8159,
         "stayText": "5 天 15 小时",
         "slaHours": 48,
         "slaPending": false,
@@ -201,8 +206,8 @@
         "format": "图卡",
         "status": "生产中",
         "enteredAt": "2026-12-11T00:26:16.853Z",
-        "stayMinutes": 49,
-        "stayText": "49 分钟",
+        "stayMinutes": 54,
+        "stayText": "54 分钟",
         "slaHours": 48,
         "slaPending": false,
         "overdue": false,
@@ -220,28 +225,27 @@
         "id": "19dc5bac-3fb8-49e5-8cad-a19a48e74d34",
         "topic": "防拐骗安全教育",
         "format": "图卡",
-        "status": "处理中",
-        "enteredAt": "2026-12-11T01:15:35.600Z",
+        "status": "样稿待确认",
+        "enteredAt": "2026-12-11T01:20:38.867Z",
         "stayMinutes": 0,
         "stayText": "0 分钟",
-        "slaHours": 24,
-        "slaPending": false,
+        "slaHours": 4,
+        "slaPending": true,
         "overdue": false,
         "red": false,
         "reviewRound": null,
         "claim": {
-          "waiting": [
-            "codex",
+          "waiting": [],
+          "claimed": [
             "grok"
           ],
-          "claimed": [],
           "overdue": false
         }
       }
     ],
     "queue": {
       "claimTimeoutSeconds": 600,
-      "waiting": 2,
+      "waiting": 0,
       "overdue": 0
     },
     "timing": {
@@ -281,14 +285,14 @@
           "slaHours": 24,
           "slaPending": false,
           "closed": {
-            "count": 2,
-            "totalMinutes": 2409,
-            "avgMinutes": 1205,
+            "count": 3,
+            "totalMinutes": 2414,
+            "avgMinutes": 805,
             "maxMinutes": 1503,
             "overSla": 1
           },
           "open": {
-            "count": 1,
+            "count": 0,
             "overdue": 0
           }
         },
@@ -303,7 +307,7 @@
             "overSla": 0
           },
           "open": {
-            "count": 0,
+            "count": 1,
             "overdue": 0
           }
         },
