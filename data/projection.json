@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T00:31:37.617Z",
-  "heartbeatAt": "2026-12-11T01:01:04.468Z",
+  "generatedAt": "2026-12-11T01:15:56.336Z",
+  "heartbeatAt": "2026-12-11T01:15:59.578Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
-    "inProduction": 2,
+    "inProduction": 3,
     "awaitingFirstReview": 0,
     "awaitingFinalReview": 0,
     "submitted": 0,
     "awaitingSample": 0,
-    "open": 2,
+    "open": 3,
     "overdue": 1,
-    "awaitingClaim": 0,
+    "awaitingClaim": 2,
     "claimOverdue": 0,
     "done": 0,
     "returned": 3
@@ -20,13 +20,13 @@
   "inputs": [
     {
       "id": "portal-orders",
-      "count": 2,
+      "count": 3,
       "active": false
     },
     {
       "id": "yibao-uploads",
-      "count": 0,
-      "active": false
+      "count": 1,
+      "active": true
     }
   ],
   "approvals": {
@@ -38,6 +38,21 @@
     }
   },
   "log": [
+    {
+      "at": "2026-12-11T01:15:35.600Z",
+      "kind": "portal",
+      "text": "门户·防拐骗安全教育：进入「处理中」"
+    },
+    {
+      "at": "2026-12-11T01:15:01.079Z",
+      "kind": "portal",
+      "text": "门户·防拐骗安全教育：进入「已提交」"
+    },
+    {
+      "at": "2026-12-11T01:15:01.079Z",
+      "kind": "portal",
+      "text": "门户·防拐骗安全教育：进入「待初审」"
+    },
     {
       "at": "2026-12-11T00:26:16.853Z",
       "kind": "portal",
@@ -133,19 +148,19 @@
       "failed": 1,
       "decided": 1
     },
-    "inProduction": 2,
+    "inProduction": 3,
     "basis": "portal_tasks.status_log：本周＝北京时间周一 00:00 起进入「已完成」的单数；一次通过率＝第一次离开「待终审」进「已完成」÷（进「已完成」＋进「修改中」/「已退回」），全部历史；在产＝处理中＋生产中＋修改中"
   },
   "sources": {
     "portal": {
       "status": "ok",
-      "message": "门户数据库 5 单（未结 2）",
-      "at": "2026-12-11T00:31:37.617Z"
+      "message": "门户数据库 6 单（未结 3）",
+      "at": "2026-12-11T01:15:56.336Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-11T00:31:40.860Z",
+      "at": "2026-12-11T01:15:58.577Z",
       "missing": [],
       "invalid": []
     }
@@ -171,7 +186,7 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 8110,
+        "stayMinutes": 8154,
         "stayText": "5 天 15 小时",
         "slaHours": 48,
         "slaPending": false,
@@ -186,8 +201,8 @@
         "format": "图卡",
         "status": "生产中",
         "enteredAt": "2026-12-11T00:26:16.853Z",
-        "stayMinutes": 5,
-        "stayText": "5 分钟",
+        "stayMinutes": 49,
+        "stayText": "49 分钟",
         "slaHours": 48,
         "slaPending": false,
         "overdue": false,
@@ -200,11 +215,33 @@
           ],
           "overdue": false
         }
+      },
+      {
+        "id": "19dc5bac-3fb8-49e5-8cad-a19a48e74d34",
+        "topic": "防拐骗安全教育",
+        "format": "图卡",
+        "status": "处理中",
+        "enteredAt": "2026-12-11T01:15:35.600Z",
+        "stayMinutes": 0,
+        "stayText": "0 分钟",
+        "slaHours": 24,
+        "slaPending": false,
+        "overdue": false,
+        "red": false,
+        "reviewRound": null,
+        "claim": {
+          "waiting": [
+            "codex",
+            "grok"
+          ],
+          "claimed": [],
+          "overdue": false
+        }
       }
     ],
     "queue": {
       "claimTimeoutSeconds": 600,
-      "waiting": 0,
+      "waiting": 2,
       "overdue": 0
     },
     "timing": {
@@ -214,9 +251,9 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 3,
+            "count": 4,
             "totalMinutes": 1205,
-            "avgMinutes": 402,
+            "avgMinutes": 301,
             "maxMinutes": 1205,
             "overSla": 1
           },
@@ -229,9 +266,9 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 3,
-            "totalMinutes": 4958,
-            "avgMinutes": 1653,
+            "count": 4,
+            "totalMinutes": 4959,
+            "avgMinutes": 1240,
             "maxMinutes": 4954,
             "overSla": 1
           },
@@ -251,7 +288,7 @@
             "overSla": 1
           },
           "open": {
-            "count": 0,
+            "count": 1,
             "overdue": 0
           }
         },
