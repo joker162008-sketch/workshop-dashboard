@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T04:13:18.594Z",
-  "heartbeatAt": "2026-12-11T04:18:41.367Z",
+  "generatedAt": "2026-12-11T04:23:49.791Z",
+  "heartbeatAt": "2026-12-11T04:23:53.947Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -36,12 +36,22 @@
     "yibaoFinal": {
       "waitingOn": "怡宝",
       "count": 2,
-      "title": "防拐骗安全教育",
-      "waitingSince": "2026-12-11T04:10:11.992Z",
-      "detail": "防拐骗安全教育、大雪节气"
+      "title": "大雪节气",
+      "waitingSince": "2026-12-11T04:10:27.995Z",
+      "detail": "大雪节气、防拐骗安全教育"
     }
   },
   "log": [
+    {
+      "at": "2026-12-11T04:22:07.837Z",
+      "kind": "portal",
+      "text": "门户·防拐骗安全教育：进入「待终审」"
+    },
+    {
+      "at": "2026-12-11T04:22:07.121Z",
+      "kind": "portal",
+      "text": "门户·防拐骗安全教育：进入「修改中」"
+    },
     {
       "at": "2026-12-11T04:10:27.995Z",
       "kind": "portal",
@@ -131,16 +141,6 @@
       "at": "2026-12-08T07:45:59.534Z",
       "kind": "portal",
       "text": "门户·用这个人物卡通化，做一期教小朋友洗手的宣传课件：进入「已提交」"
-    },
-    {
-      "at": "2026-12-08T07:45:59.534Z",
-      "kind": "portal",
-      "text": "门户·用这个人物卡通化，做一期教小朋友洗手的宣传课件：进入「待初审」"
-    },
-    {
-      "at": "2026-12-05T23:20:56.253Z",
-      "kind": "portal",
-      "text": "门户·上传的音频：smoke-test-tone.mp3：进入「待初审」"
     }
   ],
   "northStar": {
@@ -154,8 +154,8 @@
     "firstPassRate": {
       "rate": 0,
       "passed": 0,
-      "failed": 1,
-      "decided": 1
+      "failed": 2,
+      "decided": 2
     },
     "inProduction": 1,
     "basis": "portal_tasks.status_log：本周＝北京时间周一 00:00 起进入「已完成」的单数；一次通过率＝第一次离开「待终审」进「已完成」÷（进「已完成」＋进「修改中」/「已退回」），全部历史；在产＝处理中＋生产中＋修改中"
@@ -164,12 +164,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 6 单（未结 3）",
-      "at": "2026-12-11T04:13:18.594Z"
+      "at": "2026-12-11T04:23:49.791Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-11T04:13:23.973Z",
+      "at": "2026-12-11T04:23:53.179Z",
       "missing": [],
       "invalid": []
     }
@@ -195,8 +195,8 @@
         "format": "视频",
         "status": "生产中",
         "enteredAt": "2026-12-05T09:21:12.614Z",
-        "stayMinutes": 8332,
-        "stayText": "5 天 18 小时",
+        "stayMinutes": 8342,
+        "stayText": "5 天 19 小时",
         "slaHours": 48,
         "slaPending": false,
         "overdue": true,
@@ -210,8 +210,8 @@
         "format": "图卡",
         "status": "待终审",
         "enteredAt": "2026-12-11T04:10:27.995Z",
-        "stayMinutes": 2,
-        "stayText": "2 分钟",
+        "stayMinutes": 13,
+        "stayText": "13 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": false,
@@ -230,9 +230,9 @@
         "topic": "防拐骗安全教育",
         "format": "图卡",
         "status": "待终审",
-        "enteredAt": "2026-12-11T04:10:11.992Z",
-        "stayMinutes": 3,
-        "stayText": "3 分钟",
+        "enteredAt": "2026-12-11T04:22:07.837Z",
+        "stayMinutes": 1,
+        "stayText": "1 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": false,
@@ -334,9 +334,9 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 1,
-            "totalMinutes": 736,
-            "avgMinutes": 736,
+            "count": 2,
+            "totalMinutes": 748,
+            "avgMinutes": 374,
             "maxMinutes": 736,
             "overSla": 1
           },
@@ -349,10 +349,10 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 0,
+            "count": 1,
             "totalMinutes": 0,
-            "avgMinutes": null,
-            "maxMinutes": null,
+            "avgMinutes": 0,
+            "maxMinutes": 0,
             "overSla": 0
           },
           "open": {
