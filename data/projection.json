@@ -1,32 +1,32 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T06:44:54.364Z",
-  "heartbeatAt": "2026-12-11T06:44:58.684Z",
+  "generatedAt": "2026-12-11T06:50:20.051Z",
+  "heartbeatAt": "2026-12-11T06:50:21.194Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
     "inProduction": 0,
     "awaitingFirstReview": 0,
-    "awaitingFinalReview": 2,
+    "awaitingFinalReview": 0,
     "submitted": 0,
     "awaitingSample": 0,
-    "open": 2,
+    "open": 0,
     "overdue": 0,
     "awaitingClaim": 0,
     "claimOverdue": 0,
     "done": 0,
-    "returned": 4
+    "returned": 6
   },
   "inputs": [
     {
       "id": "portal-orders",
-      "count": 2,
+      "count": 0,
       "active": false
     },
     {
       "id": "yibao-uploads",
-      "count": 1,
-      "active": true
+      "count": 0,
+      "active": false
     }
   ],
   "approvals": {
@@ -34,14 +34,20 @@
       "count": 0
     },
     "yibaoFinal": {
-      "waitingOn": "怡宝",
-      "count": 2,
-      "title": "大雪节气",
-      "waitingSince": "2026-12-11T06:27:51.060Z",
-      "detail": "大雪节气、防拐骗安全教育"
+      "count": 0
     }
   },
   "log": [
+    {
+      "at": "2026-12-11T06:50:01.463Z",
+      "kind": "portal",
+      "text": "门户·大雪节气：进入「已退回」"
+    },
+    {
+      "at": "2026-12-11T06:47:37.765Z",
+      "kind": "portal",
+      "text": "门户·防拐骗安全教育：进入「已退回」"
+    },
     {
       "at": "2026-12-11T06:40:48.509Z",
       "kind": "portal",
@@ -131,16 +137,6 @@
       "at": "2026-12-11T00:26:16.853Z",
       "kind": "portal",
       "text": "门户·大雪节气：进入「生产中」"
-    },
-    {
-      "at": "2026-12-10T09:20:21.847Z",
-      "kind": "portal",
-      "text": "门户·大雪节气：进入「处理中」"
-    },
-    {
-      "at": "2026-12-10T09:19:44.526Z",
-      "kind": "portal",
-      "text": "门户·大雪节气：进入「已提交」"
     }
   ],
   "northStar": {
@@ -163,13 +159,13 @@
   "sources": {
     "portal": {
       "status": "ok",
-      "message": "门户数据库 6 单（未结 2）",
-      "at": "2026-12-11T06:44:54.364Z"
+      "message": "门户数据库 6 单（未结 0）",
+      "at": "2026-12-11T06:50:20.051Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 0）",
-      "at": "2026-12-11T06:44:57.694Z",
+      "at": "2026-12-11T06:50:20.400Z",
       "missing": [],
       "invalid": []
     }
@@ -178,7 +174,7 @@
     "inbox": {
       "counts": {
         "待初审": 0,
-        "待终审": 2,
+        "待终审": 0,
         "超时告警": 0,
         "待代审标记": 0,
         "投递失败": 0,
@@ -186,52 +182,9 @@
         "转写超时": 0,
         "转写失败": 0
       },
-      "total": 2
+      "total": 0
     },
-    "tasks": [
-      {
-        "id": "cfdb65f7-e1c6-4edc-ae17-7b90e81dbaf7",
-        "topic": "大雪节气",
-        "format": "图卡",
-        "status": "待终审",
-        "enteredAt": "2026-12-11T06:27:51.060Z",
-        "stayMinutes": 17,
-        "stayText": "17 分钟",
-        "slaHours": 4,
-        "slaPending": true,
-        "overdue": false,
-        "red": false,
-        "reviewRound": 1,
-        "claim": {
-          "waiting": [],
-          "claimed": [
-            "grok"
-          ],
-          "overdue": false
-        }
-      },
-      {
-        "id": "19dc5bac-3fb8-49e5-8cad-a19a48e74d34",
-        "topic": "防拐骗安全教育",
-        "format": "图卡",
-        "status": "待终审",
-        "enteredAt": "2026-12-11T06:40:48.509Z",
-        "stayMinutes": 4,
-        "stayText": "4 分钟",
-        "slaHours": 4,
-        "slaPending": true,
-        "overdue": false,
-        "red": false,
-        "reviewRound": 2,
-        "claim": {
-          "waiting": [],
-          "claimed": [
-            "grok"
-          ],
-          "overdue": false
-        }
-      }
-    ],
+    "tasks": [],
     "queue": {
       "claimTimeoutSeconds": 600,
       "waiting": 0,
@@ -319,14 +272,14 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 5,
-            "totalMinutes": 1013,
-            "avgMinutes": 203,
+            "count": 7,
+            "totalMinutes": 1042,
+            "avgMinutes": 149,
             "maxMinutes": 736,
             "overSla": 1
           },
           "open": {
-            "count": 2,
+            "count": 0,
             "overdue": 0
           }
         },
