@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T06:50:20.051Z",
-  "heartbeatAt": "2026-12-11T06:50:21.194Z",
+  "generatedAt": "2026-12-11T06:55:34.143Z",
+  "heartbeatAt": "2026-12-11T06:55:39.219Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -160,12 +160,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 6 单（未结 0）",
-      "at": "2026-12-11T06:50:20.051Z"
+      "at": "2026-12-11T06:55:34.143Z"
     },
     "executors": {
       "status": "ok",
-      "message": "执行方状态 6/6（stale 0）",
-      "at": "2026-12-11T06:50:20.400Z",
+      "message": "执行方状态 6/6（stale 6）",
+      "at": "2026-12-11T06:55:38.493Z",
       "missing": [],
       "invalid": []
     }
@@ -308,7 +308,7 @@
       "current_task": "大雪K02补步在跑",
       "updated_at": "2026-12-11T14:22:34.243438+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/delivery-pack-claim-api-2026-12-10.md",
-      "stale": false
+      "stale": true
     },
     {
       "executor": "codex",
@@ -316,7 +316,7 @@
       "current_task": "防拐骗/大雪送终审与门禁已交付，空闲",
       "updated_at": "2026-12-11T14:22:34.243438+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/user-e2e-checklist-2026-12-10.md",
-      "stale": false
+      "stale": true
     },
     {
       "executor": "grok",
@@ -324,7 +324,7 @@
       "current_task": "r740令牌自领单待下次测，空闲",
       "updated_at": "2026-12-11T14:22:34.243438+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/phase2-wiring-dispatch-2026-12-09.md",
-      "stale": false
+      "stale": true
     },
     {
       "executor": "serena",
@@ -332,7 +332,7 @@
       "current_task": "空闲",
       "updated_at": "2026-12-11T14:22:34.243438+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/blob/main/handoffs/WORKSHOP-LEDGER.md",
-      "stale": false
+      "stale": true
     },
     {
       "executor": "modal",
@@ -340,7 +340,7 @@
       "current_task": "空闲",
       "updated_at": "2026-12-11T14:22:34.243438+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs",
-      "stale": false
+      "stale": true
     },
     {
       "executor": "pax",
@@ -348,7 +348,7 @@
       "current_task": "空闲",
       "updated_at": "2026-12-11T14:22:34.243438+08:00",
       "detail_url": "https://github.com/joker162008-sketch/ai-cluster/tree/main/handoffs/reviews",
-      "stale": false
+      "stale": true
     }
   ]
 }
