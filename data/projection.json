@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T07:06:04.780Z",
-  "heartbeatAt": "2026-12-11T07:06:08.792Z",
+  "generatedAt": "2026-12-11T07:11:21.004Z",
+  "heartbeatAt": "2026-12-11T07:11:24.715Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -37,10 +37,20 @@
       "waitingOn": "怡宝",
       "count": 1,
       "title": "大雪节气",
-      "waitingSince": "2026-12-11T06:58:28.046Z"
+      "waitingSince": "2026-12-11T07:06:53.221Z"
     }
   },
   "log": [
+    {
+      "at": "2026-12-11T07:06:53.221Z",
+      "kind": "portal",
+      "text": "门户·大雪节气：进入「待终审」"
+    },
+    {
+      "at": "2026-12-11T07:06:52.175Z",
+      "kind": "portal",
+      "text": "门户·大雪节气：进入「修改中」"
+    },
     {
       "at": "2026-12-11T07:05:54.165Z",
       "kind": "portal",
@@ -130,16 +140,6 @@
       "at": "2026-12-11T04:10:27.995Z",
       "kind": "portal",
       "text": "门户·大雪节气：进入「待终审」"
-    },
-    {
-      "at": "2026-12-11T04:10:11.992Z",
-      "kind": "portal",
-      "text": "门户·防拐骗安全教育：进入「待终审」"
-    },
-    {
-      "at": "2026-12-11T01:23:46.896Z",
-      "kind": "portal",
-      "text": "门户·防拐骗安全教育：进入「生产中」"
     }
   ],
   "northStar": {
@@ -163,12 +163,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 6 单（未结 1）",
-      "at": "2026-12-11T07:06:04.780Z"
+      "at": "2026-12-11T07:11:21.004Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-11T07:06:07.745Z",
+      "at": "2026-12-11T07:11:23.676Z",
       "missing": [],
       "invalid": []
     }
@@ -193,9 +193,9 @@
         "topic": "大雪节气",
         "format": "图卡",
         "status": "待终审",
-        "enteredAt": "2026-12-11T06:58:28.046Z",
-        "stayMinutes": 7,
-        "stayText": "7 分钟",
+        "enteredAt": "2026-12-11T07:06:53.221Z",
+        "stayMinutes": 4,
+        "stayText": "4 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": false,
@@ -297,9 +297,9 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 8,
-            "totalMinutes": 1049,
-            "avgMinutes": 131,
+            "count": 9,
+            "totalMinutes": 1057,
+            "avgMinutes": 117,
             "maxMinutes": 736,
             "overSla": 1
           },
@@ -312,7 +312,7 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 6,
+            "count": 7,
             "totalMinutes": 0,
             "avgMinutes": 0,
             "maxMinutes": 0,
