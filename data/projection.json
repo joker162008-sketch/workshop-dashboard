@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T07:11:21.004Z",
-  "heartbeatAt": "2026-12-11T07:11:24.715Z",
+  "generatedAt": "2026-12-11T07:16:50.835Z",
+  "heartbeatAt": "2026-12-11T07:16:54.010Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
-    "inProduction": 0,
+    "inProduction": 1,
     "awaitingFirstReview": 0,
     "awaitingFinalReview": 1,
     "submitted": 0,
     "awaitingSample": 0,
-    "open": 1,
+    "open": 2,
     "overdue": 0,
-    "awaitingClaim": 0,
+    "awaitingClaim": 2,
     "claimOverdue": 0,
     "done": 1,
     "returned": 4
@@ -20,13 +20,13 @@
   "inputs": [
     {
       "id": "portal-orders",
-      "count": 1,
+      "count": 2,
       "active": false
     },
     {
       "id": "yibao-uploads",
-      "count": 0,
-      "active": false
+      "count": 1,
+      "active": true
     }
   ],
   "approvals": {
@@ -41,6 +41,21 @@
     }
   },
   "log": [
+    {
+      "at": "2026-12-11T07:15:40.333Z",
+      "kind": "portal",
+      "text": "门户·按群计数：进入「已提交」"
+    },
+    {
+      "at": "2026-12-11T07:15:40.333Z",
+      "kind": "portal",
+      "text": "门户·按群计数：进入「待初审」"
+    },
+    {
+      "at": "2026-12-11T07:15:40.333Z",
+      "kind": "portal",
+      "text": "门户·按群计数：进入「处理中」"
+    },
     {
       "at": "2026-12-11T07:06:53.221Z",
       "kind": "portal",
@@ -125,21 +140,6 @@
       "at": "2026-12-11T04:27:45.143Z",
       "kind": "portal",
       "text": "门户·防拐骗安全教育：进入「修改中」"
-    },
-    {
-      "at": "2026-12-11T04:22:07.837Z",
-      "kind": "portal",
-      "text": "门户·防拐骗安全教育：进入「待终审」"
-    },
-    {
-      "at": "2026-12-11T04:22:07.121Z",
-      "kind": "portal",
-      "text": "门户·防拐骗安全教育：进入「修改中」"
-    },
-    {
-      "at": "2026-12-11T04:10:27.995Z",
-      "kind": "portal",
-      "text": "门户·大雪节气：进入「待终审」"
     }
   ],
   "northStar": {
@@ -156,19 +156,19 @@
       "failed": 3,
       "decided": 3
     },
-    "inProduction": 0,
+    "inProduction": 1,
     "basis": "portal_tasks.status_log：本周＝北京时间周一 00:00 起进入「已完成」的单数；一次通过率＝第一次离开「待终审」进「已完成」÷（进「已完成」＋进「修改中」/「已退回」），全部历史；在产＝处理中＋生产中＋修改中"
   },
   "sources": {
     "portal": {
       "status": "ok",
-      "message": "门户数据库 6 单（未结 1）",
-      "at": "2026-12-11T07:11:21.004Z"
+      "message": "门户数据库 7 单（未结 2）",
+      "at": "2026-12-11T07:16:50.835Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-11T07:11:23.676Z",
+      "at": "2026-12-11T07:16:53.260Z",
       "missing": [],
       "invalid": []
     }
@@ -194,8 +194,8 @@
         "format": "图卡",
         "status": "待终审",
         "enteredAt": "2026-12-11T07:06:53.221Z",
-        "stayMinutes": 4,
-        "stayText": "4 分钟",
+        "stayMinutes": 9,
+        "stayText": "9 分钟",
         "slaHours": 4,
         "slaPending": true,
         "overdue": false,
@@ -208,11 +208,33 @@
           ],
           "overdue": false
         }
+      },
+      {
+        "id": "875a8025-d050-48e2-9373-e117defa0945",
+        "topic": "按群计数",
+        "format": "图卡",
+        "status": "处理中",
+        "enteredAt": "2026-12-11T07:15:40.333Z",
+        "stayMinutes": 1,
+        "stayText": "1 分钟",
+        "slaHours": 24,
+        "slaPending": false,
+        "overdue": false,
+        "red": false,
+        "reviewRound": null,
+        "claim": {
+          "waiting": [
+            "codex",
+            "grok"
+          ],
+          "claimed": [],
+          "overdue": false
+        }
       }
     ],
     "queue": {
       "claimTimeoutSeconds": 600,
-      "waiting": 0,
+      "waiting": 2,
       "overdue": 0
     },
     "timing": {
@@ -222,9 +244,9 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 4,
+            "count": 5,
             "totalMinutes": 1205,
-            "avgMinutes": 301,
+            "avgMinutes": 241,
             "maxMinutes": 1205,
             "overSla": 1
           },
@@ -237,9 +259,9 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 4,
+            "count": 5,
             "totalMinutes": 4959,
-            "avgMinutes": 1240,
+            "avgMinutes": 992,
             "maxMinutes": 4954,
             "overSla": 1
           },
@@ -259,7 +281,7 @@
             "overSla": 1
           },
           "open": {
-            "count": 0,
+            "count": 1,
             "overdue": 0
           }
         },
