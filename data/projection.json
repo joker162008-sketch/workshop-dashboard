@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T15:15:58.455Z",
-  "heartbeatAt": "2026-12-12T11:21:24.300Z",
+  "generatedAt": "2026-12-12T11:26:33.123Z",
+  "heartbeatAt": "2026-12-12T11:26:37.254Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -160,12 +160,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 7 单（未结 1）",
-      "at": "2026-12-11T15:15:58.455Z"
+      "at": "2026-12-12T11:26:33.123Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-11T15:16:02.289Z",
+      "at": "2026-12-12T11:26:36.184Z",
       "missing": [],
       "invalid": []
     }
@@ -191,8 +191,8 @@
         "format": "图卡",
         "status": "样稿待确认",
         "enteredAt": "2026-12-11T11:06:28.234Z",
-        "stayMinutes": 249,
-        "stayText": "4 小时 9 分钟",
+        "stayMinutes": 1460,
+        "stayText": "1 天 0 小时",
         "slaHours": 4,
         "slaPending": true,
         "overdue": true,
