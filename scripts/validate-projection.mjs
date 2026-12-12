@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 按 data/projection.schema.json 校验投影 JSON，只用 Node 内置能力。
 // 只实现本 schema 用到的 JSON Schema 2020-12 关键字；schema 里出现未实现的关键字直接报错，不静默放过。
-// 用法：node scripts/validate-projection.mjs [文件…]（缺省校验 data/projection.json）；全部通过退出 0，任一不通过退出 1，读不到文件退出 2。
+// 用法：node scripts/validate-projection.mjs [文件…]（缺省校验 v1 / v2 样例）；全部通过退出 0，任一不通过退出 1，读不到文件退出 2。
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -95,7 +95,7 @@ export async function loadSchema(file = SCHEMA_FILE) {
 }
 
 async function main(argv) {
-  const files = argv.length ? argv : [path.join(ROOT, 'data', 'projection.json')];
+  const files = argv.length ? argv : ['projection.v1.json', 'projection.v2.json', 'projection.v2-executors-missing.json'].map((name) => path.join(ROOT, 'scripts', 'fixtures', name));
   const schema = await loadSchema();
   let code = 0;
   for (const file of files) {

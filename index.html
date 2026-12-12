@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="课件工坊工作台。数字只来自 data/projection.json，缺失处显示待接入。" />
+    <meta name="description" content="课件工坊工作台。数字只来自门户投影 API，缺失处显示待接入。" />
     <title>工坊工作台</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%236d28d9'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -403,7 +403,7 @@
       })();
     </script>
     <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
-    <p class="sr">数字与状态只来自 data/projection.json。文件或字段缺失时显示待接入，页面不放占位数字。</p>
+    <p class="sr">数字与状态只来自门户投影 API。文件或字段缺失时显示待接入，页面不放占位数字。</p>
     <div class="app">
       <header class="top">
         <div class="brand">工坊工作台</div>
@@ -568,7 +568,7 @@
           </article>
         </div>
       </section>
-      <p class="foot">数据位 <code>data/projection.json</code> · 缺失的数字与状态显示「待接入」 · 时间按新加坡时区</p>
+      <p class="foot">数据源 门户投影 API · 缺失的数字与状态显示「待接入」 · 时间按新加坡时区</p>
     </div>
 
     <div class="report" id="report" role="dialog" aria-modal="true" aria-labelledby="report-title" hidden>
@@ -1363,7 +1363,7 @@
           if (loading) return loading;
           var ctrl = new AbortController();
           var killer = setTimeout(function () { ctrl.abort(); }, 4000);
-          loading = fetch("data/projection.json?t=" + Date.now(), { cache: "no-store", signal: ctrl.signal })
+          loading = fetch("https://gongfang-site.amplify.app/portal/workshop/projections/dashboard", { cache: "no-store", credentials: "omit", signal: ctrl.signal })
             .then(function (res) {
               if (!res.ok) { state.raw = null; state.load = "missing"; return; }
               return res.json().then(function (data) {

@@ -24,4 +24,4 @@ jobs:
         run: node --test scripts/*.test.mjs
 
       - name: 投影与样例过 schema
-        run: node scripts/validate-projection.mjs data/projection.json scripts/fixtures/*.json
+        run: node scripts/validate-projection.mjs scripts/fixtures/*.json

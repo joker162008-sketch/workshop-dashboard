@@ -7,7 +7,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { loadSchema, validate } from './validate-projection.mjs';
-import { buildProjection } from './projection.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURES = path.join(ROOT, 'scripts', 'fixtures');
@@ -26,7 +25,6 @@ test('v1 样例、v2 样例（gongfang-site #17 自测同组造数）、v2 缺�
   for (const name of ['projection.v1.json', 'projection.v2.json', 'projection.v2-executors-missing.json']) {
     assert.deepEqual(validate(schema, await read(name)), [], name);
   }
-  assert.deepEqual(validate(schema, JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'projection.json'), 'utf8'))), []);
 });
 
 test('v2 样例与 #17 自测报告一致', () => {
@@ -39,12 +37,6 @@ test('v2 样例与 #17 自测报告一致', () => {
   assert.deepEqual(v2.northStar.firstPassRate, { rate: 0.4, passed: 2, failed: 3, decided: 5 });
   assert.equal(v2.northStar.inProduction, 3);
   assert.equal(v2.northStar.week.start, '2026-12-06T16:00:00.000Z');
-});
-
-test('本仓投影脚本产出的 v1 投影通过 schema', () => {
-  const out = buildProjection({ now: new Date('2026-12-07T04:00:00Z'), queue: [], commits: [], portal: { tasks: [], detailsComplete: true }, ledger: '' });
-  assert.equal(out.schemaVersion, 1);
-  assert.deepEqual(validate(schema, out), []);
 });
 
 test('v2 两段都是可选段：缺省或 null 都通过', () => {

@@ -85,8 +85,8 @@ test('数据更新时间：新加坡时间 HH:MM，非当日带日期', () => {
   assert.equal(REQ.updatedText('坏时间', NOW), null);
 });
 
-test('现行投影：每条在跑需求的上屏文字不含提交号、PR 号、开关名、原词', async () => {
-  const raw = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'projection.json'), 'utf8'));
+test('v2 投影样例：每条在跑需求的上屏文字不含提交号、PR 号、开关名、原词', async () => {
+  const raw = JSON.parse(await fs.readFile(path.join(ROOT, 'scripts', 'fixtures', 'projection.v2.json'), 'utf8'));
   const res = REQ.rows(raw, NOW);
   assert.ok(res.rows.length >= 1);
   for (const r of res.rows) {
@@ -97,7 +97,7 @@ test('现行投影：每条在跑需求的上屏文字不含提交号、PR 号�
 });
 
 test('门户卡：有 portal 段显示正常、在产几件、数据更新时间；读失败写卡住；没有 portal 段才待接入', async () => {
-  const raw = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'projection.json'), 'utf8'));
+  const raw = JSON.parse(await fs.readFile(path.join(ROOT, 'scripts', 'fixtures', 'projection.v2.json'), 'utf8'));
   const card = REQ.portalCard(raw, NOW);
   assert.equal(card.status, '正常');
   assert.match(card.task, /^门户正常，在产 \d+ 件$/);
