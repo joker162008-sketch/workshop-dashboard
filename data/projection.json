@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T12:13:40.962Z",
-  "heartbeatAt": "2026-12-13T15:46:02.102Z",
+  "generatedAt": "2026-12-13T16:00:59.606Z",
+  "heartbeatAt": "2026-12-13T16:01:01.059Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
@@ -142,11 +142,11 @@
   "northStar": {
     "schema": "north-star/v1",
     "week": {
-      "start": "2026-12-06T16:00:00.000Z",
+      "start": "2026-12-13T16:00:00.000Z",
       "timezone": "Asia/Shanghai",
       "weekStartsOn": "monday"
     },
-    "doneThisWeek": 2,
+    "doneThisWeek": 0,
     "firstPassRate": {
       "rate": 0,
       "passed": 0,
@@ -160,12 +160,12 @@
     "portal": {
       "status": "ok",
       "message": "门户数据库 7 单（未结 1）",
-      "at": "2026-12-12T12:13:40.962Z"
+      "at": "2026-12-13T16:00:59.606Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-12T12:13:37.868Z",
+      "at": "2026-12-13T16:00:54.438Z",
       "missing": [],
       "invalid": []
     }
@@ -188,8 +188,8 @@
         "format": "图卡",
         "status": "样稿待确认",
         "enteredAt": "2026-12-11T11:06:28.234Z",
-        "stayMinutes": 1507,
-        "stayText": "1 天 1 小时",
+        "stayMinutes": 3174,
+        "stayText": "2 天 4 小时",
         "slaHours": 4,
         "slaPending": true,
         "overdue": true,
