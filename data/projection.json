@@ -1,17 +1,17 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T16:00:59.606Z",
-  "heartbeatAt": "2026-12-17T09:16:44.044Z",
+  "generatedAt": "2026-12-17T09:26:50.310Z",
+  "heartbeatAt": "2026-12-17T09:32:13.565Z",
   "generator": "gongfang-portal",
   "notice": "自动生成，勿手改",
   "counts": {
-    "inProduction": 0,
+    "inProduction": 1,
     "awaitingFirstReview": 0,
     "awaitingFinalReview": 0,
     "submitted": 0,
-    "awaitingSample": 1,
+    "awaitingSample": 0,
     "open": 1,
-    "overdue": 1,
+    "overdue": 0,
     "awaitingClaim": 0,
     "claimOverdue": 0,
     "done": 2,
@@ -38,6 +38,11 @@
     }
   },
   "log": [
+    {
+      "at": "2026-12-17T09:24:26.482Z",
+      "kind": "portal",
+      "text": "门户·按群计数：进入「生产中」"
+    },
     {
       "at": "2026-12-11T11:06:28.234Z",
       "kind": "portal",
@@ -132,11 +137,6 @@
       "at": "2026-12-11T06:40:48.509Z",
       "kind": "portal",
       "text": "门户·防拐骗安全教育：进入「待终审」"
-    },
-    {
-      "at": "2026-12-11T06:40:47.513Z",
-      "kind": "portal",
-      "text": "门户·防拐骗安全教育：进入「修改中」"
     }
   ],
   "northStar": {
@@ -153,19 +153,19 @@
       "failed": 3,
       "decided": 3
     },
-    "inProduction": 0,
+    "inProduction": 1,
     "basis": "portal_tasks.status_log：本周＝北京时间周一 00:00 起进入「已完成」的单数；一次通过率＝第一次离开「待终审」进「已完成」÷（进「已完成」＋进「修改中」/「已退回」），全部历史；在产＝处理中＋生产中＋修改中"
   },
   "sources": {
     "portal": {
       "status": "ok",
       "message": "门户数据库 7 单（未结 1）",
-      "at": "2026-12-13T16:00:59.606Z"
+      "at": "2026-12-17T09:26:50.310Z"
     },
     "executors": {
       "status": "ok",
       "message": "执行方状态 6/6（stale 6）",
-      "at": "2026-12-13T16:00:54.438Z",
+      "at": "2026-12-17T09:26:48.271Z",
       "missing": [],
       "invalid": []
     }
@@ -175,25 +175,25 @@
       "counts": {
         "待初审": 0,
         "待终审": 0,
-        "超时告警": 1,
+        "超时告警": 0,
         "待代审标记": 0,
         "领单超时": 0
       },
-      "total": 1
+      "total": 0
     },
     "tasks": [
       {
         "id": "875a8025-d050-48e2-9373-e117defa0945",
         "topic": "按群计数",
         "format": "图卡",
-        "status": "样稿待确认",
-        "enteredAt": "2026-12-11T11:06:28.234Z",
-        "stayMinutes": 3174,
-        "stayText": "2 天 4 小时",
-        "slaHours": 4,
-        "slaPending": true,
-        "overdue": true,
-        "red": true,
+        "status": "生产中",
+        "enteredAt": "2026-12-17T09:24:26.482Z",
+        "stayMinutes": 2,
+        "stayText": "2 分钟",
+        "slaHours": 48,
+        "slaPending": false,
+        "overdue": false,
+        "red": false,
         "reviewRound": null,
         "claim": {
           "waiting": [],
@@ -261,15 +261,15 @@
           "slaHours": 4,
           "slaPending": true,
           "closed": {
-            "count": 4,
-            "totalMinutes": 177,
-            "avgMinutes": 44,
-            "maxMinutes": 114,
-            "overSla": 0
+            "count": 5,
+            "totalMinutes": 8715,
+            "avgMinutes": 1743,
+            "maxMinutes": 8538,
+            "overSla": 1
           },
           "open": {
-            "count": 1,
-            "overdue": 1
+            "count": 0,
+            "overdue": 0
           }
         },
         "生产中": {
@@ -283,7 +283,7 @@
             "overSla": 1
           },
           "open": {
-            "count": 0,
+            "count": 1,
             "overdue": 0
           }
         },
